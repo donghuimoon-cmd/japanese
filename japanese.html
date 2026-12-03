@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>たび日本語 — N5→N3 여행 일본어 40과</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="たび日本語" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-washi: #FAF8F5; --bg-card: #FFFFFF; --bg-subtle: #F3EFE8;
+      --border: #E6E1D6; --border-strong: #D5CEC0;
+      --ink: #1F242B; --ink-muted: #5F6672; --ink-light: #8A909B;
+      --ai: #1D3557; --ai-soft: #EEF2F7;
+      --shu: #D64531; --shu-soft: #FDF1EE;
+      --matcha: #4A7C59; --matcha-soft: #EFF5F0;
+      --amber: #B47B2B; --amber-soft: #FBF5E9;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif;
+      --font-jp-serif: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-jp-sans: 'Noto Sans JP', 'Pretendard', sans-serif;
+      --radius: 14px; --radius-sm: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg-washi); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body.hide-furigana rt { opacity: 0; pointer-events: none; }
+    ruby { ruby-align: center; }
+    rt { font-family: var(--font-jp-sans); font-size: 0.56em; color: var(--ink-muted); font-weight: 500; transition: opacity .18s; }
+    .jp-serif { font-family: var(--font-jp-serif); letter-spacing: 0.02em; }
+    .jp-sans { font-family: var(--font-jp-sans); }
+
+    .app-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-seal { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--ai); background: var(--bg-washi); color: var(--ai); font-family: var(--font-jp-serif); font-size: 1.25rem; font-weight: 700; display: grid; place-items: center; position: relative; }
+    .brand-seal::after { content: ''; position: absolute; right: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--shu); border: 2px solid #fff; }
+    .brand-text h1 { font-family: var(--font-jp-serif); font-size: 1.1rem; font-weight: 700; color: var(--ai); display: flex; align-items: center; gap: 8px; }
+    .brand-badge { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; color: var(--ai); background: var(--ai-soft); border: 1px solid #D6DFEC; padding: 2px 8px; border-radius: 999px; }
+    .brand-text p { font-size: 0.75rem; color: var(--ink-muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tool-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: .15s; white-space: nowrap; }
+    .tool-btn:hover { border-color: var(--ai); color: var(--ai); background: var(--ai-soft); }
+    .tool-btn.active { background: var(--ai); color: #fff; border-color: var(--ai); }
+    .tool-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--shu); color: #fff; font-size: 0.7rem; font-weight: 700; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 20px 64px; }
+    .stats-bar { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex: 1; min-width: 260px; }
+    .stat-item { display: flex; align-items: center; gap: 10px; padding-right: 10px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-washi); border: 1px solid var(--border); color: var(--ai); display: grid; place-items: center; flex-shrink: 0; }
+    .stat-icon.matcha { color: var(--matcha); background: var(--matcha-soft); border-color: #D2E3D7; }
+    .stat-icon.amber { color: var(--amber); background: var(--amber-soft); border-color: #EEDEB9; }
+    .stat-label { font-size: 0.72rem; color: var(--ink-muted); }
+    .stat-value { font-size: 0.96rem; font-weight: 700; }
+
+    .stage-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stage-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 15px; cursor: pointer; transition: .16s; position: relative; text-align: left; }
+    .stage-card:hover { border-color: var(--ai); }
+    .stage-card.active { border-color: var(--ai); box-shadow: 0 0 0 1px var(--ai); }
+    .stage-card.active::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3.5px; border-radius: 0 4px 4px 0; background: var(--ai); }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .stage-code { font-size: 0.72rem; font-weight: 700; color: var(--ai); background: var(--ai-soft); padding: 2px 8px; border-radius: 6px; }
+    .stage-progress-txt { font-size: 0.74rem; color: var(--matcha); font-weight: 700; }
+    .stage-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 2px; }
+    .stage-sub { font-size: 0.75rem; color: var(--ink-muted); }
+
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--font-jp-serif); font-size: 1.05rem; font-weight: 700; color: var(--ai); }
+    .panel-hint { font-size: 0.78rem; color: var(--ink-muted); }
+
+    .lesson-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .lesson-btn { background: var(--bg-washi); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px; text-align: left; cursor: pointer; transition: .15s; display: flex; flex-direction: column; gap: 6px; min-height: 76px; }
+    .lesson-btn:hover { background: #fff; border-color: var(--ai); }
+    .lesson-btn.active { background: #fff; border-color: var(--ai); box-shadow: 0 0 0 1px var(--ai); }
+    .lesson-btn.upcoming { opacity: 0.62; }
+    .lesson-btn-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .lesson-num { font-family: var(--font-jp-serif); font-size: 0.76rem; font-weight: 700; color: var(--ai); background: #fff; border: 1px solid var(--border-strong); border-radius: 6px; padding: 1px 7px; }
+    .lesson-btn.active .lesson-num { background: var(--ai); color: #fff; border-color: var(--ai); }
+    .lesson-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+
+    .hanko-stamp { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--shu); color: var(--shu); font-family: var(--font-jp-serif); font-size: 0.64rem; font-weight: 700; transform: rotate(-12deg); background: rgba(214,69,49,.05); flex-shrink: 0; line-height: 1; }
+    .hanko-stamp.lg { width: 56px; height: 56px; font-size: 1rem; border-width: 2.5px; }
+
+    .step-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .step-tab { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink-muted); font-size: 0.82rem; font-weight: 600; transition: .15s; min-width: 0; }
+    .step-tab:hover { border-color: var(--ai); color: var(--ai); }
+    .step-tab.active { background: var(--ai); border-color: var(--ai); color: #fff; }
+    .step-num { width: 21px; height: 21px; border-radius: 50%; background: var(--bg-subtle); color: var(--ai); font-size: 0.72rem; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .step-tab.active .step-num { background: rgba(255,255,255,.22); color: #fff; }
+    .step-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .lesson-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--ai); border-radius: var(--radius); margin-bottom: 16px; }
+    .lesson-intro h2 { font-family: var(--font-jp-serif); font-size: 1.15rem; color: var(--ai); margin-bottom: 3px; }
+    .lesson-intro p { font-size: 0.84rem; color: var(--ink-muted); }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .vocab-card.memorized { border-color: #B7D3BF; background: #FCFDFC; }
+    .vocab-card.confused { border-color: #E8C794; background: #FFFDFA; }
+    .vocab-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pos-tag { font-size: 0.7rem; font-weight: 600; color: var(--ai); background: var(--ai-soft); padding: 2px 8px; border-radius: 6px; }
+    .vocab-jp { font-family: var(--font-jp-serif); font-size: 1.42rem; font-weight: 600; line-height: 1.5; }
+    .vocab-kr { font-size: 0.94rem; font-weight: 700; color: var(--ai); }
+    .vocab-tip { font-size: 0.78rem; color: var(--ink-muted); background: var(--bg-washi); border-radius: 8px; padding: 7px 10px; }
+    .vocab-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .mini-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--ink-muted); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .mini-btn.is-mem { background: var(--matcha); border-color: var(--matcha); color: #fff; }
+    .mini-btn.is-conf { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .tts-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-washi); color: var(--ai); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+    .tts-btn:hover { background: var(--ai); color: #fff; border-color: var(--ai); }
+
+    .grammar-stack, .example-list, .dialogue-list, .quiz-list { display: flex; flex-direction: column; gap: 12px; }
+    .grammar-card, .example-card, .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .grammar-title { font-family: var(--font-jp-serif); font-size: 1.1rem; font-weight: 700; color: var(--ai); margin-bottom: 10px; }
+    .formula-box { background: var(--bg-washi); border: 1px solid var(--border); border-left: 3.5px solid var(--shu); border-radius: 8px; padding: 10px 14px; font-family: var(--font-jp-sans); font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+    .grammar-desc { font-size: 0.9rem; margin-bottom: 10px; }
+    .compare-box { background: var(--ai-soft); border-radius: 10px; padding: 10px 14px; font-size: 0.84rem; color: var(--ai); margin-bottom: 12px; }
+    .register-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .register-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--bg-washi); }
+    .register-box.polite { border-top: 3px solid var(--ai); }
+    .register-box.casual { border-top: 3px solid var(--matcha); }
+    .register-label { font-size: 0.75rem; font-weight: 700; margin-bottom: 5px; display: inline-block; }
+    .register-box.polite .register-label { color: var(--ai); }
+    .register-box.casual .register-label { color: var(--matcha); }
+    .register-jp { font-family: var(--font-jp-serif); font-size: 1.04rem; font-weight: 600; margin-bottom: 4px; }
+    .register-note { font-size: 0.8rem; color: var(--ink-muted); }
+
+    .example-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px 0; }
+    .example-row + .example-row { border-top: 1px dashed var(--border); }
+    .reg-pill { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-bottom: 4px; }
+    .reg-pill.polite { background: var(--ai-soft); color: var(--ai); }
+    .reg-pill.casual { background: var(--matcha-soft); color: var(--matcha); }
+    .example-jp { font-family: var(--font-jp-serif); font-size: 1.15rem; font-weight: 600; }
+    .example-kr { font-size: 0.92rem; font-weight: 500; margin-top: 8px; }
+    .example-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.78rem; color: var(--ink-muted); }
+    .chip { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .dialogue-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .turn-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .turn-card.traveler { border-left: 3.5px solid var(--ai); }
+    .turn-card.local { border-left: 3.5px solid var(--matcha); background: #FCFDFC; }
+    .turn-speaker { font-size: 0.76rem; font-weight: 700; color: var(--ai); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .turn-card.local .turn-speaker { color: var(--matcha); }
+    .turn-jp { font-family: var(--font-jp-serif); font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; transition: filter .2s; }
+    .turn-jp.masked { filter: blur(7px); user-select: none; cursor: pointer; }
+    .turn-jp.masked.revealed { filter: none; }
+    .turn-kr { font-size: 0.88rem; color: var(--ink-muted); }
+
+    .quiz-q { font-size: 0.96rem; font-weight: 700; margin-bottom: 12px; }
+    .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quiz-opt { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-washi); text-align: left; font-size: 0.9rem; font-family: var(--font-jp-sans); cursor: pointer; }
+    .quiz-opt:hover { border-color: var(--ai); background: #fff; }
+    .quiz-opt.selected { border-color: var(--ai); background: var(--ai-soft); font-weight: 700; color: var(--ai); }
+    .quiz-opt.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--shu); background: var(--shu-soft); color: var(--shu); font-weight: 700; }
+    .quiz-explain { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg-washi); font-size: 0.84rem; color: var(--ink-muted); }
+
+    .primary-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px; border: none; background: var(--ai); color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .result-banner { margin-top: 16px; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .result-banner.passed { border-color: #B7D3BF; background: var(--matcha-soft); }
+    .result-banner.failed { border-color: #EBBDB5; background: var(--shu-soft); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--bg-washi); color: var(--ai); font-weight: 700; white-space: nowrap; }
+    .step-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .err-banner { background: var(--shu-soft); border: 1px solid var(--shu); color: var(--shu); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.85rem; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .stats-grid, .stage-strip, .lesson-grid, .vocab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-item { border-right: none; padding-right: 0; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 48px; }
+      .step-tabs { gap: 5px; }
+      .step-tab { flex-direction: column; gap: 3px; padding: 8px 4px; font-size: 0.72rem; }
+      .vocab-grid, .register-grid, .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchMainView('study')">
+        <div class="brand-seal">旅</div>
+        <div class="brand-text">
+          <h1>たび日本語 <span class="brand-badge">N5 → N3 · 40과</span></h1>
+          <p>선(先) 어휘 · 존댓말/반말 비교 · 100% 누적 단어 예문·회화</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="tool-btn active" id="btnFurigana" onclick="toggleFurigana()">후리가나</button>
+        <button class="tool-btn" id="btnSpeed" onclick="toggleSpeed()"><span id="speedLabel">1.0x</span></button>
+        <button class="tool-btn" id="navRoadmap" onclick="switchMainView('roadmap')">40과 목차</button>
+        <button class="tool-btn" id="navMatrix" onclick="switchMainView('matrix')">활용·반말표</button>
+        <button class="tool-btn" id="navVocab" onclick="switchMainView('vocab')">누적 단어장</button>
+        <button class="tool-btn" id="navWrong" onclick="switchMainView('wrong')">오답 노트 <span class="count-pill" id="wrongCountBadge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBox"></div>
+
+    <section class="stats-bar">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-icon">✓</div><div><div class="stat-label">합격한 과 (合格)</div><div class="stat-value" id="statPassed">0 / 40 과</div></div></div>
+        <div class="stat-item"><div class="stat-icon matcha">漢</div><div><div class="stat-label">암기 완료 어휘</div><div class="stat-value" id="statMemorized">0 단어</div></div></div>
+        <div class="stat-item"><div class="stat-icon amber">!</div><div><div class="stat-label">헷갈리는 단어</div><div class="stat-value" id="statConfused">0 단어</div></div></div>
+        <div class="stat-item"><div class="stat-icon">課</div><div><div class="stat-label">누적 해금 범위</div><div class="stat-value" id="statUnlocked">제1과 (12단어)</div></div></div>
+      </div>
+      <button class="tool-btn" onclick="resetProgress()">기록 초기화</button>
+    </section>
+
+    <div id="studyView">
+      <section class="stage-strip" id="stageGrid"></section>
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title" id="lessonPanelTitle">Stage 1 · 세부 과(Lesson) 목차</div>
+          <div class="panel-hint">자가진단 테스트 80점 이상 시 合格 도장이 찍힙니다</div>
+        </div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+      <nav class="step-tabs" id="stepTabs">
+        <button class="step-tab active" data-step="1" onclick="selectStep(1)"><span class="step-num">1</span><span class="step-label">오늘의 단어</span></button>
+        <button class="step-tab" data-step="2" onclick="selectStep(2)"><span class="step-num">2</span><span class="step-label">문법·반말</span></button>
+        <button class="step-tab" data-step="3" onclick="selectStep(3)"><span class="step-num">3</span><span class="step-label">누적 예문</span></button>
+        <button class="step-tab" data-step="4" onclick="selectStep(4)"><span class="step-num">4</span><span class="step-label">여행 회화</span></button>
+        <button class="step-tab" data-step="5" onclick="selectStep(5)"><span class="step-num">5</span><span class="step-label">자가진단</span></button>
+      </nav>
+      <section id="lessonStepContent"></section>
+    </div>
+
+    <div id="secondaryView" style="display:none;"></div>
+  </main>
+
+  <!-- 1. 핵심 렌더링 엔진 -->
+  <script>
+    window.onerror = function(msg, src, line) {
+      var box = document.getElementById('errorBox');
+      if (box) box.innerHTML = '<div class="err-banner">스크립트 오류 (' + line + '행): ' + msg + ' — 붙여넣은 데이터 괄호/쉼표를 확인해 주세요.</div>';
+    };
+
+    const STORAGE_KEY = 'tabi_nihongo_40lessons_v3';
+    const SVG_SPEAKER = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
+    const STAGES_META = [
+      { id: 1, code: 'STAGE 1', level: 'N5 기초', title: '여행 생존과 핵심 패턴', desc: '1~10과 커리큘럼' },
+      { id: 2, code: 'STAGE 2', level: 'N5 완성', title: '동사 변형과 요청·허가', desc: '11~20과 커리큘럼' },
+      { id: 3, code: 'STAGE 3', level: 'N4 도약', title: '연결과 뉘앙스 확장', desc: '21~30과 커리큘럼' },
+      { id: 4, code: 'STAGE 4', level: 'N3 실전', title: '중급 문형과 현지 소통', desc: '31~40과 커리큘럼' }
+    ];
+
+    const SYLLABUS_40 = [
+      { lessonNo: 1, stageId: 1, title: '여행 인사와 자기소개', grammar: '명사문 ~です / ~だ', situation: '공항·호텔 첫인사' },
+      { lessonNo: 2, stageId: 1, title: '식당·카페 주문의 시작', grammar: '지시어 これ/それ/あれ + ください', situation: '식당 메뉴 주문' },
+      { lessonNo: 3, stageId: 1, title: '가격 묻기와 편의점 계산', grammar: '수량 표현 & ~はいくらですか', situation: '편의점·기념품 결제' },
+      { lessonNo: 4, stageId: 1, title: '길 찾기와 위치 설명', grammar: '장소 지시어 ここ/そこ/あそこ/どこ', situation: '역·화장실 위치 묻기' },
+      { lessonNo: 5, stageId: 1, title: '시간 확인과 존재 표현', grammar: '존재 동사 あります / います & 조사 に', situation: '영업시간·주변 시설 확인' },
+      { lessonNo: 6, stageId: 1, title: '음식 맛과 거리·가격 묘사', grammar: 'い형용사 현재·부정 (~いです / ~くないです)', situation: '식당 음식 평가·쇼핑' },
+      { lessonNo: 7, stageId: 1, title: '호텔 객실과 야경 감상', grammar: 'い형용사 과거 & な형용사 활용', situation: '호텔 체크인·전망대' },
+      { lessonNo: 8, stageId: 1, title: '지하철과 택시로 이동하기', grammar: '동사 1·2·3그룹 입문 & 이동 동사 + へ/で', situation: '공항·역 대중교통 이동' },
+      { lessonNo: 9, stageId: 1, title: '맛집 식사와 카드·면세 결제', grammar: '타동사 + を & 동작 장소 조사 で', situation: '레스토랑·면세점 쇼핑' },
+      { lessonNo: 10, stageId: 1, title: '여행 위시리스트와 메뉴 결정', grammar: '희망 ~たいです/ほしい & 결정 ~にします/ましょう', situation: '일정 계획·메뉴 고르기' },
+      { lessonNo: 11, stageId: 2, title: '동사 て형 규칙 완전 정복', grammar: '1·2·3그룹 て형 변환 공식', situation: '동사 변형 훈련' },
+      { lessonNo: 12, stageId: 2, title: '정중한 부탁과 사진 요청', grammar: '~てください / ~ないでください', situation: '관광지 사진·도움 요청' },
+      { lessonNo: 13, stageId: 2, title: '허가 묻기와 금지 규정 확인', grammar: '~てもいいですか / ~てはいけません', situation: '박물관·온천 규정' },
+      { lessonNo: 14, stageId: 2, title: '현재 진행과 상태 묘사', grammar: '~ています', situation: '웨이팅·줄 서기' },
+      { lessonNo: 15, stageId: 2, title: '일정 순서와 연속 동작', grammar: '~てから / ~て, ~て', situation: '하루 여행 동선 설명' },
+      { lessonNo: 16, stageId: 2, title: '여행 경험과 버킷리스트', grammar: '~たことがあります / ~たり~たりする', situation: '일본 여행 경험 나누기' },
+      { lessonNo: 17, stageId: 2, title: '필수 의무와 불필요 표현', grammar: '~なければなりません / ~なくてもいいです', situation: '호텔·면세 규정' },
+      { lessonNo: 18, stageId: 2, title: '조언과 추천 표현', grammar: '~たほうがいいです', situation: '현지인 맛집 조언' },
+      { lessonNo: 19, stageId: 2, title: '비교와 최고급 표현', grammar: 'AよりBのほうが / 一番', situation: '교통편·숙소 비교' },
+      { lessonNo: 20, stageId: 2, title: '이유 설명과 정중한 거절', grammar: '~から / ~ので / ~んです', situation: '예약 변경·문의' },
+      { lessonNo: 21, stageId: 3, title: '보통체(반말) 완전 전환', grammar: '보통체 총정리', situation: '친근한 대화·일기' },
+      { lessonNo: 22, stageId: 3, title: '생각·인용과 간접화법', grammar: '~と思います / ~と言っていました', situation: '후기 공유' },
+      { lessonNo: 23, stageId: 3, title: '가능형과 할 수 있는 것', grammar: '가능형 & ~ことができる', situation: '카드·외국어 가능 여부' },
+      { lessonNo: 24, stageId: 3, title: '수수동사와 호의 표현', grammar: 'あげる / もらう / くれる', situation: '선물·도움 감사' },
+      { lessonNo: 25, stageId: 3, title: '조건과 가정 1 (~たら/と)', grammar: '~たら / ~と', situation: '길 안내·기계 작동' },
+      { lessonNo: 26, stageId: 3, title: '조건과 가정 2 (~ば/なら)', grammar: '~ば / ~なら', situation: '맞춤 맛집 추천' },
+      { lessonNo: 27, stageId: 3, title: '양태와 전문 (~そうだ)', grammar: '양태 vs 전문', situation: '음식·날씨 묘사' },
+      { lessonNo: 28, stageId: 3, title: '추측과 비유 (~ようだ/らしい)', grammar: '~ようだ / ~らしい', situation: '분위기·현지 소문' },
+      { lessonNo: 29, stageId: 3, title: '시도와 사전 준비', grammar: '~てみる / ~ておく / ~てしまう', situation: '음식 도전·분실 대처' },
+      { lessonNo: 30, stageId: 3, title: '수동·사역과 정중 의뢰', grammar: '수동·사역 / ~ていただけますか', situation: '호텔·식당 정중 요청' },
+      { lessonNo: 31, stageId: 4, title: '긍정·부정 원인 표현', grammar: '~おかげで / ~せいで', situation: '여행 에피소드' },
+      { lessonNo: 32, stageId: 4, title: '시간 범위와 타이밍', grammar: '~うちに / ~ついでに', situation: '이동 중 들르기' },
+      { lessonNo: 33, stageId: 4, title: '결심과 습관·노력', grammar: '~ことにする / ~ようにする', situation: '여행 계획 확정' },
+      { lessonNo: 34, stageId: 4, title: '부분 부정과 당연함', grammar: '~わけではない / ~はずだ', situation: '오해 풀기' },
+      { lessonNo: 35, stageId: 4, title: '역접과 예상 밖 결과', grammar: '~のに / ~にもかかわらず', situation: '아쉬움 표현' },
+      { lessonNo: 36, stageId: 4, title: '비교·기준과 관점', grammar: '~に対して / ~にとって', situation: '문화 차이 이야기' },
+      { lessonNo: 37, stageId: 4, title: '변화와 진행 추세', grammar: '~ていく / ~てくる / ~一方だ', situation: '계절·날씨 변화' },
+      { lessonNo: 38, stageId: 4, title: '강조와 한정 표현', grammar: '~ばかり / ~しか~ない', situation: '쇼핑·취향 설명' },
+      { lessonNo: 39, stageId: 4, title: '경어(존경어·겸양어) 실전', grammar: 'お~になる / お~する', situation: '고급 료칸·식당' },
+      { lessonNo: 40, stageId: 4, title: '자연스러운 현지인 프리토킹', grammar: '축약 회화체 (~てる / ~ちゃう)', situation: '이자카야 교류' }
+    ];
+
+    window.LESSONS_DATA = [];
+    function registerLessons(list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(item => {
+        const idx = window.LESSONS_DATA.findIndex(x => x.lessonNo === item.lessonNo);
+        if (idx >= 0) window.LESSONS_DATA[idx] = item;
+        else window.LESSONS_DATA.push(item);
+      });
+      window.LESSONS_DATA.sort((a, b) => a.lessonNo - b.lessonNo);
+    }
+
+    const state = {
+      mainView: 'study', stageId: 1, lessonNo: 1, step: 1,
+      furigana: true, speed: 1.0, dialogueMask: 'none', vocabFilter: 'all',
+      quizAnswers: {}, quizSubmitted: {}, progress: loadProgress()
+    };
+
+    function loadProgress() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return { passedLessons: p.passedLessons || [], memorizedIds: p.memorizedIds || [], confusedIds: p.confusedIds || [], wrongNotes: p.wrongNotes || [] };
+      } catch (e) { return { passedLessons: [], memorizedIds: [], confusedIds: [], wrongNotes: [] }; }
+    }
+    function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); updateStats(); }
+    function getLesson(no) { return window.LESSONS_DATA.find(l => l.lessonNo === no); }
+    function getUnlockedMaxLesson() { return state.progress.passedLessons.length ? Math.min(40, Math.max(...state.progress.passedLessons) + 1) : 1; }
+    function stripRuby(html) { return String(html || '').replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'); }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; u.rate = state.speed;
+      window.speechSynthesis.speak(u);
+    }
+    function speakBtn(el) { speakText(el.getAttribute('data-tts') || ''); }
+    function speakDialogueAll(no) {
+      const l = getLesson(no);
+      if (!l || !l.dialogue || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      l.dialogue.turns.forEach(t => {
+        const u = new SpeechSynthesisUtterance(stripRuby(t.jp));
+        u.lang = 'ja-JP'; u.rate = state.speed;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    function toggleFurigana() {
+      state.furigana = !state.furigana;
+      document.body.classList.toggle('hide-furigana', !state.furigana);
+      document.getElementById('btnFurigana').classList.toggle('active', state.furigana);
+    }
+    function toggleSpeed() {
+      state.speed = state.speed === 1.0 ? 0.8 : 1.0;
+      document.getElementById('speedLabel').textContent = state.speed.toFixed(1) + 'x';
+    }
+    function resetProgress() {
+      if (!confirm('저장된 학습 기록을 모두 초기화할까요?')) return;
+      state.progress = { passedLessons: [], memorizedIds: [], confusedIds: [], wrongNotes: [] };
+      state.quizAnswers = {}; state.quizSubmitted = {};
+      saveProgress(); renderAll();
+    }
+
+    function switchMainView(view) {
+      state.mainView = view;
+      ['navRoadmap', 'navMatrix', 'navVocab', 'navWrong'].forEach(id => document.getElementById(id).classList.remove('active'));
+      const studyEl = document.getElementById('studyView'), secEl = document.getElementById('secondaryView');
+      if (view === 'study') { studyEl.style.display = 'block'; secEl.style.display = 'none'; renderAll(); }
+      else {
+        studyEl.style.display = 'none'; secEl.style.display = 'block';
+        if (view === 'roadmap') { document.getElementById('navRoadmap').classList.add('active'); renderRoadmapView(); }
+        if (view === 'matrix') { document.getElementById('navMatrix').classList.add('active'); renderVerbMatrixView(); }
+        if (view === 'vocab') { document.getElementById('navVocab').classList.add('active'); renderAllVocabView(); }
+        if (view === 'wrong') { document.getElementById('navWrong').classList.add('active'); renderWrongNoteView(); }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStats() {
+      const p = state.progress;
+      document.getElementById('statPassed').textContent = p.passedLessons.length + ' / 40 과';
+      document.getElementById('statMemorized').textContent = p.memorizedIds.length + ' 단어';
+      document.getElementById('statConfused').textContent = p.confusedIds.length + ' 단어';
+      const unlocked = getUnlockedMaxLesson();
+      const cnt = window.LESSONS_DATA.filter(l => l.lessonNo <= unlocked).reduce((s, l) => s + (l.vocab ? l.vocab.length : 0), 0);
+      document.getElementById('statUnlocked').textContent = '제' + unlocked + '과 (' + (cnt || unlocked * 12) + '단어)';
+      document.getElementById('wrongCountBadge').textContent = p.wrongNotes.length;
+    }
+
+    function selectStage(id) { state.stageId = id; state.lessonNo = (id - 1) * 10 + 1; state.step = 1; renderAll(); }
+    function selectLesson(no) {
+      const m = SYLLABUS_40.find(s => s.lessonNo === no);
+      if (m) state.stageId = m.stageId;
+      state.lessonNo = no; state.step = 1; state.mainView = 'study';
+      document.getElementById('studyView').style.display = 'block';
+      document.getElementById('secondaryView').style.display = 'none';
+      renderAll();
+    }
+    function selectStep(step) {
+      state.step = step;
+      document.querySelectorAll('.step-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === step));
+      renderLessonStep();
+    }
+
+    function renderStageGrid() {
+      document.getElementById('stageGrid').innerHTML = STAGES_META.map(st => {
+        const s = (st.id - 1) * 10 + 1, e = st.id * 10;
+        const passed = state.progress.passedLessons.filter(n => n >= s && n <= e).length;
+        const loaded = window.LESSONS_DATA.filter(l => l.lessonNo >= s && l.lessonNo <= e).length;
+        return '<button class="stage-card ' + (state.stageId === st.id ? 'active' : '') + '" onclick="selectStage(' + st.id + ')">'
+          + '<div class="stage-top"><span class="stage-code">' + st.code + ' · ' + st.level + '</span><span class="stage-progress-txt">' + passed + '/10</span></div>'
+          + '<div class="stage-title">' + st.title + '</div>'
+          + '<div class="stage-sub">' + st.desc + (loaded ? ' (' + loaded + '과 수록)' : '') + '</div></button>';
+      }).join('');
+    }
+
+    function renderLessonGrid() {
+      const st = STAGES_META.find(x => x.id === state.stageId);
+      document.getElementById('lessonPanelTitle').textContent = st.code + ' · ' + st.title + ' (' + st.level + ')';
+      document.getElementById('lessonGrid').innerHTML = SYLLABUS_40.filter(x => x.stageId === state.stageId).map(item => {
+        const has = !!getLesson(item.lessonNo);
+        const passed = state.progress.passedLessons.includes(item.lessonNo);
+        const num = String(item.lessonNo).padStart(2, '0');
+        return '<button class="lesson-btn ' + (state.lessonNo === item.lessonNo ? 'active' : '') + ' ' + (has ? '' : 'upcoming') + '" onclick="selectLesson(' + item.lessonNo + ')">'
+          + '<div class="lesson-btn-top"><span class="lesson-num">第' + num + '課</span>'
+          + (passed ? '<span class="hanko-stamp">合格</span>' : '<span style="font-size:0.7rem;color:var(--ink-light);">' + (has ? '학습' : '예정') + '</span>')
+          + '</div><div class="lesson-name">' + item.title + '</div></button>';
+      }).join('');
+    }
+
+    function toggleVocabFlag(id, type) {
+      const a = type === 'mem' ? state.progress.memorizedIds : state.progress.confusedIds;
+      const b = type === 'mem' ? state.progress.confusedIds : state.progress.memorizedIds;
+      const i = a.indexOf(id);
+      if (i >= 0) a.splice(i, 1);
+      else { a.push(id); const j = b.indexOf(id); if (j >= 0) b.splice(j, 1); }
+      saveProgress();
+      if (state.mainView === 'vocab') renderAllVocabView(); else renderLessonStep();
+    }
+
+    function renderLessonStep() {
+      const box = document.getElementById('lessonStepContent');
+      const lesson = getLesson(state.lessonNo);
+      const syl = SYLLABUS_40.find(s => s.lessonNo === state.lessonNo);
+      if (!lesson) {
+        box.innerHTML = '<div class="panel" style="text-align:center;padding:38px 20px;">'
+          + '<div class="jp-serif" style="font-size:1.2rem;color:var(--ai);font-weight:700;margin-bottom:8px;">第' + state.lessonNo + '課 · ' + (syl ? syl.title : '') + '</div>'
+          + '<p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:8px;">문법: ' + (syl ? syl.grammar : '-') + ' | 상황: ' + (syl ? syl.situation : '-') + '</p>'
+          + '<p style="font-size:0.82rem;color:var(--ink-light);">하단 <code>registerLessons([ ... ])</code>에 이 과 데이터를 붙여넣으면 즉시 학습 화면이 열립니다.</p></div>';
+        return;
+      }
+
+      const passed = state.progress.passedLessons.includes(lesson.lessonNo);
+      let html = '<div class="lesson-intro"><div><h2>第' + lesson.lessonNo + '課 · ' + lesson.title + '</h2>'
+        + '<p>' + (lesson.grammarTitle || syl.grammar) + ' &nbsp;|&nbsp; ' + (lesson.situation || syl.situation) + '</p></div>'
+        + (passed ? '<span class="hanko-stamp lg">合格</span>' : '<span class="chip">새 단어 ' + lesson.vocab.length + '개</span>') + '</div>';
+
+      if (state.step === 1) {
+        html += '<div class="vocab-grid">' + lesson.vocab.map(v => {
+          const isMem = state.progress.memorizedIds.includes(v.id);
+          const isConf = state.progress.confusedIds.includes(v.id);
+          const jp = v.ruby || v.jp || v.word || '';
+          return '<div class="vocab-card ' + (isMem ? 'memorized' : '') + ' ' + (isConf ? 'confused' : '') + '">'
+            + '<div class="vocab-top"><span class="pos-tag">' + (v.pos || '어휘') + '</span>'
+            + '<button class="tts-btn" data-tts="' + stripRuby(jp) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>'
+            + '<div class="vocab-jp">' + jp + '</div><div class="vocab-kr">' + (v.kr || v.meaning || '') + '</div>'
+            + (v.tip ? '<div class="vocab-tip">' + v.tip + '</div>' : '')
+            + '<div class="vocab-actions">'
+            + '<button class="mini-btn ' + (isMem ? 'is-mem' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'mem\')">암기 완료</button>'
+            + '<button class="mini-btn ' + (isConf ? 'is-conf' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'conf\')">헷갈림</button></div></div>';
+        }).join('') + '</div>';
+      } else if (state.step === 2) {
+        const items = Array.isArray(lesson.grammar) ? lesson.grammar : [lesson.grammar];
+        html += '<div class="grammar-stack">' + items.map(g => '<div class="grammar-card">'
+          + '<div class="grammar-title">' + g.title + '</div>'
+          + (g.formula ? '<div class="formula-box">[접속 공식] ' + g.formula + '</div>' : '')
+          + '<div class="grammar-desc">' + (g.desc || g.explanation || '') + '</div>'
+          + (g.compare ? '<div class="compare-box"><strong>주의점:</strong> ' + g.compare + '</div>' : '')
+          + ((g.polite || g.casual) ? '<div class="register-grid">'
+            + '<div class="register-box polite"><span class="register-label">존댓말 (정중체)</span><div class="register-jp">' + (g.polite?.jp || g.polite || '') + '</div><div class="register-note">' + (g.polite?.note || '') + '</div></div>'
+            + '<div class="register-box casual"><span class="register-label">반말 (보통체)</span><div class="register-jp">' + (g.casual?.jp || g.casual || '') + '</div><div class="register-note">' + (g.casual?.note || '') + '</div></div></div>' : '')
+          + '</div>').join('') + '</div>';
+      } else if (state.step === 3) {
+        html += '<div class="example-list">' + lesson.examples.map((ex, i) => '<div class="example-card">'
+          + '<div class="example-row"><div><span class="reg-pill polite">존댓말</span><div class="example-jp">' + (ex.polite || ex.jp || '') + '</div></div>'
+          + '<button class="tts-btn" data-tts="' + stripRuby(ex.polite || ex.jp) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>'
+          + (ex.casual ? '<div class="example-row"><div><span class="reg-pill casual">반말</span><div class="example-jp">' + ex.casual + '</div></div>'
+            + '<button class="tts-btn" data-tts="' + stripRuby(ex.casual) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>' : '')
+          + '<div class="example-kr">' + (i + 1) + '. ' + ex.kr + '</div>'
+          + '<div class="example-meta">' + (ex.note ? '<span>' + ex.note + '</span>' : '') + (ex.tags || []).map(t => '<span class="chip">' + t + '</span>').join('') + '</div></div>').join('') + '</div>';
+      } else if (state.step === 4) {
+        const d = lesson.dialogue;
+        html += '<div class="panel"><div class="dialogue-toolbar"><div><div class="panel-title" style="font-size:1rem;">' + (d.title || '실전 여행 대화') + '</div><div class="panel-hint">' + (d.scene || '') + '</div></div>'
+          + '<div style="display:flex;flex-wrap:wrap;gap:6px;">'
+          + '<button class="tool-btn" onclick="speakDialogueAll(' + lesson.lessonNo + ')">전체 듣기</button>'
+          + '<button class="tool-btn ' + (state.dialogueMask === 'none' ? 'active' : '') + '" onclick="state.dialogueMask=\'none\';renderLessonStep()">전체 보기</button>'
+          + '<button class="tool-btn ' + (state.dialogueMask === 'traveler' ? 'active' : '') + '" onclick="state.dialogueMask=\'traveler\';renderLessonStep()">여행자 가리기</button>'
+          + '<button class="tool-btn ' + (state.dialogueMask === 'all' ? 'active' : '') + '" onclick="state.dialogueMask=\'all\';renderLessonStep()">일본어 가리기</button></div></div>'
+          + '<div class="dialogue-list">' + d.turns.map(t => {
+            const isTr = t.role === 'traveler' || String(t.speaker).includes('여행자');
+            const masked = state.dialogueMask === 'all' || (state.dialogueMask === 'traveler' && isTr);
+            return '<div class="turn-card ' + (isTr ? 'traveler' : 'local') + '"><div style="flex:1;"><div class="turn-speaker"><span>' + t.speaker + '</span>' + (t.grammar ? '<span class="chip">' + t.grammar + '</span>' : '') + '</div>'
+              + '<div class="turn-jp ' + (masked ? 'masked' : '') + '" onclick="this.classList.toggle(\'revealed\')">' + t.jp + '</div><div class="turn-kr">' + t.kr + '</div></div>'
+              + '<button class="tts-btn" data-tts="' + stripRuby(t.jp) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>';
+          }).join('') + '</div></div>';
+      } else if (state.step === 5) {
+        const ans = state.quizAnswers[lesson.lessonNo] || {}, sub = state.quizSubmitted[lesson.lessonNo];
+        html += '<div class="quiz-list">' + lesson.quiz.map((q, i) => '<div class="quiz-card"><div class="quiz-q">Q' + (i + 1) + '. ' + q.q + '</div><div class="quiz-options">'
+          + q.options.map((opt, oi) => {
+            let c = '';
+            if (sub) { if (oi === q.answer) c = 'correct'; else if (ans[q.id] === oi) c = 'wrong'; }
+            else if (ans[q.id] === oi) c = 'selected';
+            return '<button class="quiz-opt ' + c + '" onclick="selectQuizOpt(' + lesson.lessonNo + ',\'' + q.id + '\',' + oi + ')">' + (oi + 1) + '. ' + opt + '</button>';
+          }).join('') + '</div>' + (sub ? '<div class="quiz-explain"><strong>해설:</strong> ' + q.explain + '</div>' : '') + '</div>').join('') + '</div>'
+          + '<div style="margin-top:16px;">' + (!sub ? '<button class="primary-btn" onclick="submitQuiz(' + lesson.lessonNo + ')">채점하고 合格 도장 받기</button>' : '<button class="tool-btn" onclick="retryQuiz(' + lesson.lessonNo + ')">다시 풀기</button>') + '</div>'
+          + (sub ? '<div class="result-banner ' + (sub.score >= 80 ? 'passed' : 'failed') + '"><div><strong style="color:' + (sub.score >= 80 ? 'var(--matcha)' : 'var(--shu)') + ';">' + sub.score + '점 (' + sub.correct + '/' + sub.total + ')</strong> — ' + (sub.score >= 80 ? '합격 기준(80점) 통과!' : '오답 노트를 확인하고 다시 도전해 보세요.') + '</div>' + (sub.score >= 80 ? '<span class="hanko-stamp lg">合格</span>' : '') + '</div>' : '');
+      }
+
+      html += '<div class="step-footer">'
+        + (state.step > 1 ? '<button class="tool-btn" onclick="selectStep(' + (state.step - 1) + ')">← 이전 단계</button>' : '<span></span>')
+        + (state.step < 5 ? '<button class="primary-btn" onclick="selectStep(' + (state.step + 1) + ')">다음 단계 →</button>' : '<button class="tool-btn" onclick="selectLesson(' + Math.min(40, lesson.lessonNo + 1) + ')">다음 과(第' + (lesson.lessonNo + 1) + '課) →</button>')
+        + '</div>';
+      box.innerHTML = html;
+    }
+
+    function selectQuizOpt(no, qid, oi) {
+      if (state.quizSubmitted[no]) return;
+      if (!state.quizAnswers[no]) state.quizAnswers[no] = {};
+      state.quizAnswers[no][qid] = oi;
+      renderLessonStep();
+    }
+    function submitQuiz(no) {
+      const l = getLesson(no), ans = state.quizAnswers[no] || {};
+      let ok = 0;
+      l.quiz.forEach(q => {
+        if (ans[q.id] === q.answer) ok++;
+        else if (!state.progress.wrongNotes.some(w => w.id === q.id)) {
+          state.progress.wrongNotes.unshift({ id: q.id, lessonNo: no, q: q.q, correctText: q.options[q.answer], explain: q.explain });
+        }
+      });
+      const score = Math.round((ok / l.quiz.length) * 100);
+      state.quizSubmitted[no] = { correct: ok, total: l.quiz.length, score };
+      if (score >= 80 && !state.progress.passedLessons.includes(no)) state.progress.passedLessons.push(no);
+      saveProgress(); renderAll();
+    }
+    function retryQuiz(no) { delete state.quizSubmitted[no]; state.quizAnswers[no] = {}; renderLessonStep(); }
+
+    function renderRoadmapView() {
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">전체 40과 커리큘럼 목차</div><button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div><div class="table-wrap"><table><thead><tr><th>과</th><th>Stage</th><th>주제</th><th>핵심 문법</th><th>상태</th></tr></thead><tbody>'
+        + SYLLABUS_40.map(s => '<tr style="cursor:pointer;" onclick="selectLesson(' + s.lessonNo + ')"><td><strong>第' + s.lessonNo + '課</strong></td><td>Stage ' + s.stageId + '</td><td>' + s.title + '</td><td class="jp-sans">' + s.grammar + '</td><td>' + (state.progress.passedLessons.includes(s.lessonNo) ? '<span class="hanko-stamp">合格</span>' : (getLesson(s.lessonNo) ? '<span class="chip">학습 가능</span>' : '<span style="color:var(--ink-light);">예정</span>')) + '</td></tr>').join('')
+        + '</tbody></table></div></div>';
+    }
+    function renderVerbMatrixView() {
+      const rows = [
+        ['명사 (ホテル)', 'ホテルです / じゃないです', 'ホテルだ / じゃない', 'ホテルでした / じゃなかったです', 'ホテルだった / じゃなかった'],
+        ['い형용사 (おいしい)', 'おいしいです / おいしくないです', 'おいしい / おいしくない', 'おいしかったです / おいしくなかったです', 'おいしかった / おいしくなかった'],
+        ['な형용사 (静か)', '静かです / 静かじゃないです', '静かだ / 静かじゃない', '静かでした / 静かじゃなかったです', '静かだった / 静かじゃなかった'],
+        ['1그룹 동사 (行く)', '行きます / 行きません', '行く / 行かない', '行きました / 行きませんでした', '行った / 行かなかった'],
+        ['2그룹 동사 (食べる)', '食べます / 食べません', '食べる / 食べない', '食べました / 食べませんでした', '食べた / 食べなかった'],
+        ['3그룹 (する / 来る)', 'します・来ます', 'する・来る(くる)', 'しました・来ました', 'した・来た(きた)']
+      ];
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">품사별 존댓말 ↔ 반말 활용 도식표</div><button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div><div class="table-wrap"><table><thead><tr><th>품사</th><th>존댓말 현재</th><th>반말 현재</th><th>존댓말 과거</th><th>반말 과거</th></tr></thead><tbody>'
+        + rows.map(r => '<tr>' + r.map((c, i) => '<td class="' + (i ? 'jp-sans' : '') + '">' + (i ? c : '<strong>' + c + '</strong>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
+    }
+    function renderAllVocabView() {
+      const unlocked = getUnlockedMaxLesson();
+      let all = [];
+      window.LESSONS_DATA.forEach(l => l.vocab.forEach(v => all.push(Object.assign({}, v, { lessonNo: l.lessonNo }))));
+      if (state.vocabFilter === 'unlocked') all = all.filter(v => v.lessonNo <= unlocked);
+      if (state.vocabFilter === 'confused') all = all.filter(v => state.progress.confusedIds.includes(v.id));
+      if (state.vocabFilter === 'memorized') all = all.filter(v => state.progress.memorizedIds.includes(v.id));
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">통합 누적 단어장 (' + all.length + '단어)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">'
+        + '<button class="tool-btn ' + (state.vocabFilter === 'all' ? 'active' : '') + '" onclick="state.vocabFilter=\'all\';renderAllVocabView()">전체</button>'
+        + '<button class="tool-btn ' + (state.vocabFilter === 'unlocked' ? 'active' : '') + '" onclick="state.vocabFilter=\'unlocked\';renderAllVocabView()">해금 (1~' + unlocked + '과)</button>'
+        + '<button class="tool-btn ' + (state.vocabFilter === 'confused' ? 'active' : '') + '" onclick="state.vocabFilter=\'confused\';renderAllVocabView()">헷갈림</button>'
+        + '<button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div></div><div class="vocab-grid">'
+        + (all.length ? all.map(v => {
+          const jp = v.ruby || v.jp || '';
+          const isMem = state.progress.memorizedIds.includes(v.id), isConf = state.progress.confusedIds.includes(v.id);
+          return '<div class="vocab-card ' + (isMem ? 'memorized' : '') + ' ' + (isConf ? 'confused' : '') + '"><div class="vocab-top"><span class="pos-tag">第' + v.lessonNo + '課 · ' + v.pos + '</span><button class="tts-btn" data-tts="' + stripRuby(jp) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div><div class="vocab-jp">' + jp + '</div><div class="vocab-kr">' + (v.kr || v.meaning || '') + '</div><div class="vocab-actions"><button class="mini-btn ' + (isMem ? 'is-mem' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'mem\')">암기</button><button class="mini-btn ' + (isConf ? 'is-conf' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'conf\')">헷갈림</button></div></div>';
+        }).join('') : '<p style="color:var(--ink-muted);">해당 단어가 없습니다.</p>') + '</div></div>';
+    }
+    function removeWrongNote(id) { state.progress.wrongNotes = state.progress.wrongNotes.filter(w => w.id !== id); saveProgress(); renderWrongNoteView(); }
+    function renderWrongNoteView() {
+      const notes = state.progress.wrongNotes;
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">오답 노트 (' + notes.length + '문항)</div><button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div>'
+        + (notes.length ? '<div class="quiz-list">' + notes.map(w => '<div class="quiz-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="pos-tag">第' + w.lessonNo + '課</span><button class="tool-btn" onclick="removeWrongNote(\'' + w.id + '\')">삭제</button></div><div class="quiz-q">' + w.q + '</div><div style="color:var(--matcha);font-weight:700;font-size:0.9rem;">정답: ' + w.correctText + '</div><div class="quiz-explain">' + w.explain + '</div></div>').join('') + '</div>' : '<p style="color:var(--ink-muted);padding:16px 0;">오답 노트가 비어 있습니다.</p>') + '</div>';
+    }
+    function renderAll() {
+      updateStats(); renderStageGrid(); renderLessonGrid();
+      document.querySelectorAll('.step-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === state.step));
+      renderLessonStep();
+    }
+    document.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+
+  <!-- 2. 과별 데이터 등록 영역 (여기에 1~5과, 6~10과 등을 각각 추가하세요) -->
+    <script>
+    const R = s => String(s || '').replace(/([一-龥々]+)\[([ぁ-んァ-ンー]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+    const L = (no, title, gTitle, sit, vocab, g, ex, dlg, quiz) => ({
+      lessonNo: no, stageId: 1, title, grammarTitle: gTitle, situation: sit,
+      vocab: vocab.map((s, i) => { const [pos, jp, kr, tip] = s.split('|'); return { id: `l${no}v${i+1}`, pos, ruby: R(jp), kr, tip: tip || '' }; }),
+      grammar: [{ title: g[0], formula: g[1], desc: g[2], compare: g[3], polite: { jp: R(g[4]), note: g[5] }, casual: { jp: R(g[6]), note: g[7] } }],
+      examples: ex.map(e => ({ polite: R(e[0]), casual: R(e[1]), kr: e[2], note: e[3] || '', tags: [] })),
+      dialogue: { title: dlg[0], scene: dlg[1], turns: dlg[2].map(t => ({ role: t[0] === 't' ? 'traveler' : 'local', speaker: t[1], jp: R(t[2]), kr: t[3], grammar: t[4] || '' })) },
+      quiz: quiz.map((q, i) => ({ id: `l${no}q${i+1}`, q: q[0], options: q[1].split('|'), answer: q[2], explain: q[3] }))
+    });
+
+    registerLessons([
+      L(1, '여행 인사와 자기소개', '명사문 ~です / ~じゃないです & 반말 ~だ', '공항·숙소 첫인사',
+        ['명사|私[わたし]|저 / 나|정중한 1인칭', '명사|日本[にほん]|일본|일본인: 日本人', '명사|韓国[かんこく]|한국|한국인: 韓国人', '명사|旅行[りょこう]|여행|일본 여행: 日本旅行', '명사|名前[なまえ]|이름|높임: お名前', '명사|友達[ともだち]|친구|동행자 소개', '명사|人[ひと]|사람|한국 사람: 韓国の人', '인사|はじめまして|처음 뵙겠습니다|첫인사', '인사|こんにちは|안녕하세요|낮 인사', '인사|ありがとうございます|감사합니다|반말: ありがとう', '인사|すみません|실례합니다/죄송합니다|호출·사과 만능', '감탄사|はい / いいえ|네 / 아니요|반말: うん / ううん'],
+        ['명사문 기본 (~は ~です) & 의문문', 'A は B です / A は B じゃないです / ~ですか', '주어 뒤에 주제 조사 は(발음: わ)를 붙이고 명사 끝에 です를 붙입니다. 끝에 か만 붙이면 질문이 됩니다.', '조사 は는 반드시 「와(wa)」로 발음합니다.', '私[わたし]は韓国人[かんこくじん]です。', '직원·낯선 사람에게 정중하게 (~です)', '私[わたし]は韓国人[かんこくじん]だよ。', '친구·혼잣말에서는 だ 또는 생략'],
+        [
+          ['はじめまして。私[わたし]は韓国[かんこく]の人[ひと]です。', 'はじめまして。私[わたし]、韓国[かんこく]の人[ひと]だよ。', '처음 뵙겠습니다. 저는 한국 사람입니다.', '명사 + の + 명사'],
+          ['日本[にほん]旅行[りょこう]ですか。— はい、旅行[りょこう]です。', '日本[にほん]旅行[りょこう]？ — うん、旅行[りょこう]だよ。', '일본 여행입니까? — 네, 여행입니다.', '의문문 ~ですか'],
+          ['日本人[にほんじん]じゃないです。韓国人[かんこくじん]です。', '日本人[にほんじん]じゃないよ。韓国人[かんこくじん]だよ。', '일본인이 아닙니다. 한국인입니다.', '명사 부정 ~じゃないです']
+        ],
+        ['숙소 라운지에서 첫인사', '게스트하우스 스태프와 인사하기', [
+          ['l', '스태프', 'こんにちは！はじめまして。', '안녕하세요! 처음 뵙겠습니다.', '첫인사'],
+          ['t', '여행자', 'こんにちは。私[わたし]はミンです。', '안녕하세요. 저는 민입니다.', '~は ~です'],
+          ['l', '스태프', '韓国[かんこく]の人[ひと]ですか。', '한국 분이신가요?', '~ですか'],
+          ['t', '여행자', 'はい、韓国人[かんこくじん]です。日本[にほん]旅行[りょこう]です。', '네, 한국인입니다. 일본 여행이에요.', '명사 긍정'],
+          ['l', '스태프', 'こちらは友達[ともだち]ですか。', '이분은 친구분이신가요?', '友達'],
+          ['t', '여행자', 'はい、私[わたし]の友達[ともだち]です。ありがとうございます。', '네, 제 친구입니다. 감사합니다.', '私の友達']
+        ]],
+        [
+          ['「저는 한국인입니다」 빈칸 조사는? 私( )韓国人です。', 'が|は|を|に', 1, '주제 조사 は(발음: わ)를 씁니다.'],
+          ['점원을 부르거나 사과할 때 쓰는 만능 표현은?', 'はじめまして|すみません|こんにちは|いいえ', 1, 'すみません은 호출·사과 모두 쓰입니다.'],
+          ['「일본인이 아닙니다」의 정중한 부정은?', '日本人です|日本人じゃないです|日本人ですか|日本人だ', 1, '명사 부정은 ~じゃないです입니다.'],
+          ['「友達」의 읽기와 뜻은?', 'なまえ(이름)|りょこう(여행)|ともだち(친구)|ひと(사람)', 2, '友達는 ともだち(친구)입니다.'],
+          ['「ありがとうございます」의 반말은?', 'ありがとう|ありがとうだ|ありがとうです|ありがとない', 0, '감사합니다의 반말은 ありがとう입니다.'],
+          ['「여행」을 뜻하는 한자는?', '日本|韓国|旅行|名前', 2, '旅行(りょこう)이 여행입니다.'],
+          ['상대 이름 앞 높임말은? ( )名前', 'ご|お|の|は', 1, 'お名前라고 합니다.'],
+          ['반말 「응, 여행이야」는?', 'はい、旅行です|うん、旅行だよ|いいえ、旅行だ|ううん、旅行です', 1, 'はい→うん, です→だよ입니다.']
+        ]
+      ),
+
+      L(2, '식당·카페 주문의 시작', '지시어 これ/それ/あれ + ~をください', '식당·카페 메뉴 주문',
+        ['지시어|これ|이것|내 가까운 것', '지시어|それ|그것|상대 가까운 것', '지시어|あれ|저것|둘 다 먼 것', '의문사|どれ|어느 것|셋 이상 선택', '명사|メニュー|메뉴판|メニューをください', '명사|お水[みず]|물|식당 정중 표현', '명사|コーヒー|커피|장음 주의', '명사|ラーメン|라멘|대표 메뉴', '명사|お茶[ちゃ]|차(녹차)|기본 무료 음료', '명사|ビール|맥주|생맥주: 生ビール', '명사|パン|빵|외래어 명사', '표현|ください|~ 주세요|명사 + をください'],
+        ['지시어 & 주문 패턴 (~をください)', 'これ/それ/あれ + をください  |  명사 앞: この/その/あの + 명사', '메뉴 이름을 몰라도 가리키며 「これをください」로 주문합니다. 명사 두 개는 と로 연결합니다.', '단독은 これ, 명사 앞은 この(このパン)로 바뀝니다.', 'すみません、これとコーヒーをください。', '점원에게 주문할 때 (~をください)', 'お水[みず]、ちょうだい。', '친한 사이에는 ちょうだい(줘)'],
+        [
+          ['すみません、メニューをください。', 'メニュー、ちょうだい。', '실례합니다, 메뉴판 주세요.', '주문 1순위 패턴'],
+          ['これはラーメンですか。— はい、そうです。', 'これ、ラーメン？ — うん、そうだよ。', '이것은 라멘인가요? — 네, 그렇습니다.', 'これ + は'],
+          ['コーヒーとパンをください。', 'コーヒーとパン、ちょうだい。', '커피와 빵을 주세요.', '조사 と(~와/과)']
+        ],
+        ['식당에서 첫 주문하기', '메뉴판을 보고 라멘과 맥주 주문', [
+          ['l', '점원', 'いらっしゃいませ！こんにちは。', '어서 오세요! 안녕하세요.', '매장 인사'],
+          ['t', '여행자', 'すみません、メニューをください。', '실례합니다, 메뉴판 주세요.', '~をください'],
+          ['l', '점원', 'はい、こちらです。お水[みず]もどうぞ。', '네, 여기 있습니다. 물도 드세요.', 'お水'],
+          ['t', '여행자', 'ありがとうございます。これは何[なん]ですか。', '감사합니다. 이것은 무엇인가요?', 'これは~'],
+          ['l', '점원', 'それはラーメンです。', '그것은 라멘입니다.', 'それ'],
+          ['t', '여행자', 'じゃあ、これをください。ビールもください。', '그럼 이거 주세요. 맥주도 주세요.', '조사 も']
+        ]],
+        [
+          ['「이거 주세요」의 올바른 표현은?', 'これをください|これはください|それにください|あれがください', 0, '[명사 + をください]가 주문 기본입니다.'],
+          ['상대방(점원) 가까운 물건 지시어는?', 'これ|それ|あれ|どれ', 1, '상대 가까운 것은 それ입니다.'],
+          ['「이 라멘」의 올바른 형태는?', 'これラーメン|このラーメン|それラーメン|どれラーメン', 1, '명사 앞에서는 この로 바뀝니다.'],
+          ['「お茶」의 읽기와 뜻은?', 'おみず(물)|おちゃ(차)|パン(빵)|ビール(맥주)', 1, 'お茶는 おちゃ(차)입니다.'],
+          ['「커피와 빵」 빈칸 조사는? コーヒー( )パン', 'は|と|の|か', 1, '명사 나열은 と입니다.'],
+          ['「맥주도 주세요」는?', 'ビールはください|ビールもください|ビールとください|ビールかください', 1, 'も는 "~도"입니다.'],
+          ['「ビール」의 뜻은?', '커피|빵|맥주|메뉴', 2, 'ビール는 맥주입니다.'],
+          ['반말 「물 좀 줘」는?', 'お水をください|お水、ちょうだい|お水ですか|お水じゃない', 1, '반말 부탁은 ちょうだい입니다.']
+        ]
+      ),
+
+      L(3, '가격 묻기와 편의점 계산', '가격 (~はいくらですか) & 수량 (ひとつ·ふたつ)', '편의점·식당 결제',
+        ['의문사|いくら|얼마|これはいくらですか', '명사|円[えん]|엔|일본 화폐 단위', '수사|ひとつ|하나(1개)|만능 수량 표현', '수사|ふたつ|둘(2개)|パンをふたつ', '수사|みっつ|셋(3개)|촉음 주의', '명사|お会計[かいけい]|계산|お会計お願いします', '명사|レシート|영수증|편의점 필수', '명사|袋[ふくろ]|봉투|유료 봉투 확인', '명사|カード|카드|カードでお願いします', '명사|現金[げんきん]|현금|현금 전용 확인', '표현|お願[ねが]いします|부탁합니다|정중한 요청', '표현|どうぞ|자, 여기요|건넬 때'],
+        ['가격 묻기 & 수량 배치 순서', '[명사 + はいくらですか]  |  [명사 + を + ひとつ/ふたつ + ください]', '수량(ひとつ·ふたつ·みっつ)은 조사 を 뒤에 둡니다. 결제 수단은 [수단 + でお願いします]로 말합니다.', '「ふたつラーメン」이 아니라 「ラーメンをふたつください」 순서입니다.', 'すみません、お会計[かいけい]をお願[ねが]いします。', '식당 계산 요청 정중 표현', 'これ、いくら？', '동행자끼리 짧게 가격 묻기'],
+        [
+          ['このパンはいくらですか。— 200円[えん]です。', 'このパン、いくら？ — 200円[えん]だよ。', '이 빵은 얼마인가요? — 200엔입니다.', '~はいくらですか'],
+          ['コーヒーをふたつと、お茶[ちゃ]をひとつください。', 'コーヒーふたつと、お茶[ちゃ]ひとつちょうだい。', '커피 두 잔이랑 차 한 잔 주세요.', '수량 배치 순서'],
+          ['カードでお願[ねが]いします。', 'カードでいい？', '카드로 부탁합니다.', '수단 조사 で']
+        ],
+        ['편의점 계산대에서 결제하기', '빵과 물을 고르고 카드로 계산', [
+          ['t', '여행자', 'すみません、このパンはいくらですか。', '실례합니다, 이 빵은 얼마인가요?', '~はいくらですか'],
+          ['l', '점원', '180円[えん]です。', '180엔입니다.', '円'],
+          ['t', '여행자', 'これをふたつと、お水[みず]をひとつお願[ねが]いします。', '이거 두 개랑 물 하나 부탁합니다.', '수량 + お願いします'],
+          ['l', '점원', '袋[ふくろ]はおつけしますか。', '봉투 담아드릴까요?', '袋'],
+          ['t', '여행자', 'はい、お願[ねが]いします。カードでいいですか。', '네, 부탁합니다. 카드로 괜찮나요?', 'カードで'],
+          ['l', '점원', 'はい、どうぞ。レシートです。', '네, 여기요. 영수증입니다.', 'どうぞ·レシート']
+        ]],
+        [
+          ['「이것은 얼마입니까?」는?', 'これはどれですか|これはいくらですか|これは何ですか|これはふたつですか', 1, '가격 질문은 いくら입니다.'],
+          ['「라멘 두 그릇 주세요」 올바른 어순은?', 'ふたつラーメンをください|ラーメンをふたつください|ラーメンはふたつください|ラーメンにふたつください', 1, '수량은 を 뒤에 둡니다.'],
+          ['식당 계산 요청 표현은?', 'お会計お願いします|はじめまして|メニューをください|お水をください', 0, 'お会計가 계산입니다.'],
+          ['「現金」의 읽기와 뜻은?', 'ふくろ(봉투)|げんきん(현금)|えん(엔)|かいけい(계산)', 1, '現金은 げんきん(현금)입니다.'],
+          ['하나·둘·셋 순서로 빈칸은? ひとつ·ふたつ·( )', 'よっつ|みっつ|いつつ|むっつ', 1, '3개는 みっつ입니다.'],
+          ['편의점에서 「袋(ふくろ)」의 뜻은?', '영수증|봉투|카드|현금', 1, '袋는 봉투/비닐봉지입니다.'],
+          ['「카드로 부탁합니다」 빈칸 조사는? カード( )お願いします。', 'は|で|の|を', 1, '결제 수단 뒤에는 で를 씁니다.'],
+          ['건네며 「자, 여기요」라고 할 때는?', 'どうぞ|どうも|いくら|いいえ', 0, 'どうぞ는 건넬 때 씁니다.']
+        ]
+      ),
+
+      L(4, '길 찾기와 위치 설명', '장소 지시어 (ここ/そこ/あそこ/どこ) & 방향', '역·화장실 위치 묻기',
+        ['지시어|ここ|여기|내 위치', '지시어|そこ|거기|상대 위치', '지시어|あそこ|저기|멀리 있는 곳', '의문사|どこ|어디|~はどこですか', '명사|駅[えき]|역|길 찾기 기준점', '명사|ホテル|호텔|숙소', '명사|トイレ|화장실|정중: お手洗い', '명사|コンビニ|편의점|필수 시설', '명사|店[みせ]|가게|보통 お店', '명사|右[みぎ]|오른쪽|右です', '명사|左[ひだり]|왼쪽|左です', '부사|まっすぐ|똑바로/직진|길 안내 핵심'],
+        ['장소 묻기 (~はどこですか) & 장소 지시어', '[장소 + はどこですか]  |  [ここ / そこ / あそこ + です]', '찾는 장소 뒤에 はどこですか만 붙이면 됩니다. 선택 질문은 「Aですか、Bですか」로 묻습니다.', '사물은 これ/それ/あれ/どれ, 장소는 ここ/そこ/あそこ/どこ입니다.', 'すみません、トイレはどこですか。', '행인·직원에게 정중하게 위치 묻기', 'トイレ、どこ？', '친구에게는 は·ですか 생략'],
+        [
+          ['すみません、駅[えき]はどこですか。— あそこです。', '駅[えき]、どこ？ — あそこだよ。', '실례합니다, 역은 어디인가요? — 저기입니다.', '~はどこですか'],
+          ['トイレは右[みぎ]ですか、左[ひだり]ですか。', 'トイレ、右[みぎ]？左[ひだり]？', '화장실은 오른쪽인가요, 왼쪽인가요?', '선택 의문문'],
+          ['コンビニはまっすぐです。', 'コンビニはまっすぐだよ。', '편의점은 똑바로 가면 됩니다.', '방향 부사 まっすぐ']
+        ],
+        ['길에서 역과 화장실 위치 묻기', '호텔 근처에서 역·편의점 방향 확인', [
+          ['t', '여행자', 'すみません、駅[えき]はどこですか。', '실례합니다, 역은 어디인가요?', '~はどこですか'],
+          ['l', '현지인', '駅[えき]はまっすぐですよ。', '역은 똑바로 가시면 됩니다.', 'まっすぐ'],
+          ['t', '여행자', 'ホテルは右[みぎ]ですか、左[ひだり]ですか。', '호텔은 오른쪽인가요, 왼쪽인가요?', '右·左'],
+          ['l', '현지인', '左[ひだり]です。あそこです。', '왼쪽입니다. 저기예요.', 'あそこ'],
+          ['t', '여행자', 'コンビニはどこですか。', '편의점은 어디인가요?', 'コンビニ'],
+          ['l', '현지인', 'そこです。トイレもそこですよ。', '거기입니다. 화장실도 거기예요.', 'そこ']
+        ]],
+        [
+          ['「화장실은 어디입니까?」는?', 'トイレはどれですか|トイレはどこですか|トイレはいくらですか|トイレはここですか', 1, '장소 질문은 どこ입니다.'],
+          ['둘 다에게서 먼 장소를 가리키는 말은?', 'ここ|そこ|あそこ|どこ', 2, '멀리 있는 곳은 あそこ입니다.'],
+          ['「똑바로 / 직진」을 뜻하는 부사는?', '右|左|まっすぐ|どこ', 2, 'まっすぐ가 직진입니다.'],
+          ['「右」와 「左」의 올바른 짝은?', '오른쪽-みぎ / 왼쪽-ひだり|오른쪽-ひだり / 왼쪽-みぎ|오른쪽-えき / 왼쪽-みせ|오른쪽-ここ / 왼쪽-そこ', 0, '右(みぎ), 左(ひだり)입니다.'],
+          ['「コンビニ」의 뜻은?', '호텔|화장실|편의점|가게', 2, 'コンビニ는 편의점입니다.'],
+          ['「駅」의 읽기와 뜻은?', 'みせ(가게)|えき(역)|ひと(사람)|みず(물)', 1, '駅는 えき(역)입니다.'],
+          ['「여기」를 뜻하는 장소 지시어는?', 'これ|ここ|そこ|あれ', 1, '장소 여기는 ここ입니다.'],
+          ['반말로 「가게 어디야?」는?', 'お店はどこですか|お店、どこ？|お店、どれ？|お店、いくら？', 1, '장소는 どこ로 묻습니다.']
+        ]
+      ),
+
+      L(5, '시간 확인과 존재 표현', '존재 동사 あります / います & 조사 に', '영업시간·주변 시설 확인',
+        ['명사|今[いま]|지금|지금 몇 시: 今何時', '의문사|何時[なんじ]|몇 시|시간 묻기', '명사|今日[きょう]|오늘|일정 말하기', '명사|明日[あした]|내일|내일 일정', '명사|昨日[きのう]|어제|과거 시제 짝꿍', '명사|朝[あさ]|아침|아침 시간', '명사|昼[ひる]|낮/점심|점심시간', '명사|夜[よる]|밤/저녁|야경·저녁 일정', '1그룹 동사|ある(あります)|있다(사물/장소)|건물·물건 존재', '2그룹 동사|いる(います)|있다(사람/동물)|사람 존재', '명사|近[ちか]く|근처/주변|駅の近く', '명사|中[なか]|안/속|駅の中'],
+        ['존재 표현 (あります vs います) & 위치 조사 に', '[장소 + に] + [사물 + が + あります] / [사람 + が + います]', '물건·건물·시설이 있을 때는 あります(반말: ある), 사람·동물이 있을 때는 います(반말: いる)를 씁니다.', '존재하는 장소 뒤에는 반드시 조사 に를 씁니다! (호텔 안에 있어요: ホテルの中にあります)', '駅[えき]の近[ちか]くにコンビニがあります。', '사물·장소 존재 정중체 (~があります)', '駅[えき]の近[ちか]くにコンビニがあるよ。', '사물 존재 반말 (~がある)'],
+        [
+          ['すみません、今[いま]何時[なんじ]ですか。— 3時[じ]です。', '今[いま]、何時[なんじ]？ — 3時[じ]だよ。', '실례합니다, 지금 몇 시인가요? — 3시입니다.', '시간 묻기 今何時'],
+          ['ホテルの中[なか]にトイレがあります。', 'ホテルの中[なか]にトイレがあるよ。', '호텔 안에 화장실이 있습니다.', '장소 に + あります'],
+          ['あそこに私[わたし]の友達[ともだち]がいます。', 'あそこに友達[ともだち]がいるよ。', '저기에 제 친구가 있습니다.', '사람 존재 います']
+        ],
+        ['호텔 프런트에서 주변 시설 묻기', '역 근처 편의점과 ATM 위치 확인', [
+          ['t', '여행자', 'すみません、今[いま]何時[なんじ]ですか。', '실례합니다, 지금 몇 시인가요?', '今何時'],
+          ['l', '직원', '今[いま]は夜[よる]の8時[じ]です。', '지금은 밤 8시입니다.', '夜'],
+          ['t', '여행자', 'ホテルの近[ちか]くにコンビニがありますか。', '호텔 근처에 편의점이 있나요?', '~に ~がありますか'],
+          ['l', '직원', 'はい、駅[えき]の近[ちか]くにありますよ。', '네, 역 근처에 있어요.', 'にあります'],
+          ['t', '여행자', '駅[えき]の中[なか]にラーメンの店[みせ]もありますか。', '역 안에 라멘 가게도 있나요?', '中(안)'],
+          ['l', '직원', 'はい、あります。明日[あした]の朝[あさ]もあいていますよ。', '네, 있습니다. 내일 아침에도 열려 있어요.', '明日·朝']
+        ]],
+        [
+          ['「역 근처에 편의점이 있습니다」 알맞은 동사는?', 'います|あります|です|ください', 1, '편의점(건물/사물)은 あります를 씁니다.'],
+          ['「저기에 친구가 있습니다」 알맞은 동사는?', 'あります|います|ですか|いくら', 1, '사람이 있을 때는 います를 씁니다.'],
+          ['존재 장소 뒤 조사 빈칸은? ホテルの中( )トイレがあります。', 'を|で|に|へ', 2, '존재 장소 뒤에는 조사 に를 씁니다.'],
+          ['「지금 몇 시입니까?」는?', '今いくらですか|今何時ですか|今どこですか|今どれですか', 1, '몇 시는 何時(なんじ)입니다.'],
+          ['「어제 · 오늘 · 내일」 올바른 순서는?', 'きのう·きょう·あした|あした·きょう·きのう|きょう·きのう·あした|あさ·ひる·よる', 0, '昨日(きのう)·今日(きょう)·明日(あした)입니다.'],
+          ['「아침 · 낮 · 밤」 올바른 짝은?', 'あさ·ひる·よる|よる·ひる·あさ|いま·なか·ちかく|みぎ·ひだり·なか', 0, '朝(あさ)·昼(ひる)·夜(よる)입니다.'],
+          ['「駅の近く」의 뜻은?', '역 안|역 근처|역 오른쪽|역 왼쪽', 1, '近く(ちかく)는 근처입니다.'],
+          ['「あります」의 반말(사전형)은?', 'いる|ある|だ|ない', 1, 'あります의 반말은 ある입니다.']
+        ]
+      ),
+
+      L(6, '음식 맛과 거리·가격 묘사', 'い형용사 현재·부정 (~いです / ~くないです)', '식당 음식 평가·쇼핑',
+        ['い형용사|おいしい|맛있다|식당 필수 칭찬', 'い형용사|辛[から]い|맵다|라멘·카레 맵기', 'い형용사|甘[あま]い|달다|디저트·음료', 'い형용사|高[たか]い|비싸다/높다|가격·높이', 'い형용사|安[やす]い|싸다|高い 반대말', 'い형용사|大[おお]きい|크다|사이즈 표현', 'い형용사|小[ちい]さい|작다|大きい 반대말', 'い형용사|近[ちか]い|가깝다|거리 묘사', 'い형용사|遠[とお]い|멀다|近い 반대말', 'い형용사|熱[あつ]い|뜨겁다|음식·음료 온도', 'い형용사|冷[つめ]たい|차갑다|찬물·아이스커피', '부사|とても|매우/아주|형용사 강조'],
+        ['い형용사 현재 긍정과 부정', '긍정: [い형용사 + です]  |  부정: [い 탈락 + くないです]', 'い로 끝나는 형용사는 です만 붙이면 존댓말, い를 떼고 くないです를 붙이면 부정입니다. (예외: いい → よくない)', '명사처럼 おいしいじゃないです라고 하지 않도록 주의! 반드시 おいしくないです입니다.', 'このラーメンは辛[から]くないです。', '점원·낯선 사람에게 (~くないです)', 'このラーメン、辛[から]くない。', '반말은 です만 생략'],
+        [
+          ['このラーメンはとてもおいしいです。', 'このラーメン、とてもおいしい。', '이 라멘은 매우 맛있습니다.', 'とても + い형용사'],
+          ['このコーヒーは甘[あま]くないです。', 'このコーヒー、甘[あま]くない。', '이 커피는 달지 않습니다.', '甘い → 甘くない'],
+          ['冷[つめ]たいお水[みず]をください。', '冷[つめ]たいお水[みず]、ちょうだい。', '차가운 물 주세요.', 'い형용사 + 명사']
+        ],
+        ['라멘집에서 맛·가격 묻고 주문', '맵기와 가격을 확인하고 주문하기', [
+          ['t', '여행자', 'すみません、このラーメンは辛[から]いですか。', '실례합니다, 이 라멘은 맵습니까?', 'い형용사 의문'],
+          ['l', '점원', 'いいえ、辛[から]くないです。とてもおいしいですよ。', '아니요, 맵지 않습니다. 아주 맛있어요.', '~くないです'],
+          ['t', '여행자', 'これはいくらですか。', '이건 얼마인가요?', '누적: いくら'],
+          ['l', '점원', '900円[えん]です。高[たか]くないですよ。', '900엔입니다. 비싸지 않아요.', '高くない'],
+          ['t', '여행자', '安[やす]いですね！これと冷[つめ]たいお茶[ちゃ]をください。', '싸네요! 이거랑 차가운 차 주세요.', '冷たいお茶'],
+          ['l', '점원', 'はい、熱[あつ]いですから気[き]をつけてください。', '네, 뜨거우니 조심하세요.', '熱い']
+        ]],
+        [
+          ['「맛있지 않습니다」의 올바른 표현은?', 'おいしいじゃないです|おいしくないです|おいしじゃないです|おいしくありませんでした', 1, 'い형용사 부정은 い 탈락 + くないです입니다.'],
+          ['「차가운 물」의 올바른 표현은?', '冷たいな水|冷たいの水|冷たい水|冷たく水', 2, 'い형용사는 기본형 그대로 명사를 꾸밉니다.'],
+          ['「高い」의 반대말(싸다)은?', '近い|安い|小さい|甘い', 1, '安い(やすい)가 싸다입니다.'],
+          ['「このラーメンは辛くないです。」의 뜻은?', '맵습니다|달지 않습니다|맵지 않습니다|뜨겁지 않습니다', 2, '辛い의 부정형 辛くないです입니다.'],
+          ['반말 「역에서 가까워?」는?', '駅から近いです？|駅から近い？|駅から近だ？|駅から近く？', 1, 'い형용사 반말은 です를 뺍니다.'],
+          ['「とても」의 뜻은?', '조금|매우/아주|전혀|아직', 1, 'とても는 매우입니다.'],
+          ['「熱いコーヒー」의 뜻은?', '차가운 커피|단 커피|뜨거운 커피|비싼 커피', 2, '熱い는 뜨겁다입니다.'],
+          ['「遠い」의 읽기와 뜻은?', 'ちかい(가깝다)|とおい(멀다)|おおきい(크다)|ちいさい(작다)', 1, '遠い는 とおい(멀다)입니다.']
+        ]
+      ),
+
+      L(7, '호텔 객실과 야경 감상', 'い형용사 과거 (~かったです) & な형용사 활용', '호텔 체크인·전망대',
+        ['な형용사|綺麗[きれい]|깨끗하다/예쁘다|대표 예외 な형용사', 'な형용사|静[しず]か|조용하다|객실·동네 묘사', 'な형용사|有名[ゆうめい]|유명하다|有名な店', 'な형용사|便利[べんり]|편리하다|위치·교통 묘사', 'な형용사|親切[しんせつ]|친절하다|직원 칭찬', 'な형용사|好[す]き|좋아하다|~が好きです', '명사|部屋[へや]|방/객실|호텔 방', '명사|夜景[やけい]|야경|전망대 필수', '명사|景色[けしき]|경치/풍경|풍경 전반', 'い형용사|広[ひろ]い|넓다|넓은 방', 'い형용사|狭[せま]い|좁다|広い 반대말', 'い형용사|楽[たの]しい|즐겁다|여행 소감 1순위'],
+        ['い형용사 과거 & な형용사 활용', 'い과거: [어간 + かったです/かった]  |  な수식: [어간 + な + 명사]', 'い형용사 과거는 かったです, な형용사는 명사처럼 です/じゃないです/でした로 활용하며 명사 앞에서만 な를 붙입니다.', '綺麗(きれい)·有名(ゆうめい)는 な형용사! 綺麗な夜景, 綺麗じゃないです가 맞습니다.', 'ホテルの部屋[へや]はとても綺麗[きれい]でした。', 'な형용사 과거 정중체 (~でした)', 'ホテルの部屋[へや]、すごく綺麗[きれい]だった。', 'な형용사 과거 반말 (~だった)'],
+        [
+          ['昨日[きのう]のラーメンはとてもおいしかったです。', '昨日[きのう]のラーメン、とてもおいしかった。', '어제 라멘은 정말 맛있었습니다.', 'い형용사 과거'],
+          ['ここは静[しず]かで便利[べんり]なホテルです。', 'ここは静[しず]かで便利[べんり]なホテルだ。', '여기는 조용하고 편리한 호텔입니다.', 'な형용사 + な + 명사'],
+          ['今日[きょう]はとても楽[たの]しかったです。', '今日[きょう]はすごく楽[たの]しかった！', '오늘은 정말 즐거웠습니다.', '여행 감상 표현']
+        ],
+        ['호텔 객실과 야경 감상 나누기', '객실 상태와 전망을 직원과 이야기하기', [
+          ['t', '여행자', 'この部屋[へや]はとても綺麗[きれい]ですね！', '이 방은 정말 깨끗하네요!', '綺麗'],
+          ['l', '직원', 'ありがとうございます。駅[えき]から近[ちか]くて便利[べんり]ですよ。', '감사합니다. 역에서 가깝고 편리해요.', '便利'],
+          ['t', '여행자', '夜[よる]は静[しず]かですか。', '밤에는 조용한가요?', '静か'],
+          ['l', '직원', 'はい、静[しず]かです。夜景[やけい]が有名[ゆうめい]なホテルです。', '네, 조용합니다. 야경이 유명한 호텔입니다.', '有名な+명사'],
+          ['t', '여행자', '私[わたし]は綺麗[きれい]な景色[けしき]が好[す]きです。', '저는 예쁜 경치를 좋아합니다.', '~が好きです'],
+          ['l', '직원', 'よかったです。どうぞごゆっくり。', '다행이네요. 편히 쉬세요.', 'いい→よかった']
+        ]],
+        [
+          ['「즐거웠습니다」의 올바른 정중체는?', '楽しいでした|楽しかったです|楽しくでした|楽しいかった', 1, 'い형용사 과거는 かったです입니다.'],
+          ['「유명한 가게」의 올바른 표현은?', '有名い店|有名の店|有名な店|有名店', 2, 'な형용사 명사 수식은 な를 붙입니다.'],
+          ['다음 중 진짜 い형용사인 것은?', '綺麗|有名|広い|静か', 2, '広い만 い형용사이고 나머지는 な형용사입니다.'],
+          ['「방이 깨끗하지 않았습니다」는?', '綺麗くなかったです|綺麗じゃなかったです|綺麗ないでした|綺麗ありません', 1, '綺麗는 な형용사이므로 じゃなかったです입니다.'],
+          ['「야경을 좋아합니다」 빈칸 조사는? 夜景( )好きです。', 'を|に|が|で', 2, '好き 앞에는 조사 が를 씁니다.'],
+          ['「좁다」를 뜻하는 형용사는?', '広い|狭い|近い|安い', 1, '狭い(せまい)가 좁다입니다.'],
+          ['「친절한 사람」은?', '親切な人|親切の人|親切い人|親切で人', 0, '親切는 な형용사입니다.'],
+          ['반말 과거 「어제 호텔 조용했어」는?', '静かでした|静かだった|静かかった|静かだ', 1, 'な형용사 반말 과거는 だった입니다.']
+        ]
+      ),
+
+      L(8, '지하철과 택시로 이동하기', '동사 1·2·3그룹 입문 & 이동 동사 + へ/で', '공항·역 대중교통 이동',
+        ['1그룹 동사|行[い]く|가다|行きます', '3그룹 동사|来[く]る|오다|来(き)ます (불규칙)', '1그룹 동사|帰[かえ]る|돌아가다|예외 1그룹: 帰ります', '1그룹 동사|乗[の]る|타다|교통수단 + に乗る', '2그룹 동사|降[お]りる|내리다|降ります (を降りる)', '명사|地下鉄[ちかてつ]|지하철|도심 이동 필수', '명사|電車[でんしゃ]|전철|JR·사철 전반', '명사|タクシー|택시|외래어 명사', '명사|バス|버스|시내·공항 버스', '명사|空港[くうこう]|공항|출입국 이동', '명사|切符[きっぷ]|표/승차권|티켓 구매', '1그룹 동사|歩[ある]く|걷다|歩きます'],
+        ['동사 1·2·3그룹 & 수단 조사 で / 방향 へ', '1그룹: う→い+ます  |  2그룹: る탈락+ます  |  3그룹: する→します, 来る→来(き)ます', '목적지 방향은 [장소 + へ/に + 行きます], 교통수단은 [수단 + で + 行きます]로 연결합니다.', '「지하철로 가다」는 地下鉄で行きます(수단 で), 「지하철을 타다」는 地下鉄に乗ります(승차 に)입니다.', '地下鉄[ちかてつ]で空港[くうこう]へ行[い]きます。', '정중체: ~ます / ~ません / ~ました', '地下鉄[ちかてつ]で空港[くうこう]へ行[い]くよ。', '반말 현재는 사전형 그대로 사용'],
+        [
+          ['明日[あした]電車[でんしゃ]で空港[くうこう]へ行[い]きます。', '明日[あした]電車[でんしゃ]で空港[くうこう]へ行[い]く。', '내일 전철로 공항에 갑니다.', '수단 で + 방향 へ'],
+          ['ここからホテルまでタクシーで帰[かえ]ります。', 'ここからホテルまでタクシーで帰[かえ]る。', '여기서 호텔까지 택시로 돌아갑니다.', '帰る(예외 1그룹)'],
+          ['近[ちか]いですから、バスに乗[の]りません。歩[ある]きます。', '近[ちか]いから、バスに乗[の]らない。歩[ある]くよ。', '가까우니까 버스를 타지 않습니다. 걸어갑니다.', '乗る 부정 乗りません']
+        ],
+        ['역에서 공항 가는 교통편 묻기', '역무원에게 공항행 전철과 표 확인', [
+          ['t', '여행자', 'すみません、空港[くうこう]へ行[い]きます。電車[でんしゃ]が便利[べんり]ですか。', '실례합니다, 공항에 갑니다. 전철이 편리한가요?', '장소 + へ行く'],
+          ['l', '역무원', 'はい、電車[でんしゃ]が便利[べんり]です。ここで切符[きっぷ]をどうぞ。', '네, 전철이 편리합니다. 여기서 표를 사세요.', '切符'],
+          ['t', '여행자', '切符[きっぷ]はいくらですか。', '표는 얼마인가요?', '누적: いくら'],
+          ['l', '역무원', '1200円[えん]です。あの電車[でんしゃ]に乗[の]りますよ。', '1200엔입니다. 저 전철을 타시면 됩니다.', '~に乗る'],
+          ['t', '여행자', 'どの駅[えき]で降[お]りますか。', '어느 역에서 내리나요?', '~で降りる'],
+          ['l', '역무원', '空港[くうこう]駅[えき]で降[お]ります。', '공항역에서 내리시면 됩니다.', '2그룹 降ります']
+        ]],
+        [
+          ['「택시로 갑니다」 빈칸 조사는? タクシー( )行きます。', 'に|を|で|が', 2, '교통수단은 조사 で를 씁니다.'],
+          ['「帰る(돌아가다)」의 ます형은?', '帰ます|帰ります|帰きます|帰べます', 1, '帰る는 예외 1그룹 → 帰ります입니다.'],
+          ['3그룹 「来る」의 ます형 읽기는?', 'くます|きます|こます|くります', 1, '来ます는 きます라고 읽습니다.'],
+          ['「지하철을 탑니다」 빈칸 조사는? 地下鉄( )乗ります。', 'を|で|に|へ', 2, '乗る 앞에는 조사 に를 씁니다.'],
+          ['「내립니다(降りる)」의 올바른 표기는?', '降ります|降りります|降きます|降ます', 0, '2그룹 동사 → 降ります입니다.'],
+          ['「切符」의 읽기와 뜻은?', 'くうこう(공항)|きっぷ(표)|でんしゃ(전철)|ちかてつ(지하철)', 1, '切符는 きっぷ(표)입니다.'],
+          ['「걷지 않습니다」 정중체 부정은?', '歩ません|歩きません|歩くないです|歩いません', 1, '歩く → 歩きます → 歩きません입니다.'],
+          ['반말 「내일 공항에 가」는?', 'あした空港へ行く|あした空港へ行きます|あした空港へ行った|あした空港へ行かない', 0, '동사 현재 반말은 사전형입니다.']
+        ]
+      ),
+
+      L(9, '맛집 식사와 카드·면세 결제', '타동사 + 목적격 を & 동작 장소 で', '레스토랑·면세점 결제',
+        ['2그룹 동사|食[た]べる|먹다|食べます', '1그룹 동사|飲[の]む|마시다|飲みます', '1그룹 동사|買[か]う|사다|買います', '2그룹 동사|見[み]る|보다|見ます', '1그룹 동사|払[はら]う|결제하다/지불하다|カードで払います', '1그룹 동사|撮[と]る|(사진을) 찍다|写真を撮ります', '명사|写真[しゃしん]|사진|관광 필수', '명사|お土産[みやげ]|기념품/선물|면세 쇼핑', '명사|寿司[すし]|초밥(스시)|일본 대표 음식', '명사|免税[めんぜい]|면세|Tax-Free', '명사|パスポート|여권|면세·체크인 필수', '명사|レストラン|레스토랑|식당'],
+        ['목적격 조사 を & 동작 장소 で', '[장소 + で] + [목적어 + を] + [타동사 ます형]', '목적어 뒤에 を를 붙이고, 식사·쇼핑·촬영 같은 동작이 일어나는 장소 뒤에는 で를 붙입니다.', '존재 장소 に(호텔에 있다) vs 동작 장소 で(레스토랑에서 먹다)를 반드시 구분하세요!', 'レストランで寿司[すし]を食[た]べます。', '정중체 과거: 食べました(먹었습니다)', 'レストランで寿司[すし]を食[た]べるよ。', '회화 반말에서는 を를 생략하기도 함'],
+        [
+          ['有名[ゆうめい]なレストランで寿司[すし]を食[た]べました。', '有名[ゆうめい]なレストランで寿司[すし]を食[た]べたよ。', '유명한 레스토랑에서 초밥을 먹었습니다.', '장소 で + 목적어 を'],
+          ['空港[くうこう]でお土産[みやげ]を買[か]います。', '空港[くうこう]でお土産[みやげ]を買[か]う。', '공항에서 기념품을 삽니다.', '買う → 買います'],
+          ['カードで払[はら]います。免税[めんぜい]ですか。', 'カードで払[はら]うよ。免税[めんぜい]？', '카드로 결제합니다. 면세인가요?', '결제 수단 で']
+        ],
+        ['면세점에서 기념품 결제하기', '여권을 보여주고 카드로 면세 결제', [
+          ['t', '여행자', 'このお土産[みやげ]をふたつ買[か]います。', '이 기념품 두 개 살게요.', '~を買う'],
+          ['l', '점원', 'ありがとうございます。5500円[えん]です。', '감사합니다. 5500엔입니다.', '가격 안내'],
+          ['t', '여행자', 'ここは免税[めんぜい]ですか。', '여기는 면세인가요?', '免税'],
+          ['l', '점원', 'はい、免税[めんぜい]です。パスポートを見[み]ますね。', '네, 면세입니다. 여권 좀 볼게요.', '見ます'],
+          ['t', '여행자', 'はい、どうぞ。カードで払[はら]います。', '네, 여기요. 카드로 결제할게요.', 'カードで払います'],
+          ['l', '점원', 'かしこまりました。レシートとパスポートをどうぞ。', '알겠습니다. 영수증과 여권 받으세요.', '누적: レシート']
+        ]],
+        [
+          ['「레스토랑에서 먹습니다」 빈칸 조사는? レストラン( )食べます。', 'に|で|へ|が', 1, '동작 장소 뒤에는 で를 씁니다.'],
+          ['「買う(사다)」의 ます형은?', '買ます|買います|買ります|買えます', 1, '1그룹 う→い 변환: 買います입니다.'],
+          ['「お土産」의 읽기와 뜻은?', 'しゃしん(사진)|おみやげ(기념품)|めんぜい(면세)|すし(초밥)', 1, 'お土産는 おみやげ(기념품)입니다.'],
+          ['「여권」을 뜻하는 단어는?', 'レストラン|パスポート|レシート|タクシー', 1, 'パスポート가 여권입니다.'],
+          ['「카드로 결제했습니다」 정중체 과거는?', 'カードで払います|カードで払いました|カードで払った|カードに払いました', 1, '払う의 정중체 과거는 払いました입니다.'],
+          ['「사진을 찍습니다」의 올바른 표현은?', '写真を見ます|写真を撮ります|写真を買います|写真を撮ます', 1, '撮る → 撮ります입니다.'],
+          ['「어제 맥주를 마셨습니다」에 알맞은 동사는?', '食べました|飲みました|見ました|買いました', 1, '飲む의 과거는 飲みました입니다.'],
+          ['다음 중 2그룹 동사는?', '飲む|買う|食べる|払う', 2, '食べる가 2그룹(食べます)입니다.']
+        ]
+      ),
+
+      L(10, '여행 위시리스트와 메뉴 결정', '희망 (~たいです/ほしい) & 결정 (~にします/ましょう)', '일정 계획·메뉴 고르기',
+        ['い형용사|欲[ほ]しい|갖고 싶다|명사 + が欲しいです', '1그룹 동사|休[やす]む|쉬다|休みます', '1그룹 동사|遊[あそ]ぶ|놀다|遊びます', '3그룹 동사|する|하다/정하다|します (~にします)', '명사|温泉[おんせん]|온천|여행 위시리스트', '명사|お寺[てら]|절/사찰|교토·아사쿠사', '명사|神社[じんじゃ]|신사|일본 신사', '명사|町[まち]|거리/마을|산책·구경', '명사|料理[りょうり]|요리|日本料理', '명사|デザート|디저트|후식 주문', '부사|一緒[いっしょ]に|함께/같이|~ましょう 짝꿍', '부사|まず|먼저/우선|일정 첫 순서'],
+        ['희망 (~たい / ~がほしい) & 결정·권유 (~にします / ~ましょう)', '희망: [ます어간 + たいです]  |  결정: [명사 + にします]  |  권유: [ます어간 + ましょう]', '행동을 하고 싶을 때는 ~たいです(부정: ~たくないです), 메뉴를 고를 때는 [명사 + にします], 같이 하자고 할 때는 ~ましょう를 씁니다.', '물건은 [명사 + が欲しいです], 행동은 [동사 + たいです]로 구분합니다.', '温泉[おんせん]へ行[い]きたいです。一緒[いっしょ]に行[い]きましょう！', '정중체 희망(~たいです)과 권유(~ましょう)', '温泉[おんせん]へ行[い]きたい！一緒[いっしょ]に行[い]こう！', '반말 희망은 ~たい, 권유는 ~おう/よう'],
+        [
+          ['おいしい日本[にほん]料理[りょうり]を食[た]べたいです。', 'おいしい日本[にほん]料理[りょうり]を食[た]べたい！', '맛있는 일본 요리를 먹고 싶습니다.', '食べます → 食べたい'],
+          ['私[わたし]は甘[あま]いデザートにします。', '私[わたし]は甘[あま]いデザートにする。', '저는 달콤한 디저트로 할게요.', '메뉴 결정 ~にします'],
+          ['まず有名[ゆうめい]なお寺[てら]と神社[じんじゃ]を見[み]ましょう。', 'まず有名[ゆうめい]なお寺[てら]と神社[じんじゃ]を見[み]よう！', '먼저 유명한 절과 신사를 봅시다.', 'まず + ~ましょう']
+        ],
+        ['동행자와 오늘 일정·메뉴 정하기', '호텔 앞에서 절·온천·디저트 일정 합의', [
+          ['t', '여행자 A', '今日[きょう]はどこへ行[い]きたいですか。', '오늘은 어디에 가고 싶나요?', '동사 + たい'],
+          ['l', '여행자 B', 'まず静[しず]かなお寺[てら]と神社[じんじゃ]を見[み]たいです。', '먼저 조용한 절과 신사를 보고 싶어요.', 'まず + 見たい'],
+          ['t', '여행자 A', 'いいですね！写真[しゃしん]も撮[と]りましょう。', '좋네요! 사진도 찍읍시다.', '~ましょう'],
+          ['l', '여행자 B', 'ホテルの近[ちか]くで休[やす]みましょうか。', '호텔 근처에서 쉴까요?', '休みましょうか'],
+          ['t', '여행자 A', '夜[よる]は温泉[おんせん]と日本[にほん]料理[りょうり]にしましょう。', '저녁은 온천과 일본 요리로 합시다.', '명사 + にする'],
+          ['l', '여행자 B', '一緒[いっしょ]に楽[たの]しみましょう！デザートも食[た]べたいです。', '같이 즐깁시다! 디저트도 먹고 싶어요.', '一緒に + ~たい']
+        ]],
+        [
+          ['「온천에 가고 싶습니다」는?', '温泉へ行きますたいです|温泉へ行きたいです|温泉へ行くたいです|温泉へ行ったいです', 1, 'ます어간(行き) + たいです입니다.'],
+          ['「저는 초밥으로 할게요」 메뉴 결정은?', '私は寿司をします|私は寿司にします|私は寿司がします|私は寿司でします', 1, '선택·결정은 [명사 + にします]입니다.'],
+          ['「기념품을 갖고 싶습니다」 빈칸 조사는? お土産( )欲しいです。', 'を|に|が|で', 2, '欲しい 앞에는 조사 が를 씁니다.'],
+          ['「같이 커피를 마십시다」는?', '一緒にコーヒーを飲みます|一緒にコーヒーを飲みましょう|一緒にコーヒーを飲みたいです|一緒にコーヒーを飲みました', 1, '권유는 ~ましょう입니다.'],
+          ['「神社」의 읽기와 뜻은?', 'おてら(절)|じんじゃ(신사)|おんせん(온천)|まち(거리)', 1, '神社는 じんじゃ(신사)입니다.'],
+          ['「먹고 싶지 않습니다」(~たい 부정)은?', '食べたくないです|食べないたいです|食べたいじゃないです|食べませんたいです', 0, '~たい는 い형용사처럼 たくないです로 바뀝니다.'],
+          ['「まず」의 뜻은?', '함께|먼저/우선|아주|내일', 1, 'まず는 "먼저/우선"입니다.'],
+          ['「쉬다(休む)」의 권유형(~합시다)은?', '休ましょう|休みましょう|休りましょう|休めましょう', 1, '休む → 休みます → 休みましょう입니다.']
+        ]
+      )
+    ]);
+        const L2 = (...args) => Object.assign(L(...args), { stageId: 2 });
+
+    registerLessons([
+      L2(11, '동사 て형 규칙 완전 정복', '1·2·3그룹 て형 변환 공식', '동사 변형 핵심 훈련',
+        ['1그룹 동사|待[ま]つ|기다리다|う·つ·る → って (待って)', '1그룹 동사|書[か]く|쓰다/적다|く → いて ※行く→行って', '1그룹 동사|急[いそ]ぐ|서두르다|ぐ → いで (急いで)', '1그룹 동사|話[はな]す|말하다|す → して (話して)', '1그룹 동사|呼[よ]ぶ|부르다|ぬ·ぶ·む → んで (呼んで)', '1그룹 동사|読[よ]む|읽다|む → んで (読んで)', '2그룹 동사|開[あ]ける|열다|る 탈락 + て (開けて)', '2그룹 동사|閉[し]める|닫다|る 탈락 + て (閉めて)', '2그룹 동사|教[おし]える|가르쳐 주다|教えて (길 물을 때 필수)', '2그룹 동사|見[み]せる|보여 주다|見せて (메뉴·지도 확인)', '1그룹 동사|持[も]つ|들다/가지다|持って', '1그룹 동사|使[つか]う|사용하다|使って'],
+        ['동사 て형 변환 공식 (N5 최대 관문)', '1그룹: う·つ·る→って / ぬ·ぶ·む→んで / く→いて / ぐ→いで / す→して  |  2그룹: る→て  |  3그룹: して·来(き)て', 'て형만 익히면 부탁(~てください), 허가(~てもいい), 진행(~ている)까지 여행 회화의 절반이 열립니다.', '예외는 딱 하나! 行く(가다)는 く로 끝나지만 行いて가 아니라 「行って(いって)」입니다.', 'パスポートを見[み]せてください。', '정중 요청: て형 + ください', 'ちょっと待[ま]って！', '반말 요청: て형만 단독으로 말하기'],
+        [
+          ['ここに名前[なまえ]を書[か]いてください。', 'ここに名前[なまえ]を書[か]いて。', '여기에 이름을 적어 주세요.', '書く → 書いて'],
+          ['駅[えき]の近[ちか]くで友達[ともだち]を待[ま]って、ホテルへ行[い]きます。', '駅[えき]の近[ちか]くで友達[ともだち]を待[ま]って、ホテルへ行[い]くよ。', '역 근처에서 친구를 기다리고 호텔에 갑니다.', '동작 연결 (~て, ~)'],
+          ['カードを使[つか]って払[はら]います。', 'カードを使[つか]って払[はら]うよ。', '카드를 사용해서 결제합니다.', '使う → 使って']
+        ],
+        ['호텔 체크인 카드 작성하기', '프런트에서 여권을 보여주고 숙박 카드를 적는 상황', [
+          ['l', '직원', 'いらっしゃいませ。パスポートを見[み]せてください。', '어서 오세요. 여권을 보여 주세요.', '見せる→見せて'],
+          ['t', '여행자', 'はい、どうぞ。ここにお名前[なまえ]を書[か]きますか。', '네, 여기요. 여기에 이름을 적나요?', '書く'],
+          ['l', '직원', 'はい、ここに書[か]いてください。すこし待[ま]ってくださいね。', '네, 여기에 적어 주세요. 잠시 기다려 주세요.', '書いて·待って'],
+          ['t', '여행자', 'すみません、部屋[へや]のWi-Fiを教[おし]えてください。', '실례합니다, 객실 와이파이를 알려 주세요.', '教える→教えて'],
+          ['l', '직원', 'はい、これを読[よ]んで使[つか]ってください。', '네, 이것을 읽고 사용해 주세요.', '読んで·使って'],
+          ['t', '여행자', 'ありがとうございます！', '감사합니다!', '인사']
+        ]],
+        [
+          ['1그룹 「待つ(기다리다)」의 올바른 て형은?', '待いて|待って|待んで|待して', 1, 'う·つ·る는 って로 바뀝니다.'],
+          ['예외 동사 「行く(가다)」의 올바른 て형은?', '行いて|行って|行んで|行して', 1, '行く는 유일한 예외로 行って입니다.'],
+          ['「読む(읽다)」의 올바른 て형은?', '読って|読いて|読んで|読して', 2, 'ぬ·ぶ·む는 んで로 바뀝니다.'],
+          ['「急ぐ(서두르다)」의 올바른 て형은?', '急いて|急いで|急って|急んで', 1, 'ぐ로 끝나면 いで가 됩니다.'],
+          ['2그룹 「教える(알려주다)」의 올바른 て형은?', '教えって|教えて|教えんで|教えして', 1, '2그룹은 る를 떼고 て만 붙입니다.'],
+          ['「話す(말하다)」의 올바른 て형은?', '話って|話いて|話して|話んで', 2, 'す로 끝나면 して가 됩니다.'],
+          ['3그룹 「来る(오다)」의 올바른 て형 읽기는?', 'くって|きて|こて|くいて', 1, '来る의 て형은 来て(きて)입니다.'],
+          ['반말로 「잠깐 기다려!」는?', 'ちょっと待ってください|ちょっと待って|ちょっと待ちます|ちょっと待たない', 1, '반말 가벼운 요청은 て형만 씁니다.']
+        ]
+      ),
+
+      L2(12, '정중한 부탁과 사진 요청', '~てください / ~ないでください', '관광지 사진·도움 요청',
+        ['1그룹 동사|手伝[てつだ]う|도와주다|手伝って', '1그룹 동사|貸[か]す|빌려주다|貸して', '2그룹 동사|借[か]りる|빌리다|借りて', '1그룹 동사|送[おく]る|보내다/배웅하다|送って', '2그룹 동사|入[い]れる|넣다|入れて', '1그룹 동사|出[だ]す|꺼내다/내다|出して', '2그룹 동사|忘[わす]れる|잊어버리다|忘れないで(잊지 마)', '부사|ゆっくり|천천히|ゆっくり話してください', '부사|もう一度[いちど]|한 번 더|못 알아들었을 때 필수', '부사|少[すこ]し|조금|조금만 기다려 주세요', '명사|地図[ちず]|지도|地図を見せてください', '명사|荷物[にもつ]|짐/수하물|호텔·공항 필수'],
+        ['부탁 (~てください) & 금지 부탁 (~ないでください)', '긍정 부탁: [동사 て형 + ください]  |  부정 부탁: [동사 ない형 + でください]', '상대에게 정중히 부탁할 때는 ~てください, "~하지 말아 주세요"라고 부탁할 때는 ない형 + でください를 씁니다.', '「잊지 마세요」는 忘れる(2그룹) → 忘れない + でください = 忘れないでください입니다.', 'すみません、写真[しゃしん]を撮[と]ってください。', '관광지에서 사진 부탁 정중 표현', '写真[しゃしん]を撮[と]って！', '친구에게는 ください 생략'],
+        [
+          ['すみません、ゆっくり話[はな]してください。', 'ゆっくり話[はな]して。', '실례합니다, 천천히 말해 주세요.', '못 알아들었을 때 1순위'],
+          ['もう一度[いちど]教[おし]えてください。', 'もう一度[いちど]教[おし]えて。', '한 번 더 알려 주세요.', 'もう一度 + てください'],
+          ['パスポートを忘[わす]れないでください。', 'パスポートを忘[わす]れないでね。', '여권을 잊지 말아 주세요.', '~ないでください']
+        ],
+        ['관광지 앞에서 사진과 길 도움 요청', '현지인에게 사진 촬영과 천천히 말해주기를 부탁', [
+          ['t', '여행자', 'すみません、ここで写真[しゃしん]を撮[と]ってください。', '실례합니다, 여기서 사진 좀 찍어 주세요.', '撮ってください'],
+          ['l', '현지인', 'はい、いいですよ。撮[と]りますね。はい、チーズ！', '네, 좋아요. 찍을게요. 자, 치즈!', '수락'],
+          ['t', '여행자', 'ありがとうございます！あと、駅[えき]への道[みち]を教[おし]えてください。', '감사합니다! 그리고 역 가는 길을 알려 주세요.', '教えてください'],
+          ['l', '현지인', 'この地図[ちず]を見[み]てください。まっすぐ行[い]って右[みぎ]です。', '이 지도를 보세요. 똑바로 가서 오른쪽입니다.', '見てください'],
+          ['t', '여행자', 'すみません、もう一度[いちど]ゆっくり話[はな]してください。', '죄송하지만, 한 번 더 천천히 말해 주세요.', 'もう一度·ゆっくり'],
+          ['l', '현지인', 'まっすぐ行[い]って、右[みぎ]ですよ。荷物[にもつ]を忘[わす]れないでくださいね。', '똑바로 가서 오른쪽이에요. 짐 잊지 마세요.', '~ないでください']
+        ]],
+        [
+          ['「천천히 말해 주세요」의 올바른 표현은?', 'ゆっくり話しますください|ゆっくり話してください|ゆっくり話さないください|ゆっくり話って', 1, '話す → 話してください입니다.'],
+          ['「잊지 말아 주세요」의 올바른 표현은?', '忘れないてください|忘れないでください|忘れなくて|忘れませんください', 1, '부정 부탁은 [ない형 + でください]입니다.'],
+          ['「한 번 더」를 뜻하는 부사는?', 'ゆっくり|少し|もう一度|まず', 2, 'もう一度(もういちど)입니다.'],
+          ['「地図」의 읽기와 뜻은?', 'にもつ(짐)|ちず(지도)|きっぷ(표)|しゃしん(사진)', 1, '地図는 ちず(지도)입니다.'],
+          ['「짐/수하물」을 뜻하는 단어는?', '地図|荷物|部屋|切符', 1, '荷物(にもつ)입니다.'],
+          ['「빌려주세요(貸す)」의 올바른 부탁 표현은?', '貸ってください|貸してください|貸いでください|貸んでください', 1, '貸す(1그룹 す) → 貸して입니다.'],
+          ['「도와주세요(手伝う)」의 올바른 표현은?', '手伝ってください|手伝いてください|手伝んでください|手伝してください', 0, '手伝う(う) → 手伝って입니다.'],
+          ['반말로 「잊지 마!」는?', '忘れないで|忘れて|忘れるなよ|忘れません', 0, '친근한 반말 부정 부탁은 ~ないで입니다.']
+        ]
+      ),
+
+      L2(13, '허가 묻기와 금지 규정 확인', '~てもいいですか / ~てはいけません', '박물관·온천·식당 규정',
+        ['1그룹 동사|座[すわ]る|앉다|座って (자리에 앉다)', '1그룹 동사|立[た]つ|서다|立って', '1그룹 동사|入[はい]る|들어가다|예외 1그룹: 入って', '2그룹 동사|出[で]る|나가다|出て', '1그룹 동사|吸[す]う|(담배를) 피우다|吸って', '1그룹 동사|触[さわ]る|만지다|触って (전시물 금지)', '1그룹 동사|脱[ぬ]ぐ|(신발을) 벗다|脱いで (ぐ→いで)', '명사|靴[くつ]|신발|다다미방·료칸 필수', '명사|席[せき]|자리/좌석|この席(이 자리)', '명사|禁煙[きんえん]|금연|禁煙席(금연석)', '명사|美術館[びじゅつかん]|미술관|촬영 금지 규정 단골', '표현|だめ|안 됨(금지)|반말·구어체 금지'],
+        ['허가 묻기 (~てもいいですか) & 금지 (~てはいけません)', '허가: [て형 + もいいですか]  |  금지: [て형 + はいけません]', '사진을 찍어도 될지, 자리에 앉아도 될지 물을 때 「~てもいいですか」를 씁니다. 규정에 의한 금지는 「~てはいけません」입니다.', '구어체·반말에서는 「~てもいい？」로 묻고, 안 될 때는 「~ちゃだめ(ては의 축약)」라고 말합니다.', 'ここで写真[しゃしん]を撮[と]ってもいいですか。', '정중한 허가 요청 (~てもいいですか)', 'ここで写真[しゃしん]を撮[と]ってもいい？', '친근한 반말 허가 요청 (~てもいい？)'],
+        [
+          ['この席[せき]に座[すわ]ってもいいですか。— はい、どうぞ。', 'ここに座[すわ]ってもいい？ — うん、いいよ。', '이 자리에 앉아도 될까요? — 네, 앉으세요.', '座る → 座ってもいい'],
+          ['美術館[びじゅつかん]の中[なか]で写真[しゃしん]を撮[と]ってはいけません。', 'ここで写真[しゃしん]を撮[と]っちゃだめだよ。', '미술관 안에서 사진을 찍으면 안 됩니다.', '~てはいけません'],
+          ['部屋[へや]で靴[くつ]を脱[ぬ]いでください。', 'ここで靴[くつ]を脱[ぬ]いでね。', '방에서 신발을 벗어 주세요.', '脱ぐ → 脱いで']
+        ],
+        ['미술관과 료칸에서 규정 확인하기', '전시장 촬영 가능 여부와 신발 벗는 곳 확인', [
+          ['t', '여행자', 'すみません、ここで写真[しゃしん]を撮[と]ってもいいですか。', '실례합니다, 여기서 사진을 찍어도 되나요?', '~てもいいですか'],
+          ['l', '직원', 'すみません、美術館[びじゅつかん]の中[なか]は撮[と]ってはいけません。', '죄송합니다, 미술관 안에서는 찍으면 안 됩니다.', '~てはいけません'],
+          ['t', '여행자', 'わかりました。これに少[すこ]し触[さわ]ってもいいですか。', '알겠습니다. 이거 살짝 만져도 되나요?', '触る→触って'],
+          ['l', '직원', 'いいえ、触[さわ]ってはいけません。見[み]るだけにしてください。', '아니요, 만지면 안 됩니다. 보기만 해 주세요.', '금지 안내'],
+          ['t', '여행자', 'あの席[せき]に座[すわ]って休[やす]んでもいいですか。', '저 자리에 앉아서 쉬어도 될까요?', '座って休んでもいい'],
+          ['l', '직원', 'はい、どうぞ。ここは禁煙[きんえん]ですよ。', '네, 편히 앉으세요. 여기는 금연입니다.', '禁煙']
+        ]],
+        [
+          ['「이 자리에 앉아도 될까요?」의 올바른 표현은?', 'この席に座ってもいいですか|この席に座りますもいいですか|この席に座るもいいですか|この席に座ってはいけません', 0, '[て형 + もいいですか]가 허가 질문입니다.'],
+          ['「여기서 담배를 피우면 안 됩니다」의 금지 표현은?', '吸ってもいいです|吸ってはいけません|吸ってください|吸わないです', 1, '금지는 [て형 + はいけません]입니다.'],
+          ['「脱ぐ(벗다)」의 올바른 て형은?', '脱って|脱いて|脱いで|脱んで', 2, 'ぐ로 끝나므로 脱いで가 됩니다.'],
+          ['「入る(들어가다)」는 몇 그룹이며 て형은?', '2그룹·入て|1그룹·入って|3그룹·入して|1그룹·入いて', 1, '入る는 예외 1그룹이므로 入って입니다.'],
+          ['「美術館」의 읽기와 뜻은?', 'きんえん(금연)|びじゅつかん(미술관)|くつ(신발)|せき(자리)', 1, '美術館은 びじゅつかん입니다.'],
+          ['「신발」을 뜻하는 단어는?', '靴|席|禁煙|地図', 0, '靴(くつ)가 신발입니다.'],
+          ['「만지다(触る)」의 금지 표현은?', '触ってはいけません|触いてはいけません|触んではいけません|触してはいけません', 0, '触る(1그룹 る) → 触って입니다.'],
+          ['반말로 「들어가도 돼?」는?', '入ってもいいですか|入ってもいい？|入ってはだめ|入りましょう', 1, '반말 허가 질문은 ~てもいい？입니다.']
+        ]
+      ),
+
+      L2(14, '현재 진행과 상태 묘사', '~ています (진행·상태·직업)', '맛집 웨이팅·줄 서기',
+        ['1그룹 동사|並[なら]ぶ|줄 서다|並んで (맛집 웨이팅 필수)', '2그룹 동사|調[しら]べる|조사하다/검색하다|調べて (지도·리뷰 검색)', '1그룹 동사|探[さが]す|찾다|探して (길·가게 찾기)', '1그룹 동사|働[はたら]く|일하다|働いて', '1그룹 동사|住[す]む|살다|住んで (한국에 살고 있다)', '1그룹 동사|知[し]る|알다|知っている ※부정: 知らない', '2그룹 동사|着[き]る|입다|着て', '명사|行列[ぎょうれつ]|긴 줄/행렬|맛집 대기 줄', '명사|予約[よやく]|예약|予約しています', '명사|満席[まんせき]|만석|자리가 다 참', '1그룹 동사|空[す]く|비다/한산하다|空いています', '명사|店員[てんいん]|점원|가게 직원'],
+        ['현재 진행 & 상태 지속 (~ています)', '긍정: [て형 + います]  |  부정: [て형 + いません]  |  반말: [~てる / ~てない]', '① 지금 하고 있는 동작("줄 서고 있어요"), ② 결과 상태("예약해 두었어요 / 알고 있어요 / 살고 있어요")를 모두 ~ています로 표현합니다.', '「모릅니다」는 知りません(知っていません ❌)으로 쓰는 점에 주의하세요!', '今[いま]、有名[ゆうめい]なラーメン店[てん]に並[なら]んでいます。', '정중체 진행 (~ています)', '今[いま]、ラーメン屋[や]に並[なら]んでるよ。', '회화 반말에서는 い를 빼고 ~てる로 축약!'],
+        [
+          ['今[いま]、韓国[かんこく]に住[す]んでいます。', '韓国[かんこく]に住[す]んでるよ。', '지금 한국에 살고 있습니다.', '거주 상태 ~ています'],
+          ['7時[じ]に予約[よやく]しています。', '7時[じ]に予約[よやく]してるよ。', '7시에 예약해 두었습니다.', '예약 상태 표현'],
+          ['今[いま]、駅[えき]の近[ちか]くのカフェを探[さが]しています。', '駅[えき]の近[ちか]くのカフェを探[さが]してるんだ。', '지금 역 근처 카페를 찾고 있습니다.', '현재 진행 探しています']
+        ],
+        ['유명 맛집 앞에서 웨이팅·예약 확인', '점원에게 예약 여부와 빈자리를 묻는 상황', [
+          ['t', '여행자', 'すみません、すごい行列[ぎょうれつ]ですね。今[いま]、満席[まんせき]ですか。', '실례합니다, 줄이 대단하네요. 지금 만석인가요?', '行列·満席'],
+          ['l', '점원', 'はい、今[いま]は満席[まんせき]です。予約[よやく]していますか。', '네, 지금은 만석입니다. 예약하셨나요?', '予約していますか'],
+          ['t', '여행자', 'はい、7時[じ]にミンで予約[よやく]しています。', '네, 7시에 민 이름으로 예약했습니다.', '예약 상태'],
+          ['l', '점원', '確認[かくにん]しますね。あ、奥[おく]の席[せき]が空[あ]いていますよ。', '확인해 볼게요. 아, 안쪽 자리가 비어 있어요.', '空いています'],
+          ['t', '여행자', 'よかった！友達[ともだち]も外[そと]で待[ま]っています。呼[よ]んできます。', '다행이다! 친구도 밖에서 기다리고 있어요. 불러올게요.', '待っています'],
+          ['l', '점원', 'はい、どうぞ。お待ちしています。', '네, 다녀오세요. 기다리고 있겠습니다.', '정중 표현']
+        ]],
+        [
+          ['「지금 줄 서고 있습니다」의 올바른 표현은?', '並んでいます|並べています|並いています|並っています', 0, '並ぶ(1그룹 ぶ) → 並んで + います입니다.'],
+          ['「모릅니다(알고 있지 않습니다)」의 올바른 표현은?', '知っていません|知りません|知らています|知ります', 1, '知る의 부정은 예외적으로 知りません을 씁니다.'],
+          ['「한국에 살고 있습니다」의 올바른 동사 형태는?', '住んでいます|住っています|住いています|住しています', 0, '住む(む) → 住んで + います입니다.'],
+          ['「満席」의 뜻은?', '빈자리|만석|예약|금연', 1, '満席(まんせき)은 만석입니다.'],
+          ['「찾고 있습니다(探す)」의 올바른 표현은?', '探しています|探っています|探いています|探んでいます', 0, '探す(す) → 探して + います입니다.'],
+          ['「調べる」의 읽기와 뜻은?', 'ならぶ(줄 서다)|しらべる(조사하다/검색하다)|さがす(찾다)|はたらく(일하다)', 1, '調べる는 しらべる입니다.'],
+          ['「行列」의 뜻은?', '점원|긴 줄/행렬|예약|지도', 1, '行列(ぎょうれつ)은 대기 줄입니다.'],
+          ['회화 반말 「기다리고 있어」 축약형은?', '待っています|待ってる|待つてる|待ててる', 1, 'て + いる는 회화에서 ~てる로 줄어듭니다.']
+        ]
+      ),
+
+      L2(15, '일정 순서와 연속 동작', '~てから / ~て, ~て', '하루 여행 동선 설명',
+        ['2그룹 동사|起[お]きる|일어나다|起きて (기상)', '2그룹 동사|寝[ね]る|자다|寝て', '2그룹 동사|出[で]かける|외출하다|出かけて', '1그룹 동사|着[つ]く|도착하다|着いて (공항·역 도착)', '1그룹 동사|戻[もど]る|되돌아가다|戻って (호텔 복귀)', '2그룹 동사|預[あず]ける|맡기다|荷物を預ける(짐 맡기기)', '명사|朝食[ちょうしょく]|아침 식사|호텔 조식', '명사|スーツケース|캐리어/여행가방|짐 맡길 때 필수', '명사|フロント|프런트(데스크)|호텔 프런트', '명사|公園[こうえん]|공원|산책 코스', '명사|夕方[ゆうがた]|저녁 무렵/해 질 녘|야경 전 시간대', '접속사|その後[あと]|그 후에|일정 연결'],
+        ['동작 순서 연결 (~てから / ~て, ~て)', '순서 강조: [동사1 て형 + から, 동사2]  |  연속 동작: [동사1 て형, 동사2]', '「~하고 나서 ~하다」처럼 앞 동작이 끝난 뒤 다음 일을 할 때는 ~てから를 씁니다. 여러 동작을 차례로 나열할 때는 て형으로 이어줍니다.', '「짐을 맡기고 나서 외출해요」 = 荷物を預けてから出かけます.', 'ホテルに荷物[にもつ]を預[あず]けてから出[で]かけます。', '정중체 순서 연결 (~てから ~ます)', '荷物[にもつ]を預[あず]けてから出[で]かけるよ。', '반말 순서 연결 (~てから 사전형)'],
+        [
+          ['朝[あさ]早[はや]く起[お]きて、朝食[ちょうしょく]を食[た]べます。', '早[はや]く起[お]きて、朝[あさ]ごはんを食[た]べる。', '아침 일찍 일어나서 조식을 먹습니다.', '연속 동작 ~て, ~'],
+          ['駅[えき]に着[つ]いてから友達[ともだち]を呼[よ]びます。', '駅[えき]に着[つ]いてから友達[ともだち]を呼[よ]ぶよ。', '역에 도착하고 나서 친구를 부릅니다.', '着く → 着いてから'],
+          ['公園[こうえん]を歩[ある]いて、夕方[ゆうがた]ホテルに戻[もど]ります。', '公園[こうえん]を歩[ある]いて、夕方[ゆうがた]ホテルに戻[もど]るよ。', '공원을 걷고 저녁 무렵 호텔로 돌아갑니다.', '戻る(돌아가다)']
+        ],
+        ['호텔 프런트에 캐리어 맡기고 외출하기', '체크인 전 짐을 맡기고 하루 동선 이야기하기', [
+          ['t', '여행자', 'すみません、今[いま]空港[くうこう]から着[つ]きました。スーツケースを預[あず]けてもいいですか。', '실례합니다, 지금 공항에서 도착했습니다. 캐리어를 맡겨도 될까요?', '着く·預ける'],
+          ['l', '프런트', 'はい、もちろんです。フロントでお預[あず]かりします。', '네, 물론입니다. 프런트에서 맡아드리겠습니다.', 'フロント'],
+          ['t', '여행자', 'ありがとうございます。荷物[にもつ]を預[あず]けてから、公園[こうえん]へ出[で]かけます。', '감사합니다. 짐을 맡기고 나서 공원에 외출할 거예요.', '~てから'],
+          ['l', '프런트', 'いいですね。公園[こうえん]はとても綺麗[きれい]ですよ。何時[なんじ]に戻[もど]りますか。', '좋네요. 공원이 아주 예뻐요. 몇 시에 돌아오시나요?', '戻る'],
+          ['t', '여행자', '夕方[ゆうがた]の6時[じ]に戻[もど]って、部屋[へや]で少[すこ]し休[やす]みます。', '저녁 무렵 6시에 돌아와서 방에서 조금 쉴 거예요.', '戻って休む'],
+          ['l', '프런트', 'かしこまりました。いってらっしゃいませ！', '알겠습니다. 잘 다녀오세요!', '인사']
+        ]],
+        [
+          ['「짐을 맡기고 나서 외출합니다」 빈칸은? 荷物を預けて( )出かけます。', 'まで|から|ので|より', 1, '「~하고 나서」는 [て형 + から]입니다.'],
+          ['「도착하다(着く)」의 올바른 て형은?', '着って|着いて|着いで|着んで', 1, 'く로 끝나므로 着いて입니다.'],
+          ['「맡기다」를 뜻하는 2그룹 동사는?', '起きる|寝る|預ける|戻る', 2, '預ける(あずける)가 맡기다입니다.'],
+          ['「朝食」의 읽기와 뜻은?', 'ゆうがた(저녁)|ちょうしょく(조식)|こうえん(공원)|にもつ(짐)', 1, '朝食은 ちょうしょく(아침 식사)입니다.'],
+          ['「スーツケース」의 뜻은?', '프런트|캐리어/여행가방|여권|기념품', 1, 'スーツケース는 여행용 캐리어입니다.'],
+          ['「일어나다(起きる)」의 올바른 て형은?', '起って|起きて|起いて|起んで', 1, '2그룹 동사 → 起きて입니다.'],
+          ['「되돌아가다(戻る)」의 올바른 て형은?', '戻て|戻って|戻いて|戻んで', 1, '戻る(1그룹 る) → 戻って입니다.'],
+          ['「저녁 무렵」을 뜻하는 단어는?', '朝|昼|夕方|その後', 2, '夕方(ゆうがた)입니다.']
+        ]
+      ),
+
+      L2(16, '여행 경험과 버킷리스트', '~たことがあります / ~たり~たりする', '일본 여행 경험 나누기',
+        ['1그룹 동사|登[のぼ]る|오르다/등반하다|登った (후지산·전망대)', '1그룹 동사|泳[およ]ぐ|수영하다|泳いだ (ぐ→いだ)', '1그룹 동사|泊[と]まる|숙박하다/묵다|旅館に泊まる', '3그룹 동사|体験[たいけん]する|체험하다|体験した', '2그룹 동사|訪[おとず]れる|방문하다|訪れた', '1그룹 동사|作[つく]る|만들다|作った', '명사|富士山[ふじさん]|후지산|일본 대표 명산', '명사|旅館[りょかん]|료칸(전통 숙소)|온천·다다미 숙소', '명사|着物[きもの]|기모노|전통 의상 체험', '명사|抹茶[まっちゃ]|말차|교토 디저트 필수', '명사|花火[はなび]|불꽃놀이|여름 축제 명물', '부사|初[はじ]めて|처음으로|처음 일본 여행'],
+        ['경험 (~たことがあります) & 열거 (~たり~たりする)', '경험: [동사 た형 + ことがあります]  |  열거: [た형+り, た형+り + します]', 'た형은 て형의 て를 た로(で는 だ로) 바꾸기만 하면 됩니다! 「~한 적이 있어요」는 ~たことがあります, 「~하기도 하고 ~하기도 해요」는 ~たり~たりします입니다.', '마지막에 반드시 する(します)로 닫아주어야 합니다! (食べたり飲んだりします)', '日本[にほん]の旅館[りょかん]に泊[と]まったことがあります。', '정중체 경험 표현 (~たことがあります)', '旅館[りょかん]に泊[と]まったことがあるよ。', '반말 경험 표현 (~たことがある)'],
+        [
+          ['富士山[ふじさん]を見[み]たことがありますか。— いいえ、初[はじ]めてです。', '富士山[ふじさん]を見[み]たことある？ — ううん、初[はじ]めて。', '후지산을 본 적이 있나요? — 아니요, 처음입니다.', '~たことがありますか'],
+          ['着物[きもの]を着[き]たり、抹茶[まっちゃ]を飲[の]んだりしました。', '着物[きもの]を着[き]たり、抹茶[まっちゃ]を飲[の]んだりしたよ。', '기모노를 입기도 하고 말차를 마시기도 했습니다.', '~たり~たりする'],
+          ['温泉[おんせん]旅館[りょかん]に泊[と]まって、花火[はなび]を見[み]ました。', '旅館[りょかん]に泊[と]まって、花火[はなび]を見[み]たよ。', '온천 료칸에 묵고 불꽃놀이를 보았습니다.', '泊まる → 泊まって']
+        ],
+        ['게스트하우스에서 일본 여행 경험 나누기', '현지인 친구와 가본 곳·해보고 싶은 체험 이야기', [
+          ['l', '현지인', 'ミンさんは日本[にほん]へ来[き]たことがありますか。', '민 씨는 일본에 온 적이 있나요?', '来たことがありますか'],
+          ['t', '여행자', 'いいえ、今回[こんかい]が初[はじ]めてです。旅館[りょかん]に泊[と]まりたいです。', '아니요, 이번이 처음이에요. 료칸에 묵어 보고 싶어요.', '初めて·泊まる'],
+          ['l', '현지인', 'いいですね！抹茶[まっちゃ]のデザートを食[た]べたことはありますか。', '좋네요! 말차 디저트를 먹어 본 적 있나요?', '食べたこと'],
+          ['t', '여행자', 'はい、昨日[きのう]食[た]べました。とてもおいしかったです！', '네, 어제 먹었어요. 아주 맛있었어요!', '누적: 과거형'],
+          ['l', '현지인', '明日[あした]は何[なに]をしますか。', '내일은 무엇을 하나요?', '일정 질문'],
+          ['t', '여행자', '着物[きもの]を着[き]たり、お寺[てら]で写真[しゃしん]を撮[と]ったりします。', '기모노를 입기도 하고 절에서 사진을 찍기도 할 거예요.', '~たり~たりする']
+        ]],
+        [
+          ['「료칸에 묵은 적이 있습니다」의 올바른 표현은?', '旅館に泊まることがあります|旅館に泊まったことがあります|旅館に泊まってことがあります|旅館に泊まりますことがあります', 1, '경험은 [동사 た형 + ことがあります]입니다.'],
+          ['「泳ぐ(수영하다)」의 올바른 た형은?', '泳いた|泳いだ|泳った|泳んだ', 1, 'ぐ는 いだ(탁점)로 바뀝니다.'],
+          ['「기모노를 입기도 하고 사진을 찍기도 합니다」 빈칸은? 着物を着たり、写真を撮ったり( )。', 'です|します|あります|います', 1, '~たり~たり 뒤에는 반드시 する(します)가 옵니다.'],
+          ['「花火」의 읽기와 뜻은?', 'まっちゃ(말차)|はなび(불꽃놀이)|きもの(기모노)|りょかん(료칸)', 1, '花火는 はなび(불꽃놀이)입니다.'],
+          ['「처음으로」를 뜻하는 부사는?', 'まず|ゆっくり|初めて|もう一度', 2, '初めて(はじめて)입니다.'],
+          ['「作る(만들다)」의 올바른 た형은?', '作た|作った|作いた|作んだ', 1, '作る(1그룹 る) → 作った입니다.'],
+          ['「体験する」의 た형은?', '体験した|体験った|体験いた|体験んだ', 0, '3그룹 する → した입니다.'],
+          ['반말로 「후지산 본 적 있어?」는?', '富士山を見たことある？|富士山を見ることある？|富士山を見てことある？|富士山を見たあります？', 0, '회화 반말에서는 が를 빼고 ~たことある？로 자주 씁니다.']
+        ]
+      ),
+
+      L2(17, '필수 의무와 불필요 표현', '~なければなりません / ~なくてもいいです', '체크아웃·면세·시간 규정',
+        ['1그룹 동사|返[かえ]す|반납하다/돌려주다|返さない (열쇠 반납)', '2그룹 동사|換[か]える|바꾸다/환전하다|換えない', '3그룹 동사|準備[じゅんび]する|준비하다|準備しない', '3그룹 동사|確認[かくにん]する|확인하다|確認しない', '1그룹 동사|間[ま]に合[あ]う|시간에 맞다|間に合わない', '2그룹 동사|遅[おく]れる|늦다/지각하다|遅れない', '명사|チェックアウト|체크아웃|10時チェックアウト', '명사|鍵[かぎ]|열쇠/카드키|鍵を返す', '명사|書類[しょるい]|서류|입국·면세 서류', '명사|両替[りょうがえ]|환전|円に両替する', '명사|時間[じかん]|시간|時間がありません', '부사|絶対[ぜったい]|절대/반드시|강조 부사'],
+        ['의무 (~なければなりません) & 불필요 (~なくてもいいです)', '의무: [ない형 い탈락 + ければなりません]  |  불필요: [ない형 い탈락 + くてもいいです]', '「~해야 합니다」는 ない형에서 い를 떼고 ければなりません을 붙입니다. 반대로 「~하지 않아도 됩니다」는 ~なくてもいいです입니다.', '회화·반말에서는 ~なければなりません을 짧게 「~なきゃ(いけない)」로 매우 자주 줄여 말합니다!', '10時[じ]までにチェックアウトしなければなりません。', '정중체 의무 표현 (~なければなりません)', '10時[じ]までにチェックアウトしなきゃ！', '일상 회화 축약 반말 (~なきゃ)'],
+        [
+          ['フロントに鍵[かぎ]を返[かえ]さなければなりません。', '鍵[かぎ]を返[かえ]さなきゃ。', '프런트에 열쇠를 반납해야 합니다.', '返す → 返さない → 返さなければ'],
+          ['今日[きょう]は現金[げんきん]に両替[りょうがえ]しなくてもいいです。', '今日[きょう]は両替[りょうがえ]しなくてもいいよ。', '오늘은 현금으로 환전하지 않아도 됩니다.', '~なくてもいいです'],
+          ['パスポートを絶対[ぜったい]確認[かくにん]しなければなりません。', 'パスポート、絶対[ぜったい]確認[かくにん]しなきゃ！', '여권을 반드시 확인해야 합니다.', '確認する → 確認しなければ']
+        ],
+        ['호텔 체크아웃과 공항 이동 시간 확인', '체크아웃 규정과 공항 버스 시간을 확인하는 상황', [
+          ['t', '여행자', 'すみません、チェックアウトは何時[なんじ]までですか。', '실례합니다, 체크아웃은 몇 시까지인가요?', '체크아웃'],
+          ['l', '프런트', '朝[あさ]の10時[じ]までにチェックアウトしなければなりません。', '아침 10시까지 체크아웃하셔야 합니다.', '~なければなりません'],
+          ['t', '여행자', '鍵[かぎ]はフロントに返[かえ]さなければなりませんか。', '열쇠는 프런트에 반납해야 하나요?', '返す→返さなければ'],
+          ['l', '프런트', 'いいえ、あそこの箱[はこ]に入[い]れてください。並[なら]ばなくてもいいですよ。', '아니요, 저기 상자에 넣어 주세요. 줄 서지 않으셔도 돼요.', '~なくてもいい'],
+          ['t', '여행자', '便利[べんり]ですね！空港[くうこう]の電車[でんしゃ]に間[ま]に合[あ]うように急[いそ]ぎます。', '편리하네요! 공항 전철 시간에 맞게 서두를게요.', '間に合う'],
+          ['l', '프런트', 'お忘[わす]れ物[もの]を確認[かくにん]してくださいね。良いご旅行[りょこう]を！', '놓고 가시는 물건 없는지 확인하세요. 즐거운 여행 되세요!', '確認する']
+        ]],
+        [
+          ['「열쇠를 반납해야 합니다」의 올바른 의무 표현은?', '鍵を返さなければなりません|鍵を返しませんなりません|鍵を返してなりません|鍵を返すなければなりません', 0, '返す → 返さない → 返さなければなりません입니다.'],
+          ['「서두르지 않아도 됩니다」의 불필요 표현은?', '急がないでもいい|急がなくてもいいです|急ぎなくてもいいです|急ぐてもいいです', 1, '불필요는 [ない형 い탈락 + くてもいいです]입니다.'],
+          ['「両替」의 읽기와 뜻은?', 'しょるい(서류)|りょうがえ(환전)|かぎ(열쇠)|じかん(시간)', 1, '両替는 りょうがえ(환전)입니다.'],
+          ['「鍵」의 읽기와 뜻은?', 'かぎ(열쇠)|くつ(신발)|みち(길)|せき(자리)', 0, '鍵(かぎ)가 열쇠입니다.'],
+          ['「시간에 늦다(지각하다)」를 뜻하는 동사는?', '間に合う|遅れる|返す|換える', 1, '遅れる(おくれる)가 늦다입니다.'],
+          ['「間に合う」의 뜻은?', '시간에 맞다/제때 대다|확인하다|준비하다|반납하다', 0, '間に合う(まにあう)는 시간에 맞다입니다.'],
+          ['「확인하지 않아도 됩니다」는?', '確認しなくてもいいです|確認しないでもいいです|確認するなくてもいいです|確認しなければなりません', 0, 'する → しない → しなくてもいいです입니다.'],
+          ['회화 반말 「가야 해!」의 자연스러운 축약형은?', '行かなきゃ！|行くきゃ！|行ってきゃ！|行きますきゃ！', 0, '~なければ는 구어에서 ~なきゃ로 축약됩니다.']
+        ]
+      ),
+
+      L2(18, '조언과 추천 표현', '~たほうがいいです / ~ないほうがいいです', '현지인 맛집·날씨 조언',
+        ['1그룹 동사|持[も]って行[い]く|가져가다|傘を持って行く', '3그룹 동사|予約[よやく]する|예약하다|予約したほうがいい', '2그룹 동사|気[き]をつける|조심하다|気をつけて', '1그룹 동사|選[えら]ぶ|고르다/선택하다|選んだ', '명사|傘[かさ]|우산|비 오는 날 필수', '명사|雨[あめ]|비|雨が降る(비가 오다)', '명사|風[かぜ]|바람|강풍 주의', 'い형용사|寒[さむ]い|춥다|겨울·밤 날씨', 'い형용사|暑[あつ]い|덥다|여름 날씨', '1그룹 동사|混[こ]む|붐비다/혼잡하다|混んでいます', 'い형용사|早[はや]い|이르다/빠르다|일찍 출발', '명사|おすすめ|추천|おすすめは何ですか'],
+        ['조언·추천 (~たほうがいいです / ~ないほうがいいです)', '추천: [동사 た형 + ほうがいいです]  |  비추천: [동사 ない형 + ほうがいいです]', '「~하는 편이 좋아요」라고 조언할 때는 반드시 현재형(사전형)이 아니라 **た형**을 씁니다! 「~하지 않는 편이 좋아요」는 **ない형**을 씁니다.', '「일찍 가는 편이 좋아요」는 行くほうがいい(❌)가 아니라 「行ったほうがいいです(⭕)」입니다!', '人気[にんき]の店[みせ]ですから、予約[よやく]したほうがいいですよ。', '정중한 조언 (~たほうがいいです)', '傘[かさ]を持[も]って行[い]ったほうがいいよ。', '친구에게 가볍게 조언 (~たほうがいいよ)'],
+        [
+          ['明日[あした]は雨[あめ]ですから、傘[かさ]を持[も]って行[い]ったほうがいいです。', '明日[あした]は雨[あめ]だから、傘[かさ]を持[も]って行[い]ったほうがいいよ。', '내일은 비가 오니까 우산을 가져가는 편이 좋습니다.', '持って行く → 持って行った'],
+          ['夜[よる]は寒[さむ]いですから、気[き]をつけたほうがいいです。', '夜[よる]は寒[さむ]いよ。気[き]をつけたほうがいいよ。', '밤에는 추우니 조심하는 편이 좋습니다.', '寒い(춥다)'],
+          ['夕方[ゆうがた]は混[こ]みますから、早[はや]く行[い]ったほうがいいですよ。', '夕方[ゆうがた]は混[こ]むから、早[はや]く行[い]ったほうがいいよ。', '저녁 무렵엔 붐비니까 일찍 가는 편이 좋아요.', '混む(붐비다)']
+        ],
+        ['현지인에게 맛집과 날씨 조언 듣기', '스태프에게 추천 가게와 주의할 점 묻기', [
+          ['t', '여행자', 'この近[ちか]くでおすすめの寿司[すし]レストランはありますか。', '이 근처에 추천하는 초밥 레스토랑이 있나요?', 'おすすめ'],
+          ['l', '스태프', '駅[えき]の前[まえ]の店[みせ]がおいしいですよ。でも、夜[よる]はとても混[こ]みます。', '역 앞 가게가 맛있어요. 하지만 밤에는 아주 붐벼요.', '混む'],
+          ['t', '여행자', 'そうですか。予約[よやく]したほうがいいですか。', '그렇군요. 예약하는 편이 좋을까요?', '~たほうがいいですか'],
+          ['l', '스태프', 'はい、絶対[ぜったい]予約[よやく]したほうがいいですよ。', '네, 꼭 예약하시는 편이 좋아요.', '予約したほうがいい'],
+          ['t', '여행자', 'わかりました！今日[きょう]は少[すこ]し寒[さむ]いですね。', '알겠습니다! 오늘은 조금 춥네요.', '寒い'],
+          ['l', '스태프', '夜[よる]は雨[あめ]かもしれません。傘[かさ]を持[も]って行[い]ったほうがいいですよ。', '밤에 비가 올지도 몰라요. 우산을 챙겨 가시는 편이 좋아요.', '傘を持って行く']
+        ]],
+        [
+          ['「예약하는 편이 좋습니다」의 올바른 형태는?', '予約するほうがいいです|予約したほうがいいです|予約してほうがいいです|予約しますほうがいいです', 1, '조언은 반드시 [た형 + ほうがいいです]를 씁니다.'],
+          ['「가지 않는 편이 좋습니다」의 올바른 표현은?', '行かないほうがいいです|行かなかったほうがいいです|行きないほうがいいです|行かなくてほうがいいです', 0, '부정 조언은 [ない형 + ほうがいいです]입니다.'],
+          ['「추천」을 뜻하는 여행 필수 단어는?', '行列|おすすめ|禁煙|両替', 1, 'おすすめ가 추천입니다.'],
+          ['「傘」의 읽기와 뜻은?', 'あめ(비)|かぜ(바람)|かさ(우산)|くつ(신발)', 2, '傘는 かさ(우산)입니다.'],
+          ['「붐비다 / 혼잡하다」를 뜻하는 동사는?', '空く|混む|選ぶ|着く', 1, '混む(こむ)가 붐비다입니다.'],
+          ['「춥다」와 「덥다」의 올바른 짝은?', '寒い(さむい) / 暑い(あつい)|暑い / 寒い|早い / 遅い|高い / 安い', 0, '寒い(춥다), 暑い(덥다)입니다.'],
+          ['「가져가는 편이 좋아요」에 알맞은 동사는?', '持って行く|持って行った|持って行って|持って行きます', 1, 'た형(持って行った) + ほうがいい입니다.'],
+          ['「조심하세요」에 쓰이는 동사는?', '気をつける|選ぶ|泳ぐ|登る', 0, '気をつける(きをつける)입니다.']
+        ]
+      ),
+
+      L2(19, '비교와 최고급 표현', 'AよりBのほうが / 一番', '교통편·계절·맛집 비교',
+        ['い형용사|新[あたら]しい|새롭다|새 호텔', 'い형용사|古[ふる]い|오래되다/낡다|新しい 반대말', 'い형용사|速[はや]い|빠르다(속도)|신칸센·전철 속도', 'い형용사|遅[おそ]い|느리다/늦다|速い 반대말', 'い형용사|多[おお]い|많다|사람이 많다', 'い형용사|少[すく]ない|적다|多い 반대말', '명사|季節[きせつ]|계절|여행 계절 묻기', '명사|春[はる]|봄|벚꽃 시즌', '명사|夏[なつ]|여름|불꽃놀이 시즌', '명사|秋[あき]|가을|단풍 시즌', '명사|冬[ふゆ]|겨울|온천·눈 시즌', '부사|一番[いちばん]|가장/제일|최고급 표현 필수'],
+        ['비교 (AよりBのほうが) & 최고급 (一番)', '비교: [A より B のほうが + 형용사]  |  최고급: [범위 + で + 명사 + が + 一番 + 형용사]', '「A보다 B 쪽이 더 ~하다」는 AよりBのほうが를 씁니다. 셋 이상 중에서 「가장 ~하다」는 一番(いちばん)을 붙입니다.', '둘 중 어느 쪽이 좋은지 물을 때는 「AとBと、どちらが ~ですか」라고 묻습니다.', 'バスより電車[でんしゃ]のほうが速[はや]いです。', '정중체 비교 (~より ~のほうが)', 'バスより電車[でんしゃ]のほうが速[はや]いよ。', '반말 비교 (です 생략)'],
+        [
+          ['タクシーより地下鉄[ちかてつ]のほうが安[やす]くて速[はや]いです。', 'タクシーより地下鉄[ちかてつ]のほうが安[やす]くて速[はや]いよ。', '택시보다 지하철 쪽이 싸고 빠릅니다.', 'AよりBのほうが'],
+          ['日本[にほん]料理[りょうり]の中[なか]で寿司[すし]が一番[いちばん]好[す]きです。', '日本[にほん]料理[りょうり]で寿司[すし]が一番[いちばん]好[す]き！', '일본 요리 중에서 초밥을 가장 좋아합니다.', '최고급 一番'],
+          ['春[はる]と秋[あき]と、どちらが旅行[りょこう]にいいですか。', '春[はる]と秋[あき]、どっちがいい？', '봄과 가을 중 어느 쪽이 여행하기 좋나요?', 'どちら(반말: どっち)']
+        ],
+        ['교통편과 일본 여행 최고의 계절 비교하기', '현지인과 이동 수단·사계절 여행 추천 나누기', [
+          ['t', '여행자', '空港[くうこう]へはバスと電車[でんしゃ]と、どちらが速[はや]いですか。', '공항에는 버스랑 전철 중 어느 쪽이 빠른가요?', 'どちらが~'],
+          ['l', '현지인', 'バスより電車[でんしゃ]のほうが速[はや]いですよ。時間[じかん]も正確[せいかく]です。', '버스보다 전철 쪽이 빨라요. 시간도 정확합니다.', 'AよりBのほうが'],
+          ['t', '여행자', 'なるほど！日本[にほん]の季節[きせつ]でいつが一番[いちばん]おすすめですか。', '그렇군요! 일본 계절 중 언제가 가장 추천인가요?', '一番'],
+          ['l', '현지인', '春[はる]も綺麗[きれい]ですが、私[わたし]は秋[あき]が一番[いちばん]好[す]きです。', '봄도 예쁘지만, 저는 가을을 가장 좋아해요.', '一番好き'],
+          ['t', '여행자', '冬[ふゆ]はどうですか。人[ひと]が多[おお]いですか。', '겨울은 어떤가요? 사람이 많나요?', '冬·多い'],
+          ['l', '현지인', '冬[ふゆ]は夏[なつ]より少[すく]ないですよ。それに温泉[おんせん]が一番[いちばん]いい季節[きせつ]です！', '겨울은 여름보다 적어요. 게다가 온천이 제일 좋은 계절이에요!', 'より少ない·一番']
+        ]],
+        [
+          ['「버스보다 전철 쪽이 빠릅니다」 빈칸은? バス( )電車のほうが速いです。', 'から|より|まで|ので', 1, '「~보다」는 より를 씁니다.'],
+          ['「일본 요리 중에서 라멘을 가장 좋아합니다」 빈칸은? ラーメンが( )好きです。', 'とても|一番|まず|少し', 1, '최고급은 一番(いちばん)입니다.'],
+          ['둘 중 어느 쪽인지 정중히 물을 때 쓰는 의문사는?', 'どれ|どちら|どこ|いくら', 1, '둘 중 선택은 どちら(반말: どっち)입니다.'],
+          ['「봄·여름·가을·겨울」 올바른 순서는?', '春·夏·秋·冬|夏·春·冬·秋|秋·冬·春·夏|冬·秋·夏·春', 0, '春(はる)·夏(なつ)·秋(あき)·冬(ふゆ)입니다.'],
+          ['「新しい(새롭다)」의 반대말(오래되다)은?', '速い|古い|遅い|多い', 1, '古い(ふるい)가 오래되다입니다.'],
+          ['「多い(많다)」의 반대말(적다)은?', '少ない|小さい|狭い|安い', 0, '少ない(すくない)가 적다입니다.'],
+          ['「速い」와 「遅い」의 뜻은?', '빠르다 / 느리다|크다 / 작다|맵다 / 달다|넓다 / 좁다', 0, '速い(빠르다), 遅い(느리다/늦다)입니다.'],
+          ['「どちら」의 친근한 반말 표현은?', 'どれ|どっち|どこ|だれ', 1, 'どちら의 반말은 どっち입니다.']
+        ]
+      ),
+
+      L2(20, '이유 설명과 정중한 거절', '~から / ~ので / ~んです', '예약 변경·분실물·곤란 상황',
+        ['1그룹 동사|困[こま]る|곤란하다|困っています(곤란해요)', '1그룹 동사|迷[まよ]う|길을 잃다/헤매다|道に迷いました', '1그룹 동사|なくす|잃어버리다|鍵をなくしました', '1그룹 동사|変[か]わる|바뀌다|予定が変わりました', '3그룹 동사|キャンセルする|취소하다|予約をキャンセルする', 'い형용사|痛[いた]い|아프다|お腹が痛いです', '명사|お腹[なか]|배(복부)|배탈·복통 표현', '명사|道[みち]|길/도로|道に迷う', '명사|予定[よてい]|일정/예정|여행 계획 변경', '명사|理由[りゆう]|이유|사유 설명', 'な형용사|残念[ざんねん]|아쉽다/유감이다|정중한 거절·유감', 'な형용사|大丈夫[だいじょうぶ]|괜찮다|안심·거절 만능 표현'],
+        ['이유 설명 (~から / ~ので) & 사정 설명 (~んです)', '주관 이유: [~から]  |  객관·정중 이유: [보통체 + ので (명사/な는 なので)]  |  사정 설명: [보통체 + んです]', '부탁이나 거절·예약 변경을 할 때는 ~から보다 부드럽고 정중한 **~ので**와, 배경 사정을 설명하는 **~んです**를 함께 쓰면 현지인처럼 자연스럽습니다.', '「예정이 바뀌어서 취소하고 싶어요」 = 予定が変わったので、キャンセルしたいんです.', '予定[よてい]が変[か]わったので、予約[よやく]をキャンセルしたいんです。', '정중한 사정 설명 + 요청 (~ので, ~んです)', '道[みち]に迷[まよ]っちゃったんだ。', '친구에게 상황 설명 (~んだ)'],
+        [
+          ['道[みち]に迷[まよ]ったので、駅[えき]の場所[ばしょ]を教[おし]えてください。', '道[みち]に迷[まよ]ったから、教[おし]えて！', '길을 잃었으니 역 위치를 알려 주세요.', '~ので(정중 이유)'],
+          ['すこしお腹[なか]が痛[いた]いんです。ホテルで休[やす]みます。', 'ちょっとお腹[なか]が痛[いた]いんだ。休[やす]むね。', '조금 배가 아파요. 호텔에서 쉴게요.', '사정 설명 ~んです'],
+          ['残念[ざんねん]ですが、時間[じかん]がないので今日[きょう]は行[い]けません。', '残念[ざんねん]だけど、時間[じかん]がないから行[い]けないよ。', '아쉽지만 시간이 없어서 오늘은 못 갑니다.', '정중한 거절 패턴']
+        ],
+        ['레스토랑 예약 변경 및 길 잃었을 때 도움 요청', '일정 변경으로 예약을 정중히 미루는 실전 전화·현장 대화', [
+          ['t', '여행자', 'すみません、7時[じ]に予約[よやく]しているミンです。', '실례합니다, 7시에 예약한 민입니다.', '예약 확인'],
+          ['l', '직원', 'はい、ミン様[さま]ですね。どうなさいましたか。', '네, 민 손님이시네요. 무슨 일이신가요?', '정중 응대'],
+          ['t', '여행자', '道[みち]に迷[まよ]って少[すこ]し遅[おく]れるんです。8時[じ]でもいいですか。', '길을 잃어서 조금 늦을 것 같아요. 8시도 괜찮을까요?', '~んです'],
+          ['l', '직원', 'はい、大丈夫[だいじょうぶ]ですよ。8時[じ]にお待[ま]ちしています。', '네, 괜찮습니다. 8시에 기다리고 있겠습니다.', '大丈夫'],
+          ['t', '여행자', 'ありがとうございます！あと、友達[ともだち]がお腹[なか]が痛[いた]いので、一人[ひとり]キャンセルしたいんです。', '감사합니다! 그리고 친구가 배가 아파서 한 명 취소하고 싶어요.', '~ので + ~んです'],
+          ['l', '직원', 'それは残念[ざんねん]ですね。わかりました。お気[き]をつけて来[き]てください。', '그거 아쉽네요. 알겠습니다. 조심히 오세요.', '残念']
+        ]],
+        [
+          ['부탁이나 거절 시 ~から보다 정중하고 부드러운 이유 연결은?', 'ので|より|まで|だけ', 0, '객관적·정중한 이유 설명은 ~ので를 씁니다.'],
+          ['명사/な형용사 뒤에 ので를 붙일 때 올바른 형태는? 残念( )、行けません。', 'ので|なので|だので|での', 1, '명사·な형용사 + なので로 연결합니다.'],
+          ['「길을 잃었습니다」의 올바른 표현은?', '道に迷いました|道をなくしました|道が変わりました|道が痛いです', 0, '道に迷う(길을 잃다)입니다.'],
+          ['「열쇠를 잃어버렸습니다」에 알맞은 동사는?', '迷いました|なくしました|困りました|変わりました', 1, 'なくす(잃어버리다)의 과거는 なくしました입니다.'],
+          ['「배가 아파요(사정 설명)」의 자연스러운 표현은?', 'お腹が痛いんです|お腹が痛いですんです|お腹が痛いだんです|お腹が痛いの', 0, 'い형용사 보통체 + んです입니다.'],
+          ['「大丈夫」의 읽기와 뜻은?', 'ざんねん(아쉽다)|だいじょうぶ(괜찮다)|よてい(예정)|りゆう(이유)', 1, '大丈夫는 だいじょうぶ(괜찮다)입니다.'],
+          ['「예약 취소하다」의 일본어 표현은?', '予約をキャンセルする|予約をなくす|予約に迷う|予約が痛む', 0, 'キャンセルする가 취소하다입니다.'],
+          ['「困っています」의 뜻은?', '즐겁습니다|곤란합니다(난처합니다)|괜찮습니다|유명합니다', 1, '困る(곤란하다)의 상태 표현입니다.']
+        ]
+      )
+    ]);
+       const L3 = (...args) => Object.assign(L(...args), { stageId: 3 });
+
+    registerLessons([
+      L3(21, '보통체(반말) 완전 전환', '동사·형용사·명사 보통체 총정리', '친구·게스트하우스 친근한 대화',
+        ['명사|普通[ふつう]|보통/일반|보통체(普通形)', 'な형용사|丁寧[ていねい]|정중하다|정중체(丁寧形)', '명사|会話[かいわ]|회화/대화|일상 회화', '명사|映画[えいが]|영화|취미 대화', '명사|音楽[おんがく]|음악|일본 음악', '명사|意味[いみ]|의미/뜻|どんな意味？', 'な형용사|簡単[かんたん]|간단하다/쉽다|반대: 難しい', 'い형용사|難[むずか]しい|어렵다|일본어가 어렵다', 'い형용사|面白[おもしろ]い|재미있다|여행·영화 감상', 'い형용사|すごい|대단하다/굉장하다|회화 감탄 1순위', '부사|すごく|매우/엄청|とても의 회화체', '부사|やっぱり|역시|공감할 때 자주 사용'],
+        ['보통체(반말) 4대 품사 총정리', '동사: 사전형/ない/た/なかった  |  い형용사: です 생략  |  な형용사·명사: だ/じゃない/だった/じゃなかった', 'N4 문법(~と思う, ~ので, ~らしい 등)은 문장 중간에 반드시 **보통체**가 들어갑니다. 친구와 말할 때뿐 아니라 중급 문장을 연결하는 핵심 뼈대입니다.', '반말 의문문은 か를 붙이지 않고 끝억양만 올리며, 명사·な형용사 현재 의문문에서는 だ도 뺍니다. (× 簡単だ？ → ⭕ 簡単？)', 'この映画[えいが]はとても面白[おもしろ]かったです。', '정중체 (처음 만난 사람·직원)', 'この映画[えいが]、すごく面白[おもしろ]かったよ！', '보통체 (친구·일기·문장 연결)'],
+        [
+          ['日本語[にほんご]の会話[かいわ]は少[すこ]し難[むずか]しいですが、面白[おもしろ]いです。', '日本語[にほんご]の会話[かいわ]、ちょっと難[むずか]しいけど面白[おもしろ]いよ。', '일본어 회화는 조금 어렵지만 재미있습니다.', 'が → けど(반말 역접)'],
+          ['昨日[きのう]の温泉[おんせん]は最高[さいこう]でした。', '昨日[きのう]の温泉[おんせん]、すごくよかった！', '어제 온천은 정말 좋았습니다.', 'いい의 보통체 과거: よかった'],
+          ['やっぱり日本[にほん]のラーメンはおいしいですね。', 'やっぱり日本[にほん]のラーメン、おいしいね！', '역시 일본 라멘은 맛있네요.', 'やっぱり(역시)']
+        ],
+        ['게스트하우스에서 일본인 친구와 반말로 친해지기', '서로 나이가 같아 반말(タメ口)로 여행 이야기를 나누는 상황', [
+          ['l', '일본인 친구', 'ねえ、普通[ふつう]に話[はな]してもいい？', '저기, 편하게 반말로 말해도 될까?', '普通に(편하게)'],
+          ['t', '여행자', 'うん、いいよ！丁寧[ていねい]な言葉[ことば]より簡単[かんたん]だね。', '응, 좋아! 정중한 말보다 간단하네.', 'な형용사 보통체'],
+          ['l', '일본인 친구', '昨日[きのう]の京都[きょうと]旅行[りょこう]、どうだった？', '어제 교토 여행 어땠어?', '보통체 과거 질문'],
+          ['t', '여행자', 'すごく面白[おもしろ]かった！お寺[てら]がすごく綺麗[きれい]だったよ。', '엄청 재미있었어! 절이 진짜 예뻤어.', 'すごく·だった'],
+          ['l', '일본인 친구', 'やっぱり京都[きょうと]はすごいよね。音楽[おんがく]とか映画[えいが]も好[す]き？', '역시 교토는 대단하지. 음악이나 영화도 좋아해?', 'やっぱり·好き？'],
+          ['t', '여행자', 'うん、日本[にほん]の映画[えいが]が好[す]きだよ。また一緒[いっしょ]に話[はな]そう！', '응, 일본 영화 좋아해. 또 같이 이야기하자!', '의지형 話そう']
+        ]],
+        [
+          ['「食べませんでした」의 올바른 보통체(반말)는?', '食べない|食べた|食べなかった|食べないだった', 2, '동사 부정 과거 보통체는 ~なかった입니다.'],
+          ['「静かでした」의 올바른 보통체는?', '静かだ|静かだった|静かかった|静かじゃない', 1, 'な형용사 과거 보통체는 だった입니다.'],
+          ['반말로 「간단해?」라고 물을 때 가장 자연스러운 표현은?', '簡単だ？|簡単？|簡単ですか？|簡単かった？', 1, '명사·な형용사 반말 질문은 だ를 뺍니다.'],
+          ['「難しい」의 반대말(간단하다/쉽다)은?', '面白い|簡単|丁寧|普通', 1, '簡単(かんたん)이 반대말입니다.'],
+          ['「とても」의 회화체 강조 표현은?', 'すごく|やっぱり|まず|少し', 0, 'すごく(엄청/매우)입니다.'],
+          ['「面白い」의 읽기와 뜻은?', 'むずかしい(어렵다)|おもしろい(재미있다)|かんたん(간단하다)|ていねい(정중하다)', 1, '面白い는 おもしろい입니다.'],
+          ['「やっぱり」의 뜻은?', '처음으로|역시|조금|절대', 1, 'やっぱり는 "역시"입니다.'],
+          ['「映画」와 「音楽」의 뜻은?', '영화 / 음악|의미 / 회화|보통 / 정중|계절 / 날씨', 0, '映画(えいが), 音楽(おんがく)입니다.']
+        ]
+      ),
+
+      L3(22, '생각·인용과 간접화법', '~と思います / ~と言っていました', '후기 공유·현지인 추천 전달',
+        ['1그룹 동사|思[おも]う|생각하다|~と思います', '1그룹 동사|言[い]う|말하다|~と言っていました', '1그룹 동사|聞[き]く|듣다/묻다|聞いてください', '2그룹 동사|答[こた]える|대답하다|答えて', '명사|意見[いけん]|의견|내 생각/의견', '명사|評判[ひょうばん]|평판/입소문|評判がいい(평이 좋다)', '명사|口コミ|리뷰/후기|맛집 리뷰 확인', '명사|味[あじ]|맛|味がいい(맛이 좋다)', '명사|雰囲気[ふんいき]|분위기|店の雰囲気(가게 분위기)', '명사|最高[さいこう]|최고|최고의 칭찬', '부사|結構[けっこう]|꽤/상당히|結構おいしい', '부사|たぶん|아마|추측 ~と思います 짝꿍'],
+        ['생각 (~と思います) & 전달 (~と言っていました)', '생각: [보통체 + と思います]  |  전달: [보통체 + と言っていました]', '내 의견이나 추측을 말할 때는 [보통체 + と思います], 제3자(직원·친구)가 한 말을 전할 때는 [보통체 + と言っていました]를 씁니다.', '명사·な형용사 뒤에는 반드시 **だ**를 넣어야 합니다! (⭕ 最高だと思います / ❌ 最高と思います)', 'この店[みせ]は雰囲気[ふんいき]がとてもいいと思[おも]います。', '정중체 의견 표현 (~と思います)', 'たぶん明日[あした]は雨[あめ]だと思[おも]うよ。', '반말 추측 (~と思うよ)'],
+        [
+          ['口コミを見[み]ました。ここは味[あじ]が最高[さいこう]だと思[おも]います。', '口コミ見[み]たよ。ここ、味[あじ]が最高[さいこう]だと思[おも]う！', '리뷰를 봤어요. 여기는 맛이 최고라고 생각합니다.', '명사 + だと思います'],
+          ['店員[てんいん]は8時[じ]に空[す]くと言[い]っていました。', '店員[てんいん]が8時[じ]に空[す]くって言[い]ってたよ。', '점원이 8시에 한산해진다고 말했습니다.', '간접화법 ~と言っていました'],
+          ['駅[えき]から歩[ある]くと結構[けっこう]遠[とお]いと思[おも]います。', '駅[えき]から歩[ある]くと結構[けっこう]遠[とお]いと思[おも]うよ。', '역에서 걸으면 꽤 멀다고 생각합니다.', '結構(꽤) + と思います']
+        ],
+        ['리뷰가 좋은 카페 후기 나누기', '동행자와 가게 분위기·직원 안내 내용을 공유하는 대화', [
+          ['t', '여행자 A', 'このカフェ、口コミの評判[ひょうばん]がとてもいいと思[おも]います。', '이 카페, 리뷰 평판이 아주 좋다고 생각해요.', '評判·口コミ'],
+          ['l', '여행자 B', '本当[ほんとう]ですね！雰囲気[ふんいき]もすごく静[しず]かですね。', '정말이네요! 분위기도 엄청 조용하네요.', '雰囲気'],
+          ['t', '여행자 A', 'コーヒーの味[あじ]はどうですか。', '커피 맛은 어때요?', '味'],
+          ['l', '여행자 B', '結構[けっこう]おいしいですよ。デザートも最高[さいこう]だと思[おも]います。', '꽤 맛있어요. 디저트도 최고라고 생각해요.', '結構·最高だと思います'],
+          ['t', '여행자 A', 'さっき店員[てんいん]は何[なん]と言[い]っていましたか。', '아까 점원이 뭐라고 말했나요?', '何と言っていましたか'],
+          ['l', '여행자 B', 'たぶん夕方[ゆうがた]は混[こ]むと言[い]っていましたよ。今[いま]来[き]てよかったです！', '아마 저녁 무렵엔 붐빈다고 말했어요. 지금 와서 다행이에요!', 'たぶん + ~と言っていました']
+        ]],
+        [
+          ['「이 호텔이 제일 편리하다고 생각합니다」 올바른 문장은?', '一番便利と思います|一番便利だと思います|一番便利ですと思います|一番便利なと思います', 1, 'な형용사 뒤에는 だ를 붙여 ~だと思います로 씁니다.'],
+          ['「점원이 만석이라고 말했습니다」의 올바른 표현은?', '満席だと言っていました|満席と言っていました|満席で言っていました|満席なと言っていました', 0, '명사 보통체(満席だ) + と言っていました입니다.'],
+          ['「口コミ」의 뜻은?', '분위기|리뷰/입소문 후기|의견|대답', 1, '口コミ(くちこみ)는 리뷰·후기입니다.'],
+          ['「雰囲気」의 읽기와 뜻은?', 'ひょうばん(평판)|ふんいき(분위기)|いけん(의견)|さいこう(최고)', 1, '雰囲気는 ふんいき(분위기)입니다.'],
+          ['「結構(けっこう)」의 뜻은?', '아마|꽤/상당히|전혀|역시', 1, '結構는 "꽤/상당히"입니다.'],
+          ['「아마 비가 올 거라고 생각해요」 빈칸 부사는? ( )雨が降ると思います。', 'たぶん|まず|初めて|絶対', 0, '추측과 어울리는 부사는 たぶん(아마)입니다.'],
+          ['회화 반말에서 「~と言っていました」의 자연스러운 축약형은?', '~って言ってた|~と言います|~と思う|~と言うだった', 0, '회화에서는 と→って, ていた→てた로 줄어듭니다.'],
+          ['「味」의 읽기와 뜻은?', 'あじ(맛)|みち(길)|かぜ(바람)|あめ(비)', 0, '味(あじ)가 맛입니다.']
+        ]
+      ),
+
+      L3(23, '가능형과 할 수 있는 것', '동사 가능형 & ~ことができる', '카드 결제·외국어 가능 여부',
+        ['3그룹 동사|理解[りかい]する|이해하다|理解できる', '3그룹 동사|説明[せつめい]する|설명하다|説明できる', '3그룹 동사|運転[うんてん]する|운전하다|レンタカー運転', '1그룹 동사|支払[しはら]う|지불하다|カードで支払える', '명사|英語[えいご]|영어|英語が話せますか', '명사|日本語[にほんご]|일본어|日本語が少し話せます', '명사|漢字[かんじ]|한자|漢字が読めます', '명사|無料[むりょう]|무료|Wi-Fi無料', '명사|有料[ゆうりょう]|유료|無料 반대말', '명사|Wi-Fi|와이파이|Wi-Fiが使えますか', '명사|翻訳[ほんやく]|번역|翻訳アプリ', '명사|アプリ|앱(애플리케이션)|지도·번역 앱'],
+        ['동사 가능형 (~할 수 있다)', '1그룹: う단→え단+る (行く→行ける)  |  2그룹: る→られる (食べる→食べられる)  |  3그룹: する→できる / 来る→来(こ)られる', '가능형 앞에서는 목적격 조사 を가 **が**로 바뀝니다! (× 日本語を話せます → ⭕ 日本語が話せます). 모든 가능형은 2그룹 동사처럼 활용합니다(話せます/話せません).', '「~ことができる(사전형 + ことができる)」는 조금 더 격식 있는 표현이고, 회화에서는 가능형(使えますか)을 훨씬 많이 씁니다.', 'ここでカードが使[つか]えますか。', '결제·시설 가능 여부 묻기 (정중체)', '日本語[にほんご]が少[すこ]し話[はな]せるよ。', '반말 가능형 (話せる / 話せない)'],
+        [
+          ['私[わたし]は日本語[にほんご]が少[すこ]し話[はな]せます。', '日本語[にほんご]、少[すこ]し話[はな]せるよ。', '저는 일본어를 조금 말할 수 있습니다.', '話す → 話せる (조사 が)'],
+          ['このアプリで無料[むりょう]で翻訳[ほんやく]できます。', 'このアプリ、無料[むりょう]で翻訳[ほんやく]できるよ。', '이 앱으로 무료로 번역할 수 있습니다.', '3그룹 する → できる'],
+          ['難[むずか]しい漢字[かんじ]はまだ読[よ]めません。', '難[むずか]しい漢字[かんじ]はまだ読[よ]めないんだ。', '어려운 한자는 아직 읽을 수 없습니다.', '読む → 読める → 読めません']
+        ],
+        ['렌터카·호텔에서 결제와 언어 가능 여부 확인', '카드 결제, 무료 와이파이, 영어 안내 가능 여부를 묻는 상황', [
+          ['t', '여행자', 'すみません、ここでクレジットカードが使[つか]えますか。', '실례합니다, 여기서 신용카드를 쓸 수 있나요?', '使う→使える'],
+          ['l', '직원', 'はい、カードで支払[しはら]えますよ。現金[げんきん]でも大丈夫[だいじょうぶ]です。', '네, 카드로 결제하실 수 있어요. 현금도 괜찮습니다.', '支払う→支払える'],
+          ['t', '여행자', 'よかった！あと、無料[むりょう]のWi-Fiは使[つか]えますか。', '다행이다! 그리고 무료 와이파이도 쓸 수 있나요?', '無料·使える'],
+          ['l', '직원', 'はい、フロントと部屋[へや]で使[つか]うことができます。', '네, 프런트와 객실에서 사용하실 수 있습니다.', '~ことができる'],
+          ['t', '여행자', '英語[えいご]で説明[せつめい]できますか。難[むずか]しい日本語[にほんご]はまだ理解[りかい]できません。', '영어로 설명해 주실 수 있나요? 어려운 일본어는 아직 이해할 수 없어요.', '説明できる·理解できない'],
+          ['l', '직원', 'はい、少[すこ]し話[はな]せます。翻訳[ほんやく]アプリも見[み]せますね。', '네, 조금 말할 수 있어요. 번역 앱도 보여드릴게요.', '話せます·翻訳アプリ']
+        ]],
+        [
+          ['1그룹 「使う(사용하다)」의 올바른 가능형은?', '使られる|使える|使きる|使いる', 1, '1그룹 う단은 え단+る → 使える입니다.'],
+          ['「일본어를 말할 수 있습니다」 빈칸 조사는? 日本語( )話せます。', 'を|が|に|へ', 1, '가능형 앞에서는 조사 が를 씁니다.'],
+          ['2그룹 「食べる(먹다)」의 정식 가능형은?', '食べえる|食べられる|食べできる|食べせる', 1, '2그룹은 る→られる(食べられる)입니다.'],
+          ['3그룹 「説明する」의 가능형은?', '説明せる|説明できる|説明られる|説明える', 1, 'する의 가능형은 できる입니다.'],
+          ['3그룹 「来る」의 가능형 올바른 읽기는?', 'くられる|こられる|きられる|けられる', 1, '来る의 가능형은 来られる(こられる)입니다.'],
+          ['「無料」와 「有料」의 뜻은?', '무료 / 유료|간단 / 어려움|가능 / 불가능|영어 / 일본어', 0, '無料(むりょう), 有料(ゆうりょう)입니다.'],
+          ['「읽을 수 없습니다(読む)」의 올바른 표현은?', '読めません|読みません|読まれません|読まません', 0, '読む → 読める → 読めません입니다.'],
+          ['「翻訳アプリ」의 뜻은?', '지도 앱|번역 앱|예약 앱|결제 앱', 1, '翻訳(ほんやく)은 번역입니다.']
+        ]
+      ),
+
+      L3(24, '수수동사와 호의 표현', 'あげる / もらう / くれる & ~てくれる', '현지인 도움·선물 감사 표현',
+        ['2그룹 동사|あげる|주다(내가 남에게)|友達にあげる', '1그룹 동사|もらう|받다(내가 남에게서)|友達にもらう', '2그룹 동사|くれる|주다(남이 나에게)|友達がくれる', '3그룹 동사|案内[あんない]する|안내하다|案内してくれた', '3그룹 동사|紹介[しょうかい]する|소개하다|店を紹介する', '3그룹 동사|招待[しょうたい]する|초대하다|家に招待する', '3그룹 동사|感謝[かんしゃ]する|감사하다|感謝しています', 'い형용사|優[やさ]しい|다정하다/상냥하다|현지인 칭찬 1순위', '명사|プレゼント|선물|한국 선물', '명사|お礼[れい]|답례/감사 인사|お礼を言う', '명사|地元[じもと]|현지/지역 토박이|地元の人(현지인)', '명사|ガイド|가이드|투어 가이드'],
+        ['수수동사 3총사 (あげる / もらう / くれる) & 호의 (~てくれる)', '주다(나→남): あげる  |  받다(나←남): もらう  |  주다(남→나): くれる  |  호의: [동사 て형 + くれる/もらう]', '일본어에서 현지인이 나에게 친절을 베풀었을 때는 반드시 **~てくれました(~해 주었습니다)**를 씁니다! 내가 도움을 받았을 때는 **~てもらいました**를 씁니다.', '남이 나에게 줄 때 あげる를 쓰면 절대 안 됩니다! (❌ 友達が私にあげました → ⭕ 友達が私にくれました)', '地元[じもと]の人[ひと]が駅[えき]まで案内[あんない]してくれました。', '현지인이 나에게 ~해 주었다 (~てくれました)', '友達[ともだち]がおいしい店[みせ]を紹介[しょうかい]してくれたよ！', '반말 호의 표현 (~てくれた)'],
+        [
+          ['韓国[かんこく]のお土産[みやげ]を友達[ともだち]にあげました。', '韓国[かんこく]のお土産[みやげ]、友達[ともだち]にあげたよ。', '한국 기념품을 친구에게 주었습니다.', '내가 남에게: あげる'],
+          ['ガイドに地図[ちず]をもらいました。', 'ガイドに地図[ちず]をもらったよ。', '가이드에게 지도를 받았습니다.', '내가 남에게서: もらう'],
+          ['優[やさ]しい店員[てんいん]が写真[しゃしん]を撮[と]ってくれました。', '優[やさ]しい店員[てんいん]が写真[しゃしん]を撮[と]ってくれたんだ！', '상냥한 점원이 사진을 찍어 주었습니다.', '남이 나에게 호의: ~てくれる']
+        ],
+        ['현지인의 친절에 감동해 이야기 나누기', '길 안내와 맛집 소개를 받은 뒤 감사 인사를 전하는 대화', [
+          ['t', '여행자', '今日[きょう]、地元[じもと]の人[ひと]がすごく優[やさ]しかったです！', '오늘 현지인 분이 엄청 상냥했어요!', '地元·優しい'],
+          ['l', '친구', '何[なに]があったの？', '무슨 일 있었어?', '질문'],
+          ['t', '여행자', '道[みち]に迷[まよ]ったら、駅[えき]まで案内[あんない]してくれたんです。', '길을 잃었는데 역까지 안내해 주셨어요.', '案内してくれた'],
+          ['l', '친구', 'わあ、親切[しんせつ]だね！おいしい店[みせ]も紹介[しょうかい]してもらった？', '와, 친절하네! 맛있는 가게도 소개받았어?', '~てもらった'],
+          ['t', '여행자', 'はい、おすすめのお茶[ちゃ]もくれました。お礼[れい]に韓国[かんこく]のプレゼントをあげました。', '네, 추천 차도 주셨어요. 답례로 한국 선물을 드렸어요.', 'くれた·あげた'],
+          ['l', '친구', 'いい思い出[おもいで]だね！本当[ほんとう]に感謝[かんしゃ]だね。', '좋은 추억이네! 정말 감사하다.', '感謝']
+        ]],
+        [
+          ['「친구가 나에게 선물을 주었습니다」 올바른 동사는?', 'あげました|くれました|もらいました|しました', 1, '남이 나에게 줄 때는 반드시 くれる를 씁니다.'],
+          ['「현지인이 길을 알려 주었습니다」의 올바른 표현은?', '教えてあげました|教えてくれました|教えてもらいました|教えました', 1, '남이 나에게 베푼 호의는 ~てくれました입니다.'],
+          ['「점원에게서 영수증을 받았습니다」에 알맞은 동사는?', 'あげました|くれました|もらいました|やりました', 2, '내가 남에게서 받을 때는 もらう입니다.'],
+          ['「地元」의 읽기와 뜻은?', 'おれい(답례)|じもと(현지/토박이)|しょうかい(소개)|あんない(안내)', 1, '地元는 じもと(현지)입니다.'],
+          ['「優しい」의 읽기와 뜻은?', 'やさしい(다정하다/상냥하다)|むずかしい(어렵다)|あたらしい(새롭다)|たのしい(즐겁다)', 0, '優しい는 やさしい입니다.'],
+          ['「가이드에게 안내를 받았습니다」의 올바른 표현은?', 'ガイドに案内してもらいました|ガイドに案内してあげました|ガイドが案内してあげました|ガイドを案内しました', 0, '도움을 받았을 때는 [사람 + に + ~てもらう]입니다.'],
+          ['「お礼」의 뜻은?', '선물|답례/감사 인사|초대|가이드', 1, 'お礼(おれい)는 감사 인사·답례입니다.'],
+          ['「소개하다」를 뜻하는 3그룹 동사는?', '案内する|紹介する|招待する|感謝する', 1, '紹介する(しょうかいする)입니다.']
+        ]
+      ),
+
+      L3(25, '조건과 가정 1 (~たら / ~と)', '~たら / ~と 자연 결과', '길 안내·자판기·티켓 기계',
+        ['1그룹 동사|押[お]す|누르다|ボタンを押す', '1그룹 동사|曲[ま]がる|돌다/꺾다|右に曲がる(우회전)', '1그룹 동사|渡[わた]る|건너다|信号を渡る', '2그룹 동사|見[み]える|보이다|駅が見えます', '2그룹 동사|聞[き]こえる|들리다|音楽が聞こえる', '명사|改札[かいさつ]|개찰구|지하철 개찰구', '명사|出口[でぐち]|출구|北出口(북쪽 출구)', '명사|信号[しんごう]|신호등|길 안내 필수', '명사|角[かど]|모퉁이|角を曲がる', '명사|自動販売機[じどうはんばいき]|자동판매기|일본 거리 자판기', '명사|画面[がめん]|화면|터치스크린 화면', '명사|ボタン|버튼|ボタンを押すと'],
+        ['조건 (~たら vs ~と)', '~たら: [た형 + ら] (가정·시간 조건, 명령·요청 가능)  |  ~と: [사전형 + と] (기계 작동·길 안내 등 필연 결과)', '길 안내("모퉁이를 돌면 역이 보여요")나 기계 작동("버튼을 누르면 표가 나와요")처럼 100% 일어나는 자연 결과에는 **~と**가 딱 맞습니다. 반면 "~하면 ~해 주세요"처럼 요청·의지가 뒤따르면 반드시 **~たら**를 씁니다.', '× 駅に着くと電話してください → ⭕ 駅に着いたら電話してください (~と 뒤에는 명령·요청 불가!)', 'あの角[かど]を右[みぎ]に曲[ま]がると、駅[えき]が見[み]えます。', '길 안내 자연 결과 (~と)', '駅[えき]に着[つ]いたら連絡[れんらく]してね。', '가정·시간 조건 + 부탁 (~たら)'],
+        [
+          ['このボタンを押[お]すと、切符[きっぷ]が出[で]ます。', 'このボタンを押[お]すと切符[きっぷ]が出[で]るよ。', '이 버튼을 누르면 표가 나옵니다.', '기계 작동 ~と'],
+          ['改札[かいさつ]を出[で]たら、左[ひだり]に曲[ま]がってください。', '改札[かいさつ]を出[で]たら左[ひだり]に曲[ま]がって。', '개찰구를 나가면 왼쪽으로 돌아 주세요.', '뒤에 요청이 오므로 ~たら'],
+          ['信号[しんごう]を渡[わた]ると、すぐ右[みぎ]にホテルがあります。', '信号[しんごう]を渡[わた]るとすぐ右[みぎ]にホテルがあるよ。', '신호등을 건너면 바로 오른쪽에 호텔이 있습니다.', '渡る(건너다) + と']
+        ],
+        ['지하철역 개찰구와 발권기 이용 안내받기', '역무원에게 표 사는 법과 출구 방향을 듣는 상황', [
+          ['t', '여행자', 'すみません、切符[きっぷ]の買[か]い方[かた]を教[おし]えてください。', '실례합니다, 표 사는 법을 알려 주세요.', '도움 요청'],
+          ['l', '역무원', 'まず画面[がめん]の韓国語[かんこくご]ボタンを押[お]すと、簡単[かんたん]に買[か]えますよ。', '먼저 화면의 한국어 버튼을 누르면 쉽게 살 수 있어요.', '押すと'],
+          ['t', '여행자', 'わあ、本当[ほんとう]だ！お金[かね]を入[い]れたらすぐ出[で]ますか。', '와, 정말이네요! 돈을 넣으면 바로 나오나요?', '入れたら'],
+          ['l', '역무원', 'はい、出[で]ます。あと、ホテルは改札[かいさつ]を出[で]たら3番[ばん]出口[でぐち]ですよ。', '네, 나옵니다. 그리고 호텔은 개찰구를 나가면 3번 출구예요.', '改札·出口'],
+          ['t', '여행자', '出口[でぐち]から遠[とお]いですか。', '출구에서 먼가요?', '누적: 遠い'],
+          ['l', '역무원', 'いいえ、信号[しんごう]を渡[わた]って角[かど]を右[みぎ]に曲[ま]がると、すぐ見[み]えますよ。', '아니요, 신호등을 건너 모퉁이에서 우회전하면 바로 보여요.', '渡って·曲がると·見える']
+        ]],
+        [
+          ['기계 작동 「이 버튼을 누르면 물이 나옵니다」에 가장 알맞은 것은?', '押すと|押すなら|押したから|押すのに', 0, '기계 작동·필연 결과는 [사전형 + と]입니다.'],
+          ['뒤에 부탁(~てください)이 올 때 반드시 써야 하는 조건 표현은? 着い( )電話してください。', 'と|たら|ので|より', 1, '~と 뒤에는 명령·요청이 올 수 없으므로 ~たら를 씁니다.'],
+          ['「改札」의 읽기와 뜻은?', 'でぐち(출구)|かいさつ(개찰구)|しんごう(신호등)|かど(모퉁이)', 1, '改札는 かいさつ(개찰구)입니다.'],
+          ['「모퉁이를 오른쪽으로 돌다」에 알맞은 동사는?', '押す|曲がる|渡る|見える', 1, '曲がる(まがる)가 돌다/꺾다입니다.'],
+          ['「신호등을 건너다」에 알맞은 동사는?', '渡る|押す|聞こえる|入る', 0, '渡る(わたる)가 건너다입니다.'],
+          ['「自動販売機」의 뜻은?', '자동개찰구|자동판매기|터치화면|환전기', 1, '自動販売機(じどうはんばいき)는 자판기입니다.'],
+          ['「보이다」와 「들리다」의 올바른 짝은?', '見える / 聞こえる|見る / 聞く|押す / 渡る|曲がる / 着く', 0, '자발적 지각은 見える(보이다)/聞こえる(들리다)입니다.'],
+          ['「行く(가다)」의 ~たら 형태는?', '行いたら|行ったら|行きたら|行んだら', 1, 'た형(行った) + ら = 行ったら입니다.']
+        ]
+      ),
+
+      L3(26, '조건과 가정 2 (~ば / ~なら)', '~ば / ~なら 화제 조건', '맞춤 맛집·여행지 추천',
+        ['2그룹 동사|勧[すす]める|권하다/추천하다|おすすめの店', '1그룹 동사|試[ため]す|시도하다/맛보다|試してみる', '2그룹 동사|決[き]める|정하다/결정하다|決めた', '2그룹 동사|比[くら]べる|비교하다|比べてみる', '명사|予算[よ予算→よさん]|예산|여행 예산', '명사|距離[きょり]|거리|역에서의 거리', '명사|観光[かんこう]|관광|観光スポット', '명사|グルメ|미식/맛집|大阪グルメ', '명사|居酒屋[いざかや]|이자카야|일본 선술집', '명사|定食[ていしょく]|정식(백반)|가성비 점심 메뉴', '명사|名物[めいぶつ]|명물/특산 음식|오사카 명물', '부사|ぜひ|꼭/부디|강력 추천 부사'],
+        ['가정 조건 (~ば) & 화제 조건 (~なら)', '~ば: [1그룹 え단+ば / 2그룹 れば / い형용사 ければ]  |  ~なら: [명사/보통체 + なら (~라면)]', '상대가 꺼낸 화제를 받아 조언·추천할 때는 **~なら**가 최고입니다! ("초밥이라면 이 가게가 좋아요" = 寿司ならこの店がいいですよ). **~ば**는 일반적인 가정("~하면 ~하다")에 쓰입니다.', '「싸다면 살게요」 = 安ければ買います(い형용사 い→ければ). 「교토라면 절이 유명해요」 = 京都ならお寺が有名です.', 'グルメなら、ぜひこの居酒屋[いざかや]へ行[い]ってみてください。', '화제 받아 추천하기 (~なら + ぜひ)', '安[やす]ければ買[か]うよ。', '일반 가정 (~ければ)'],
+        [
+          ['大阪[おおさか]へ行くなら、ぜひ名物[めいぶつ]を食[た]べてください。', '大阪[おおさか]へ行くなら、絶対[ぜったい]名物[めいぶつ]を食[た]べて！', '오사카에 간다면 꼭 명물 음식을 드셔 보세요.', '화제 조건 ~なら'],
+          ['時間[じかん]があれば、もう一[ひと]つお寺[てら]を見[み]たいです。', '時間[じかん]があれば、もう一[ひと]つ見[み]たいな。', '시간이 있으면 절을 하나 더 보고 싶습니다.', 'ある → あれば'],
+          ['昼[ひる]ごはんなら、安[やす]くておいしい定食[ていしょく]がおすすめです。', '昼[ひる]ごはんなら定食[ていしょく]がいいよ。', '점심 식사라면 싸고 맛있는 정식이 추천입니다.', '명사 + なら']
+        ],
+        ['현지인에게 맞춤 미식·관광 코스 추천받기', '예산과 취향에 맞춰 이자카야와 정식집을 추천받는 대화', [
+          ['t', '여행자', '夜[よる]ごはんのお店[みせ]をまだ決[き]めていないんです。どこがいいですか。', '저녁 먹을 가게를 아직 못 정했어요. 어디가 좋을까요?', '決める'],
+          ['l', '현지인', '日本[にほん]の雰囲気[ふんいき]を楽[たの]しみたいなら、居酒屋[いざかや]がいいですよ。', '일본 분위기를 즐기고 싶다면 이자카야가 좋아요.', '~なら'],
+          ['t', '여행자', 'いいですね！予算[よさん]は安[やす]ければ安[やす]いほどうれしいです。', '좋네요! 예산은 싸면 쌀수록 기뻐요.', '~ければ~ほど'],
+          ['l', '현지인', 'それなら、駅[えき]の裏[うら]にある地元[じもと]の居酒屋[いざかや]をおすすめします。', '그렇다면 역 뒤편의 현지인 이자카야를 추천해요.', 'それなら(그렇다면)'],
+          ['t', '여행자', 'そこの名物[めいぶつ]は何[なん]ですか。', '거기 명물은 무엇인가요?', '名物'],
+          ['l', '현지인', '焼[や]き鳥[とり]と定食[ていしょく]です。ぜひ試[ため]してみてください！', '야키토리랑 정식이에요. 꼭 드셔 보세요!', 'ぜひ·試す']
+        ]],
+        [
+          ['상대 화제를 받아 「라멘이라면 저 가게가 맛있어요」라고 할 때 알맞은 것은?', 'ラーメンなら|ラーメンと|ラーメンので|ラーメンば', 0, '화제를 받아 추천할 때는 [명사 + なら]입니다.'],
+          ['「시간이 있으면(ある)」의 올바른 ~ば 형태는?', 'あるば|あれば|ありば|あったば', 1, '1그룹 う→え+ば: ある → あれば입니다.'],
+          ['「싸면(安い)」의 올바른 ~ば 형태는?', '安いば|安ければ|安くてば|安かったば', 1, 'い형용사는 い→ければ(安ければ)입니다.'],
+          ['「名物」의 읽기와 뜻은?', 'ていしょく(정식)|めいぶつ(명물)|かんこう(관광)|よさん(예산)', 1, '名物는 めいぶつ(명물)입니다.'],
+          ['「꼭 / 부디」를 뜻하는 추천 부사는?', 'ぜひ|たぶん|やっぱり|まず', 0, 'ぜひ는 권유·추천을 강조합니다.'],
+          ['「居酒屋」의 읽기와 뜻은?', 'いざかや(선술집)|びじゅつかん(미술관)|りょかん(료칸)|くうこう(공항)', 0, '居酒屋는 いざかや입니다.'],
+          ['「비교하다」를 뜻하는 2그룹 동사는?', '決める|比べる|試す|勧める', 1, '比べる(くらべる)가 비교하다입니다.'],
+          ['「그렇다면」을 뜻하는 연결어는?', 'それなら|それから|それでも|それより', 0, 'それなら가 "그렇다면"입니다.']
+        ]
+      ),
+
+      L3(27, '양태와 전문 (~そうだ)', '~そうだ (양태: ~해 보이다 vs 전문: ~라고 한다)', '음식·날씨 묘사 및 소문 전달',
+        ['1그룹 동사|降[ふ]る|(비·눈이) 내리다|雨が降りそうだ', '2그룹 동사|晴[は]れる|개다/맑아지다|晴れそうだ', '1그룹 동사|曇[くも]る|흐리다|曇っています', '1그룹 동사|止[や]む|(비가) 그치다|雨が止みそうだ', '명사|匂[にお]い|냄새|いい匂い', '명사|香[かお]り|향기|コーヒーの香り', '명사|見[み]た目[め]|겉모습/비주얼|見た目が綺麗', '명사|天気予報[てんきよほう]|일기예보|天気予報によると', '명사|予報[よほう]|예보|雨の予報', 'な형용사|濃厚[のうこう]|진하다/농후하다|라멘 국물·말차 묘사', 'な형용사|新鮮[しんせん]|신선하다|회·초밥 묘사', '부사|今[いま]にも|당장이라도|今にも雨が降りそうだ'],
+        ['JLPT 단골 비교: 양태(~해 보이다) vs 전문(~라고 한다)', '양태(눈으로 보고 직감): [ます어간 / 형용사 어간 + そうだ]  |  전문(남에게 들음): [보통체 + そうだ]', '접속 모양이 완전히 다릅니다! 「맛있어 보여요(양태)」는 い를 떼고 **おいしそうです**, 「맛있다고 해요(전문)」는 기본형 그대로 **おいしいそうです**입니다.', '예외 2개 암기: いい(좋다) → よさそうだ, ない(없다) → なさそうだ (양태)', 'この寿司[すし]、とても新鮮[しんせん]でおいしそうですね！', '양태: 눈으로 보고 "~해 보이다" (おいしそう)', '天気予報[てんきよほう]によると、明日[あした]は晴[は]れるそうです。', '전문: 뉴스·남에게 들은 "~라고 한다" (晴れるそう)'],
+        [
+          ['今[いま]にも雨[あめ]が降[ふ]りそうです。傘[かさ]を買[か]いましょう。', '今[いま]にも雨[あめ]が降[ふ]りそうだよ。', '당장이라도 비가 올 것 같습니다. 우산을 삽시다.', '양태: 降ります → 降りそう'],
+          ['このラーメン、濃厚[のうこう]でおいしそうですね！', 'このラーメン、すごくおいしそう！', '이 라멘, 진하고 맛있어 보이네요!', '양태: おいしい → おいしそう'],
+          ['友達[ともだち]の話[はなし]では、あの店[みせ]の抹茶[まっちゃ]はおいしいそうです。', 'あの店[みせ]の抹茶[まっちゃ]、おいしいんだって。', '친구 말로는 저 가게 말차가 맛있다고 합니다.', '전문: おいしい + そう']
+        ],
+        ['시장 먹거리 구경과 날씨 확인', '신선한 초밥 비주얼을 보고 감탄하며 일기예보를 확인하는 대화', [
+          ['t', '여행자 A', 'うわあ、いい匂[にお]い！この寿司[すし]、見[み]た目[め]がとても新鮮[しんせん]でおいしそうですね！', '우와, 좋은 냄새! 이 초밥, 비주얼이 아주 신선하고 맛있어 보이네요!', '양태 おいしそう'],
+          ['l', '여행자 B', '本当[ほんとう]だ！口コミによると、ここのスープはとても濃厚[のうこう]だそうですよ。', '정말이다! 리뷰에 따르면 여기 국물이 아주 진하다고 해요.', '전문 濃厚だそう'],
+          ['t', '여행자 A', 'ぜひ食[た]べましょう！あれ、外[そと]が暗[くら]いですね。今[いま]にも雨[あめ]が降[ふ]りそうです。', '꼭 먹읍시다! 어라, 밖이 어둡네요. 당장이라도 비가 올 것 같아요.', '降りそう(양태)'],
+          ['l', '여행자 B', '天気予報[てんきよほう]によると、夕方[ゆうがた]には雨[あめ]が止[や]むそうですよ。', '일기예보에 따르면 저녁 무렵에는 비가 그친다고 해요.', '止むそう(전문)'],
+          ['t', '여행자 A', 'それはよさそうですね！じゃあ、ゆっくりコーヒーの香[かお]りを楽[たの]しみましょう。', '그거 좋아 보이네요! 그럼 천천히 커피 향을 즐깁시다.', '예외 よさそう'],
+          ['l', '여행자 B', 'はい、明日[あした]は晴[は]れるそうなので安心[あんしん]ですね。', '네, 내일은 맑다고 하니까 안심이네요.', '晴れるそう']
+        ]],
+        [
+          ['눈으로 보고 「맛있어 보입니다(양태)」라고 할 때 올바른 것은?', 'おいしいそうです|おいしそうです|おいしくそうです|おいしいだそう', 1, '양태는 い를 떼고 そうだ를 붙입니다.'],
+          ['남에게 듣고 「맛있다고 합니다(전문)」라고 할 때 올바른 것은?', 'おいしそうです|おいしいそうです|おいしかったそう|おいしだそう', 1, '전문은 보통체 그대로 + そうだ입니다.'],
+          ['「비가 올 것 같습니다(양태)」 올바른 접속은?', '降るそうです|降りそうです|降ってそうです|降ったそうです', 1, '동사 양태는 ます어간(降り) + そうだ입니다.'],
+          ['예외 형용사 「좋아 보인다(いい의 양태)」는?', 'いそうだ|よさそうだ|いくそうだ|いいそうだ', 1, 'いい의 양태는 예외적으로 よさそうだ입니다.'],
+          ['「天気予報」의 읽기와 뜻은?', 'てんきよほう(일기예보)|みた目(겉모습)|のうこう(진하다)|しんせん(신선하다)', 0, '天気予報는 てんきよほう입니다.'],
+          ['「비가 그치다」를 뜻하는 동사는?', '降る|晴れる|曇る|止む', 3, '止む(やむ)가 그치다입니다.'],
+          ['「今にも」의 뜻은?', '당장이라도|역시|아마|꼭', 0, '今にも + ~そうだ는 "당장이라도 ~할 것 같다"입니다.'],
+          ['「新鮮」의 읽기와 뜻은?', 'のうこう(진하다)|しんせん(신선하다)|かおり(향기)|におい(냄새)', 1, '新鮮은 しんせん입니다.']
+        ]
+      ),
+
+      L3(28, '추측과 비유 (~ようだ / ~らしい)', '~ようだ / ~みたいだ / ~らしい', '영업 상태 추측·현지 소문',
+        ['1그룹 동사|閉[し]まる|(문이) 닫히다|店が閉まっている', '1그룹 동사|開[あ]く|(문이) 열리다|店が開く', '1그룹 동사|始[はじ]まる|시작되다|祭りが始まる', '1그룹 동사|終[お]わる|끝나다|イベントが終わる', '명사|祭[まつ]り|축제(마츠리)|夏祭り', '명사|イベント|이벤트/행사|지역 행사', '명사|休業[きゅうぎょう]|휴업/휴무|臨時休業', '명사|臨時[りんじ]|임시|임시 휴업 안내', '명사|噂[うわさ]|소문|현지 소문', '명사|ニュース|뉴스|뉴스에서 들음', '명사|様子[ようす]|모습/기색|店の様子', '부사|どうやら|아무래도/어쩐지|~ようだ/~らしい 짝꿍'],
+        ['추측 3형제 (~ようだ / ~みたいだ / ~らしい)', '직접 관찰 추측: [보통체 + ようだ / 회화: みたいだ]  |  정보·소문 근거: [보통체 + らしい]', '가게 불이 꺼진 걸 보고 「아무래도 휴업인 것 같아요」라고 추측할 때는 **ようだ(회화: みたいだ)**, 뉴스나 소문을 듣고 「~인 것 같대요」 할 때는 **らしい**를 씁니다.', '명사 앞 접속 주의! 명사 + **の**ようだ / 명사 + **みたいだ** / 명사 + **らしい** (の 유무 차이!)', 'どうやら今日[きょう]は臨時[りんじ]休業[きゅうぎょう]のようです。', '정중·격식 추측 (~のようです)', '今日[きょう]はお休[やす]みみたいだね。', '일상 회화에서 가장 많이 쓰는 ~みたいだ'],
+        [
+          ['お店[みせ]が閉[し]まっています。どうやら休業[きゅうぎょう]みたいです。', 'お店[みせ]が閉[し]まってる。休業[きゅうぎょう]みたいだよ。', '가게가 닫혀 있네요. 아무래도 휴무인 것 같습니다.', '관찰 추측 ~みたいだ'],
+          ['ニュースによると、今日[きょう]この公園[こうえん]でお祭[まつ]りがあるらしいです。', '今日[きょう]、公園[こうえん]でお祭[まつ]りがあるらしいよ！', '뉴스에 따르면 오늘 이 공원에서 축제가 있다고 하네요.', '정보 근거 ~らしい'],
+          ['もうすぐイベントが始[はじ]まるようです。人[ひと]が多[おお]いですね。', 'もうすぐイベントが始[はじ]まるみたいだね。', '곧 행사가 시작되는 것 같아요. 사람이 많네요.', '始まる + ようだ']
+        ],
+        ['찾아간 맛집이 휴무일 때와 지역 축제 발견하기', '문 닫힌 가게 앞에서 상황을 파악하고 근처 축제로 이동하는 대화', [
+          ['t', '여행자 A', 'あれ、お店[みせ]が閉[し]まっていますね。まだ開[あ]いていないのかな。', '어라, 가게가 닫혀 있네요. 아직 안 열었나?', '閉まる·開く'],
+          ['l', '여행자 B', 'ドアの紙[かみ]を見[み]てください。どうやら今日[きょう]は臨時[りんじ]休業[きゅうぎょう]のようです。', '문 종이를 보세요. 아무래도 오늘은 임시 휴업인 것 같아요.', 'どうやら·~のようです'],
+          ['t', '여행자 A', '残念[ざんねん]ですね！でも、あっちがすごくにぎやかみたいですよ。', '아쉽네요! 그래도 저쪽이 엄청 북적이는 것 같아요.', '~みたいだ'],
+          ['l', '여행자 B', 'さっき聞[き]いた噂[うわさ]では、神社[じんじゃ]でお祭[まつ]りが始[はじ]まるらしいです！', '아까 들은 소문으로는 신사에서 축제가 시작된다고 해요!', '噂·~らしい'],
+          ['t', '여행자 A', '本当[ほんとう]ですか？何時[なんじ]に終[お]わるんでしょう。', '정말요? 몇 시에 끝날까요?', '終わる'],
+          ['l', '여행자 B', '夜[よる]の9時[じ]までイベントがあるらしいので、行[い]ってみましょう！', '밤 9시까지 행사가 있다니까 가 봅시다!', 'イベント·らしい']
+        ]],
+        [
+          ['「임시 휴업인 것 같습니다」 명사 + ようだ의 올바른 접속은?', '臨時休業ようだ|臨時休業のようだ|臨時休業なようだ|臨時休業だようだ', 1, '명사 뒤에는 の를 붙여 [명사 + のようだ]입니다.'],
+          ['회화에서 ~ようだ 대신 가장 흔히 쓰는 표현은?', '~みたいだ|~そうだ|~はずだ|~ばかりだ', 0, '회화에서는 ~みたいだ를 가장 많이 씁니다.'],
+          ['뉴스나 소문을 근거로 「축제가 있다고 하네요」라고 할 때 알맞은 것은?', 'お祭りがあるらしいです|お祭りがあるようです|お祭りがありそうです|お祭りがあるはずです', 0, '외부 정보·소문 근거 추측은 ~らしい입니다.'],
+          ['「臨時休業」의 뜻은?', '정상 영업|임시 휴업|연중 무휴|조기 마감', 1, '臨時休業(りんじきゅうぎょう)은 임시 휴업입니다.'],
+          ['「どうやら」와 잘 어울리는 문장 끝 표현은?', '~ようだ / ~らしい|~てください|~てもいい|~ましょう', 0, 'どうやら(아무래도)는 추측 표현과 호응합니다.'],
+          ['「문이 닫히다(자동사)」와 「열리다(자동사)」 짝은?', '閉まる / 開く|閉める / 開ける|始まる / 終わる|乗る / 降りる', 0, '閉まる(닫히다)·開く(열리다)가 자동사입니다.'],
+          ['「소문」을 뜻하는 명사는?', '噂|様子|予報|意見', 0, '噂(うわさ)가 소문입니다.'],
+          ['「祭り」의 읽기와 뜻은?', 'まつり(축제)|ようす(모습)|うわさ(소문)|きゅうぎょう(휴업)', 0, '祭り는 まつり(축제)입니다.']
+        ]
+      ),
+
+      L3(29, '시도와 사전 준비', '~てみる / ~ておく / ~てしまう', '현지 음식 도전·분실 대처',
+        ['3그룹 동사|挑戦[ちょうせん]する|도전하다|新しい料理に挑戦', '3그룹 동사|保存[ほぞん]する|저장하다|地図を保存しておく', '3그룹 동사|充電[じゅうでん]する|충전하다|スマホを充電しておく', '1그룹 동사|落[お]とす|떨어뜨리다/분실하다|財布を落としてしまった', '2그룹 동사|壊[こわ]れる|고장 나다/망가지다|スーツケースが壊れた', '2그룹 동사|間違[まちが]える|실수하다/착각하다|電車を間違えた', '명사|財布[さいふ]|지갑|분실물 1순위', '명사|スマホ|스마트폰|배터리·지도 필수', '명사|バッテリー|배터리|충전 필수', '명사|交番[こうばん]|파출소(코반)|분실물 신고 장소', '명사|遺失物[いしつぶつ]|분실물(유실물)|역 분실물 센터', '부사|うっかり|깜빡/무심코|~てしまう 짝꿍'],
+        ['여행 필수 보조동사 3종 (~てみる / ~ておく / ~てしまう)', '시도: [て형 + みる]  |  사전 준비: [て형 + おく(회화: とく)]  |  완료·유감: [て형 + しまう(회화: ちゃう)]', '① ~てみる(~해 보다: 먹어 보다), ② ~ておく(미리 ~해 두다: 미리 충전해 두다), ③ ~てしまう(그만 ~해 버리다: 지갑을 잃어버렸다)는 일본인이 매일 쓰는 핵심 뉘앙스입니다.', '회화 축약 필수! ~ておく → **~とく** (充電しとく), ~てしまう → **~ちゃう/じゃう** (忘れちゃった!)', 'うっかり電車[でんしゃ]に財布[さいふ]を忘[わす]れてしまいました。', '유감·실수 정중체 (~てしまいました)', 'あ！電車[でんしゃ]を間違[まちが]えちゃった！', '회화 반말 축약 (~ちゃった)'],
+        [
+          ['せっかくですから、この名物[めいぶつ]を食[た]べてみたいです。', 'せっかくだから、これ食[た]べてみたい！', '모처럼 왔으니 이 명물을 먹어 보고 싶습니다.', '~てみる + ~たい'],
+          ['出[で]かける前[まえ]にスマホを充電[じゅうでん]しておきます。', '出[で]かける前[まえ]にスマホ充電[じゅうでん]しとくね。', '외출하기 전에 스마트폰을 미리 충전해 둡니다.', '사전 준비 ~ておく'],
+          ['うっかりパスポートをホテルに置[お]いてきてしまいました。', 'うっかりホテルに忘[わす]れちゃった！', '깜빡하고 여권을 호텔에 두고 와 버렸습니다.', '실수·유감 ~てしまう']
+        ],
+        ['전철을 잘못 탔을 때 & 파출소 분실물 문의', '지갑을 떨어뜨려 파출소(交番)에 도움을 요청하는 긴급 상황', [
+          ['t', '여행자', 'すみません、うっかり駅[えき]の近[ちか]くで財布[さいふ]を落[お]としてしまいました！', '실례합니다, 깜빡하고 역 근처에서 지갑을 떨어뜨려 버렸어요!', '落としてしまった'],
+          ['l', '경찰관', 'それは大変[たいへん]ですね。まず駅[えき]の遺失物[いしつぶつ]センターに電話[でんわ]してみますね。', '그거 큰일이네요. 먼저 역 분실물 센터에 전화해 볼게요.', '~てみる'],
+          ['t', '여행자', 'ありがとうございます！スマホのバッテリーももうすぐ切[き]れてしまいそうです。', '감사합니다! 스마트폰 배터리도 곧 꺼져 버릴 것 같아요.', 'バッテリー·~てしまう'],
+          ['l', '경찰관', 'あ、よかった！駅[えき]に届[とど]いているそうですよ。交番[こうばん]で書類[しょるい]を書[か]いておきましょう。', '아, 다행이에요! 역에 맡겨져 있다고 해요. 파출소에서 서류를 미리 적어 둡시다.', '交番·~ておく'],
+          ['t', '여행자', '本当[ほんとう]に助[たす]かりました！これからは気[き]をつけます。', '정말 살았습니다! 앞으로는 조심할게요.', '감사'],
+          ['l', '경찰관', '地図[ちず]を保存[ほぞん]しておくと安心[あんしん]ですよ。', '지도를 미리 저장해 두면 안심이에요.', '保存しておく']
+        ]],
+        [
+          ['「이 음식을 먹어 봅니다(시도)」의 올바른 표현은?', '食べてみます|食べておきます|食べてしまいます|食べています', 0, '시도(~해 보다)는 [て형 + みる]입니다.'],
+          ['「미리 충전해 둡니다(사전 준비)」의 올바른 표현은?', '充電してみます|充電しておきます|充電してしまいます|充電しています', 1, '사전 준비는 [て형 + おく]입니다.'],
+          ['「그만 지갑을 잃어버렸습니다(유감)」의 올바른 표현은?', 'なくしてみます|なくしておきます|なくしてしまいました|なくしています', 2, '실수·유감은 [て형 + しまう]입니다.'],
+          ['회화에서 「間違えてしまった(착각해 버렸다)」의 축약형은?', '間違えといた|間違えちゃった|間違えみた|間違えなきゃ', 1, '~てしまう는 회화에서 ~ちゃう(~ちゃった)로 줄어듭니다.'],
+          ['「交番」의 읽기와 뜻은?', 'さいふ(지갑)|こうばん(파출소)|いしつぶつ(분실물)|じゅうでん(충전)', 1, '交番는 こうばん(파출소)입니다.'],
+          ['「財布」의 읽기와 뜻은?', 'さいふ(지갑)|スマホ(스마트폰)|かぎ(열쇠)|きっぷ(표)', 0, '財布(さいふ)가 지갑입니다.'],
+          ['「うっかり」의 뜻은?', '꼭/부디|깜빡/무심코|아무래도|당장이라도', 1, 'うっかり는 "깜빡/부주의하게"입니다.'],
+          ['「고장 나다 / 망가지다」를 뜻하는 동사는?', '落とす|壊れる|間違える|保存する', 1, '壊れる(こわれる)입니다.']
+        ]
+      ),
+
+      L3(30, '수동·사역과 정중 의뢰', '수동형 / 사역형 / ~ていただけますか', '호텔·고급 식당 정중 요청',
+        ['1그룹 동사|頼[たの]む|부탁하다|頼まれた(부탁받다)', '2그룹 동사|褒[ほ]める|칭찬하다|褒められた(칭찬받다)', '1그룹 동사|叱[しか]る|혼내다/꾸짖다|叱られた', '1그룹 동사|驚[おどろ]く|놀라다|驚きました', '1그룹 동사|助[たす]かる|도움이 되다/살다|とても助かります', '3그룹 동사|変更[へんこう]する|변경하다|予約を変更する', '3그룹 동사|対応[たいおう]する|대응/응대하다|丁寧に対応する', 'い형용사|申[もう]し訳[わけ]ない|죄송하다/송구하다|すみません의 최상급', '명사|領収書[りょうしゅうしょ]|영수증(공식)|領収書をいただけますか', '명사|担当者[たんとうしゃ]|담당자|확인 요청 시', '명사|領事館[りょうじかん]|영사관|여권 분실 시 필수', '명사|お手数[てすう]|번거로움/수고|お手数ですが(번거로우시겠지만)'],
+        ['수동형 · 사역형 기초 & 최고급 정중 의뢰 (~ていただけますか)', '수동(당함): [1그룹 あ단+れる / 2그룹 られる]  |  사역(시킴): [1그룹 あ단+せる / 2그룹 させる]  |  정중 의뢰: [て형 + いただけますか]', '고급 료칸이나 호텔에서 정중하게 부탁할 때는 ~てください 대신 **~ていただけますか(~해 주실 수 있을까요?)**를 쓰면 격이 확 올라갑니다. 사역형 + ていただく(**~させていただけますか**: 제가 ~하게 해 주실 수 있을까요?)도 여행 만능 표현입니다.', '예: 「짐을 맡기게 해 주시겠어요?」 = 荷物を預けさせていただけますか / 「영수증을 주실 수 있을까요?」 = 領収書をいただけますか', 'お手数[てすう]ですが、予約[よやく]を変更[へんこう]していただけますか。', '호텔·고급 식당 최고 정중 의뢰 (~ていただけますか)', '予約[よやく]を変更[へんこう]してもらえる？', '친근한 반말 의뢰 (~てもらえる？)'],
+        [
+          ['地元[じもと]の人[ひと]に日本語[にほんご]が上手[じょうず]だと褒[ほ]められました。', '日本語[にほんご]が上手[じょうず]だって褒[ほ]められたよ！', '현지인에게 일본어를 잘한다고 칭찬받았습니다.', '수동형: 褒める → 褒められる'],
+          ['すみません、領収書[りょうしゅうしょ]を出[だ]していただけますか。', '領収書[りょうしゅうしょ]、出[だ]してもらえる？', '실례합니다, 영수증을 발급해 주실 수 있을까요?', '정중 의뢰 ~ていただけますか'],
+          ['丁寧[ていねい]に対応[たいおう]していただいて、本当[ほんとう]に助[たす]かりました。', '丁寧[ていねい]に対応[たいおう]してくれて助[たす]かったよ！', '정중하게 응대해 주셔서 정말 큰 도움이 되었습니다.', '助かる(도움이 되다)']
+        ],
+        ['호텔 프런트에서 객실 변경과 영수증 정중 요청', '번거로운 변경 사항을 예의 바르게 요청하고 감사 전하기', [
+          ['t', '여행자', 'お手数[てすう]ですが、明日[あした]のチェックアウトの時間[じかん]を変更[へんこう]していただけますか。', '번거로우시겠지만 내일 체크아웃 시간을 변경해 주실 수 있을까요?', 'お手数·~ていただけますか'],
+          ['l', '직원', 'はい、担当者[たんとうしゃ]に確認[かくにん]いたします。少々[しょうしょう]お待[ま]ちくださいませ。', '네, 담당자에게 확인하겠습니다. 잠시만 기다려 주세요.', '担当者'],
+          ['t', '여행자', '申[もう]し訳[わけ]ありません。あと、領収書[りょうしゅうしょ]も出[だ]していただけますか。', '죄송합니다. 그리고 영수증도 발급해 주실 수 있을까요?', '申し訳ない·領収書'],
+          ['l', '직원', 'かしこまりました。12時[じ]までのご延長[えんちょう]、対応[たいおう]できますよ。', '알겠습니다. 12시까지 연장 대응해 드릴 수 있어요.', '対応する'],
+          ['t', '여행자', '本当[ほんとう]に助[たす]かります！ありがとうございます。', '정말 큰 도움이 됩니다! 감사합니다.', '助かる'],
+          ['l', '직원', 'いいえ、とんでもございません。ごゆっくりお過[す]ごしください。', '아니요, 천만에요. 편히 지내세요.', '정중 인사']
+        ]],
+        [
+          ['~てください보다 훨씬 정중한 의뢰 표현은? 変更して( )。', 'いただけますか|くださいか|もいいですか|しまいますか', 0, '최고급 정중 의뢰는 ~ていただけますか입니다.'],
+          ['2그룹 「褒める(칭찬하다)」의 수동형(칭찬받다)은?', '褒まられる|褒められる|褒めさせる|褒めるれる', 1, '2그룹 수동형은 る→られる(褒められる)입니다.'],
+          ['「領収書」의 읽기와 뜻은?', 'りょうしゅうしょ(영수증)|たんとうしゃ(담당자)|りょうじかん(영사관)|おてすう(번거로움)', 0, '領収書는 공식 영수증입니다.'],
+          ['정중하게 부탁을 꺼낼 때 「번거로우시겠지만」에 해당하는 표현은?', 'お手数ですが|うっかり|やっぱり|どうやら', 0, 'お手数ですが(おてすうですが)입니다.'],
+          ['도움을 받고 「정말 큰 도움이 되었어요 / 살았어요」라고 할 때 쓰는 동사는?', '助かりました|驚きました|頼みました|叱られました', 0, '助かる(たすかる)입니다.'],
+          ['「すみません」보다 훨씬 격식 있는 사과는?', '申し訳ありません|大丈夫です|残念です|お願いします', 0, '申し訳ない(もうしわけない)입니다.'],
+          ['「예약을 변경하다」에 알맞은 3그룹 동사는?', '変更する|対応する|保存する|挑戦する', 0, '変更する(へんこうする)입니다.'],
+          ['1그룹 「頼む(부탁하다)」의 수동형(부탁받다)은?', '頼まれる|頼める|頼ませる|頼みられる', 0, '1그룹 あ단+れる → 頼まれる입니다.']
+        ]
+      )
+    ]);
+       const L4 = (...args) => Object.assign(L(...args), { stageId: 4 });
+
+    registerLessons([
+      L4(31, '긍정·부정 원인 표현', '~おかげで / ~せいで', '여행 에피소드·지연/도움 공유',
+        ['명사|台風[たいふう]|태풍|台風で欠航', '명사|渋滞[じゅうたい]|교통 체증|도로 정체', '명사|遅延[ちえん]|지연|電車遅延(전철 지연)', '명사|欠航[けっこう]|결항|비행기 결항', '명사|運休[うんきゅう]|운휴(운행 중단)|전철 운행 중단', 'な형용사|順調[じゅんちょう]|순조롭다|여행이 순조롭다', 'な형용사|快適[かいてき]|쾌적하다|쾌적한 호텔·열차', '명사|無事[ぶじ]|무사함|無事に着いた', 'い형용사|温[あたた]かい|따뜻하다(마음·날씨)|温かいおもてなし', '명사|協力[きょうりょく]|협력/도움|도움 덕분에', '명사|思い出[おもいで]|추억|いい思い出', '명사|感動[かんどう]|감동|야경에 감동'],
+        ['긍정 원인 (~おかげで) vs 부정 원인 (~せいで)', '긍정(덕분에): [보통체 / 명사+の / な+な + おかげで]  |  부정(탓에): [보통체 / 명사+の / な+な + せいで]', '좋은 결과의 원인에는 **~おかげで(~ 덕분에)**, 안 좋은 결과나 불만의 원인에는 **~せいで(~ 탓에)**를 정확히 구분해 씁니다.', '명사 뒤에는 반드시 の를 붙입니다! (台風のおかげで ❌ → 台風のせいで ⭕)', '親切[しんせつ]なガイドのおかげで、無事[ぶじ]に着[つ]きました。', '감사·긍정 결과 (~のおかげで)', '台風[たいふう]のせいで飛行機[ひこうき]が欠航[けっこう]になったよ。', '불만·부정 결과 (~のせいで)'],
+        [
+          ['アプリのおかげで、日本語[にほんご]がわからなくても順調[じゅんちょう]に旅行[りょこう]できました。', 'アプリのおかげで順調[じゅんちょう]に旅行[りょこう]できたよ！', '앱 덕분에 일본어를 몰라도 순조롭게 여행할 수 있었습니다.', '명사 + のおかげで'],
+          ['渋滞[じゅうたい]のせいで、予約[よやく]の時間[じかん]に遅[おく]れてしまいました。', '渋滞[じゅうたい]のせいで遅[おく]れちゃった。', '교통 체증 탓에 예약 시간에 늦어 버렸습니다.', '명사 + のせいで'],
+          ['温[あたた]かい地元[じもと]の人[ひと]のおかげで、一生[いっしょう]の思い出[おもいで]ができました。', '地元[じもと]の人[ひと]のおかげで最高[さいこう]の思い出[おもいで]になったよ。', '따뜻한 현지인 덕분에 평생의 추억이 생겼습니다.', 'おかげで + 思い出']
+        ],
+        ['여행 중 돌발 상황과 고마웠던 일 회상하기', '전철 지연 위기를 현지인 도움으로 넘긴 에피소드 공유', [
+          ['t', '여행자 A', '今日[きょう]は台風[たいふう]のせいで電車[でんしゃ]が遅延[ちえん]して大変[たいへん]でしたね。', '오늘은 태풍 탓에 전철이 지연돼서 큰일이었네요.', '~のせいで'],
+          ['l', '여행자 B', '本当[ほんとう]に！運休[うんきゅう]になったらどうしようと思[おも]いました。', '정말요! 운행 중단되면 어쩌나 생각했어요.', '運休'],
+          ['t', '여행자 A', 'でも、駅員[えきいん]さんの丁寧[ていねい]な案内[あんない]のおかげで、別[べつ]のルートで無事[ぶじ]に着[つ]けましたね。', '그래도 역무원분의 정중한 안내 덕분에 다른 길로 무사히 도착했네요.', '~のおかげで'],
+          ['l', '여행자 B', 'はい、おかげさまで快適[かいてき]なホテルでゆっくり休[やす]めます。', '네, 덕분에 쾌적한 호텔에서 편히 쉴 수 있어요.', 'おかげさまで·快適'],
+          ['t', '여행자 A', '渋滞[じゅうたい]のせいで夕飯[ゆうはん]は少[すこ]し遅[おく]れましたが、味[あじ]には感動[かんどう]しました！', '교통 체증 탓에 저녁은 좀 늦었지만 맛에는 감동했어요!', '渋滞·感動'],
+          ['l', '여행자 B', 'いい思い出[おもいで]になりましたね。明日[あした]も順調[じゅんちょう]だといいですね。', '좋은 추억이 되었네요. 내일도 순조로우면 좋겠어요.', '思い出·順調']
+        ]],
+        [
+          ['「가이드 덕분에 무사히 도착했습니다」 빈칸은? ガイドの( )無事に着きました。', 'せいで|おかげで|ために|うちに', 1, '좋은 결과의 원인은 ~おかげで입니다.'],
+          ['「태풍 탓에 결항되었습니다」 빈칸은? 台風の( )欠航になりました。', 'おかげで|せいで|ついでに|はずで', 1, '나쁜 결과의 원인은 ~せいで입니다.'],
+          ['「渋滞」의 읽기와 뜻은?', 'ちえん(지연)|じゅうたい(교통 체증)|けっこう(결항)|うんきゅう(운휴)', 1, '渋滞는 じゅうたい(교통 체증)입니다.'],
+          ['「비행기 결항」을 뜻하는 한자어는?', '遅延|欠航|運休|順調', 1, '欠航(けっこう)이 결항입니다.'],
+          ['「무사히 도착했습니다」의 부사 표현은?', '無事に着きました|快適に遅れました|順調に迷いました|感動に食べました', 0, '無事に(ぶじに)가 무사히입니다.'],
+          ['「おかげで」 앞에 な형용사 「親切」가 올 때 올바른 접속은?', '親切のおかげで|親切なおかげで|親切だおかげで|親切でおかげで', 1, 'な형용사 + なおかげで입니다.'],
+          ['「思い出」의 읽기와 뜻은?', 'おもいで(추억)|かんどう(감동)|きょうりょく(협력)|たいふう(태풍)', 0, '思い出는 おもいで(추억)입니다.'],
+          ['「順調」의 뜻은?', '혼잡하다|순조롭다|위험하다|불편하다', 1, '順調(じゅんちょう)가 순조롭다입니다.']
+        ]
+      ),
+
+      L4(32, '시간 범위와 타이밍', '~うちに / ~最中に / ~ついでに', '이동 중 들르기·타이밍 잡기',
+        ['2그룹 동사|冷[さ]める|(음식이) 식다|冷めないうちに', '1그룹 동사|暗[くら]くなる|어두워지다|暗くならないうちに', '1그룹 동사|寄[よ]る|들르다|コンビニに寄る', '2그룹 동사|済[す]ませる|끝마치다/해결하다|食事を済ませる', '2그룹 동사|眺[なが]める|바라보다/감상하다|夜景を眺める', '1그룹 동사|過[す]ごす|(시간을) 보내다|ゆっくり過ごす', '명사|途中[とちゅう]|도중/가는 길|駅へ行く途中', '명사|休憩[きゅうけい]|휴식/쉬는 시간|少し休憩する', '명사|売店[ばいてん]|매점|역·관광지 매점', '명사|商店街[しょうてんがい]|상점가|전통 시장 거리', '명사|夕日[ゆうひ]|석양/노을|夕日を眺める', '부사|せっかく|모처럼|せっかく来たから'],
+        ['타이밍 3종 (~うちに / ~最中に / ~ついでに)', '~うちに: [사전형/ない형 + うちに (~하는 동안에/~기 전에)]  |  ~最中に: [ている + 最中に (한창 ~하는 중에)]  |  ~ついでに: [사전형/た형/명사+の + ついでに (~하는 김에)]', '① 「식기 전에 드세요」 = 冷めないうちに食べてください, ② 「역에 가는 김에 편의점에 들러요」 = 駅へ行くついでにコンビニに寄ります처럼 여행 동선에서 엄청나게 자주 쓰입니다.', '「~うちに」는 상태가 변하기 전의 제한된 타이밍을 강조합니다 (밝을 때 / 젊을 때 / 일본에 있는 동안).', '熱[あつ]いうちに、どうぞ召[め]し上[あ]がってください。', '상태 변하기 전에 (~うちに)', 'コンビニに寄[よ]るついでに、お水[みず]も買[か]ってきて！', '하는 김에 (~ついでに)'],
+        [
+          ['暗[くら]くならないうちに、ホテルへ戻[もど]りましょう。', '暗[くら]くならないうちにホテル戻[もど]ろう。', '어두워지기 전에 호텔로 돌아갑시다.', '~ないうちに'],
+          ['商店街[しょうてんがい]を歩[ある]くついでに、お土産[みやげ]も買[か]いました。', '商店街[しょうてんがい]に行[い]くついでにお土産[みやげ]も買[か]ったよ。', '상점가를 걷는 김에 기념품도 샀습니다.', '~ついでに'],
+          ['夕日[ゆうひ]を眺[なが]めている最中[さいちゅう]に、雨[あめ]が降[ふ]ってきました。', '夕日[ゆうひ]を見[み]てる最中[さいちゅう]に雨[あめ]が降[ふ]ってきたよ。', '노을을 한창 바라보는 중에 비가 내리기 시작했습니다.', '~ている最中に']
+        ],
+        ['상점가 산책과 노을 구경 동선 잡기', '어두워지기 전에 노을을 보고 가는 김에 매점에 들르는 대화', [
+          ['t', '여행자 A', 'せっかく海[うみ]の近[ちか]くに来[き]たので、暗[くら]くならないうちに夕日[ゆうひ]を眺[なが]めましょう！', '모처럼 바다 근처에 왔으니 어두워지기 전에 노을을 감상합시다!', 'せっかく·~ないうちに'],
+          ['l', '여행자 B', 'いいですね！途中[とちゅう]で売店[ばいてん]に寄[よ]るついでに、温[あたた]かいコーヒーを買[か]いませんか。', '좋네요! 가는 길에 매점에 들르는 김에 따뜻한 커피 살까요?', '途中·寄るついでに'],
+          ['t', '여행자 A', '賛成[さんせい]です！コーヒーが冷[さ]めないうちに飲[の]みましょう。', '찬성이에요! 커피가 식기 전에 마십시다.', '冷めないうちに'],
+          ['l', '여행자 B', 'あ、食事[しょくじ]をしている最中[さいちゅう]に友達[ともだち]から連絡[れんらく]が来[き]たんでした。', '아, 한창 식사하는 중에 친구한테 연락이 왔었네요.', '~ている最中に'],
+          ['t', '여행자 A', 'じゃあ、少[すこ]し休憩[きゅうけい]しているうちに返事[へんじ]を済[す]ませてくださいね。', '그럼 잠깐 쉬고 있는 동안에 답장을 끝내세요.', '~ているうちに·済ませる'],
+          ['l', '여행자 B', 'ありがとう！そのあと商店街[しょうてんがい]でゆっくり過[す]ごしましょう。', '고마워요! 그다음에 상점가에서 여유롭게 보냅시다.', '商店街·過ごす']
+        ]],
+        [
+          ['「음식이 식기 전에 드세요」 빈칸은? 冷めない( )食べてください。', 'ついでに|うちに|最中に|せいで', 1, '상태가 변하기 전(~기 전에)은 ~ないうちに입니다.'],
+          ['「역에 가는 김에 표를 샀습니다」 빈칸은? 駅へ行く( )切符を買いました。', 'うちに|最中に|ついでに|おかげで', 2, '「~하는 김에」는 ~ついでに입니다.'],
+          ['「한창 사진 찍는 중에 비가 왔다」에 알맞은 것은?', '撮っている最中に|撮らないうちに|撮るついでに|撮ったおかげで', 0, '한창 진행 중일 때는 ~ている最中に입니다.'],
+          ['「商店街」의 읽기와 뜻은?', 'ばいてん(매점)|しょうてんがい(상점가)|とちゅう(도중)|きゅうけい(휴식)', 1, '商店街는 しょうてんがい입니다.'],
+          ['「들르다(잠깐 방문하다)」를 뜻하는 동사는?', '寄る|冷める|済ませる|過ごす', 0, '寄る(よる)가 들르다입니다.'],
+          ['「せっかく」의 뜻은?', '당장이라도|모처럼|아무래도|깜빡', 1, 'せっかく는 "모처럼/애써"입니다.'],
+          ['「夕日」의 읽기와 뜻은?', 'ゆうひ(석양/노을)|ゆうがた(저녁)|やけい(야경)|けしき(경치)', 0, '夕日(ゆうひ)가 석양/노을입니다.'],
+          ['「바라보다 / 감상하다」를 뜻하는 동사는?', '眺める|冷める|寄る|済ませる', 0, '眺める(ながめる)입니다.']
+        ]
+      ),
+
+      L4(33, '결심과 습관·노력', '~ことにする / ~ことになる / ~ようにする', '여행 계획 확정·규칙·습관',
+        ['3그룹 동사|決心[けっしん]する|결심하다|決心しました', '2그룹 동사|心[こころ]がける|마음먹다/유의하다|安全を心がける', '2그룹 동사|続[つづ]ける|계속하다|勉強を続ける', '2그룹 동사|避[さ]ける|피하다|混雑を避ける', '3그룹 동사|節約[せつやく]する|절약하다|予算を節約する', '3그룹 동사|延長[えんちょう]する|연장하다|滞在を延長する', '명사|滞在[たいざい]|체류/머무름|3日間滞在する', '명사|出張[しゅっちょう]|출장|東京出張', '명사|習慣[しゅうかん]|습관|日本の習慣', '명사|目標[もくひょう]|목표|JLPT N3目標', '명사|毎日[まいにち]|매일|毎日練習する', '부사|なるべく|가급적/되도록|~ようにする 짝꿍'],
+        ['결정 (~ことにする / ~ことになる) & 노력 (~ようにする)', '내 결정: [사전형/ない형 + ことにする]  |  외부 결정: [~ことになる]  |  노력·습관: [~ようにする]', '① 내가 스스로 정할 때는 **~ことにする**, ② 회사·상황·합의로 그렇게 정해졌을 때는 **~ことになる**, ③ 평소 그렇게 하려고 애쓸 때는 **~ようにする**를 씁니다.', '「내일은 일찍 일어나기로 했어요(결심)」 = 起きることにしました / 「매일 일본어를 말하려고 노력해요(습관)」 = 話すようにしています.', '滞在[たいざい]をもう一泊[いっぱく]延長[えんちょう]することにしました。', '자발적 결심 (~ことにしました)', '来月[らいげつ]、日本[にほん]へ出張[しゅっちょう]することになりました。', '외부·회사 결정 (~ことになりました)'],
+        [
+          ['混雑[こんざつ]を避[さ]けるため、朝[あさ]早[はや]く出発[しゅっぱつ]することにしました。', '混[こ]まないように朝[あさ]早[はや]く出[で]ることにしたよ。', '혼잡을 피하기 위해 아침 일찍 출발하기로 했습니다.', '내 결정 ~ことにした'],
+          ['なるべく現金[げんきん]を節約[せつやく]するようにしています。', 'なるべく節約[せつやく]するようにしてるんだ。', '가급적 현금을 절약하려고 노력하고 있습니다.', '습관·노력 ~ようにしている'],
+          ['飛行機[ひこうき]の欠航[けっこう]で、もう一日[いちにち]東京[とうきょう]に滞在[たいざい]することになりました。', '欠航[けっこう]でもう一日[いちにち]泊[と]まることになったよ。', '비행기 결항으로 하루 더 도쿄에 머물게 되었습니다.', '외부 사정 결정 ~ことになった']
+        ],
+        ['여행 일정을 하루 연장하기로 결정하기', '여행이 너무 즐거워 체류를 연장하고 다음 목표를 세우는 대화', [
+          ['t', '여행자 A', 'この町[まち]が気に入[い]ったので、滞在[たいざい]を一日[いちにち]延長[えんちょう]することにしました！', '이 거리가 마음에 들어서 체류를 하루 연장하기로 했어요!', '延長することにした'],
+          ['l', '여행자 B', 'わあ、いいですね！私[わたし]も来月[らいげつ]の出張[しゅっちょう]でまた日本[にほん]に来[く]ることになったんです。', '와, 좋네요! 저도 다음 달 출장으로 또 일본에 오게 되었어요.', '~ことになった'],
+          ['t', '여행자 A', 'すごい！予算[よさん]を節約[せつやく]するために、なるべく電車[でんしゃ]を使[つか]うようにしています。', '대단해요! 예산을 절약하려고 가급적 전철을 이용하도록 노력하고 있어요.', 'なるべく·~ようにしている'],
+          ['l', '여행자 B', 'それ、いいですね。私[わたし]も旅行[りょこう]中[ちゅう]は毎日[まいにち]日本語[にほんご]で話[はな]すようにしています。', '그거 좋네요. 저도 여행 중에는 매일 일본어로 말하려고 노력해요.', '毎日·~ようにしている'],
+          ['t', '여행자 A', '次[つぎ]の目標[もくひょう]はJLPT N3合格[ごうかく]です！勉強[べんきょう]を続[つづ]ける決心[けっしん]をしました。', '다음 목표는 JLPT N3 합격이에요! 공부를 계속하기로 결심했어요.', '目標·続ける'],
+          ['l', '여행자 B', '応援[おうえん]しています！お互[たが]い頑張[がんば]りましょう。', '응원합니다! 서로 힘냅시다.', '응원']
+        ]],
+        [
+          ['스스로 「일찍 자기로 했습니다(결심)」라고 할 때 올바른 것은?', '寝ることにしました|寝ることになりました|寝るはずです|寝るせいです', 0, '자발적 결정은 ~ことにしました입니다.'],
+          ['회사 발령으로 「일본에 출장 가게 되었습니다」에 알맞은 것은?', '行くことにしました|行くことになりました|行くようにします|行くつもりです', 1, '외부 요인·규칙에 의한 결정은 ~ことになりました입니다.'],
+          ['「가급적 매일 걷도록 노력하고 있습니다」에 알맞은 것은?', '歩くようにしています|歩くことにしました|歩くことになりました|歩くはずです', 0, '습관·노력은 ~ようにしています입니다.'],
+          ['「延長する」의 읽기와 뜻은?', 'せつやく(절약)|えんちょう(연장)|たいざい(체류)|しゅっちょう(출장)', 1, '延長する는 えんちょうする(연장하다)입니다.'],
+          ['「なるべく」의 뜻은?', '가급적/되도록|절대|모처럼|깜빡', 0, 'なるべく는 "되도록/가급적"입니다.'],
+          ['「혼잡을 피하다」에 알맞은 2그룹 동사는?', '避ける|続ける|心がける|寄る', 0, '避ける(さける)가 피하다입니다.'],
+          ['「滞在」의 뜻은?', '출장|체류/머무름|습관|목표', 1, '滞在(たいざい)는 체류입니다.'],
+          ['「節約する」의 뜻은?', '연장하다|절약하다|결심하다|계속하다', 1, '節約する(せつやくする)는 절약하다입니다.']
+        ]
+      ),
+
+      L4(34, '부분 부정과 당연함', '~わけではない / ~はずだ', '오해 풀기·일정 확신',
+        ['3그룹 동사|誤解[ごかい]する|오해하다|誤解しないでください', '2그룹 동사|信[しん]じる|믿다|信じられない', '2그룹 동사|確[たし]かめる|확인하다/확실히 하다|時間を確かめる', '1그룹 동사|届[とど]く|도착하다(물건/메일)|確認メールが届く', '부사|必[かなら]ず|반드시|~わけではない와 함께 부분 부정', '부사|全[まった]く|전혀|~ない와 호응', '부사|決[けっ]して|결코|~ない와 호응', '부사|もちろん|물론|당연한 동의', '명사|常連[じょうれん]|단골|常連客', '명사|満室[まんしつ]|만실(방이 다 참)|ホテル満室', '명사|本店[ほんてん]|본점|유명 맛집 본점', '명사|支店[してん]|지점|本店 반대'],
+        ['부분 부정 (~わけではない) & 논리적 확신 (~はずだ)', '부분 부정: [보통체(な+な/명사+の) + わけではない]  |  당연한 추측: [보통체(な+な/명사+の) + はずだ]', '① **~わけではない**는 「그렇다고 ~인 것은 아니다」로 오해를 부드럽게 풀 때 씁니다. (× 싫어하는 건 아니에요 = 嫌いなわけではありません). ② **~はずだ**는 근거가 있어 「틀림없이 ~일 것이다」라고 확신할 때 씁니다.', '「~はずがない」는 「~일 리가 없다」라는 강한 부정 확신입니다!', '辛[から]い料理[りょうり]が嫌[きら]いなわけではありません。', '부드러운 오해 풀기 (~わけではありません)', '予約[よやく]メールが届[とど]いたから、席[せき]はあるはずです。', '근거 있는 확신 (~はずです)'],
+        [
+          ['高い店[みせ]が必[かなら]ずおいしいわけではありません。', '高[たか]い店[みせ]が必[かなら]ずおいしいわけじゃないよ。', '비싼 가게가 반드시 맛있는 것은 아닙니다.', '必ず ~ わけではない(부분 부정)'],
+          ['確認[かくにん]メールが届[とど]いているので、予約[よやく]はできているはずです。', 'メールが届[とど]いてるから、予約[よやく]できてるはずだよ。', '확인 메일이 와 있으니까 예약은 되어 있을 겁니다.', '근거 있는 확신 ~はずだ'],
+          ['まだ朝[あさ]の9時[じ]なので、本店[ほんてん]は満席[まんせき]なはずがありません。', 'まだ9時[じ]だから満席[まんせき]のはずがないよ。', '아직 아침 9시니까 본점이 만석일 리가 없습니다.', '~はずがない(~일 리가 없다)']
+        ],
+        ['예약 확인 및 음식 취향 오해 풀기', '유명 맛집 본점 앞에서 예약 확인과 취향에 대해 나누는 대화', [
+          ['t', '여행자 A', 'あれ、ここは本店[ほんてん]ですよね？もう並[なら]んでいる人[ひと]が多[おお]いですね。', '어라, 여기가 본점 맞죠? 벌써 줄 선 사람이 많네요.', '本店'],
+          ['l', '여행자 B', '昨日[きのう]予約[よやく]して確認[かくにん]メールが届[とど]いたから、大丈夫[だいじょうぶ]なはずです。', '어제 예약해서 확인 메일이 왔으니까 괜찮을 거예요.', '届く·~はずです'],
+          ['t', '여행자 A', '念[ねん]のため名前[なまえ]を確[たし]かめておきましょう。あ、辛いラーメンが苦手[にがて]でしたっけ？', '혹시 모르니 이름을 확인해 둡시다. 아, 매운 라멘 못 드셨나요?', '確かめる'],
+          ['l', '여행자 B', '誤解[ごかい]しないでください。全[まった]く食[た]べられないわけではないんです。少[すこ]しなら大丈夫[だいじょうぶ]ですよ。', '오해하지 마세요. 전혀 못 먹는 건 아니에요. 조금이라면 괜찮아요.', '誤解·~わけではない'],
+          ['t', '여행자 A', 'そうなんですね！支店[してん]より本店[ほんてん]のほうが味[あじ]がいいはずですよ。', '그렇군요! 지점보다 본점 쪽이 맛이 더 좋을 거예요.', '支店·~はずです'],
+          ['l', '여행자 B', 'もちろん！常連[じょうれん]さんが多[おお]いので間違[まちが]いないはずです。', '물론이죠! 단골손님이 많으니 틀림없을 거예요.', 'もちろん·常連']
+        ]],
+        [
+          ['「비싸다고 반드시 맛있는 것은 아니다」 부분 부정 표현은?', 'おいしいはずです|おいしいわけではありません|おいしいおかげです|おいしいせいです', 1, '부분 부정은 ~わけではありません입니다.'],
+          ['근거를 바탕으로 「분명히 예약되어 있을 겁니다」라고 할 때 알맞은 것은?', 'できているはずです|できているわけがない|できているせいです|できているついでに', 0, '근거 있는 당연한 추측은 ~はずです입니다.'],
+          ['「그럴 리가 없다」에 해당하는 강한 부정은?', '~はずがない|~わけがある|~ことにする|~おかげだ', 0, '~はずがない가 "~일 리가 없다"입니다.'],
+          ['「満室」의 뜻은?', '만석(좌석)|만실(호텔 객실)|휴업|본점', 1, '満室(まんしつ)은 객실이 다 찬 상태입니다.'],
+          ['「本店」의 반대말(지점)은?', '支店|常連|売店|交番', 0, '支店(してん)이 지점입니다.'],
+          ['「誤解する」의 읽기와 뜻은?', 'ごかいする(오해하다)|たしかめる(확인하다)|しんじる(믿다)|とどく(도착하다)', 0, '誤解(ごかい)가 오해입니다.'],
+          ['「단골손님」을 뜻하는 단어는?', '常連|担当者|観光客|店員', 0, '常連(じょうれん)이 단골입니다.'],
+          ['「全[まった]く」 뒤에 반드시 와야 하는 문장 끝 형태는?', '부정(~ない)|권유(~ましょう)|명령(~てください)|희망(~たい)', 0, '全く는 부정(~ない)과 호응해 "전혀 ~않다"를 만듭니다.']
+        ]
+      ),
+
+      L4(35, '역접과 예상 밖 결과', '~のに / ~にもかかわらず / ~くせに', '아쉬움·예상 밖 상황 표현',
+        ['3그룹 동사|期待[きたい]する|기대하다|期待していたのに', '3그룹 동사|がっかりする|실망하다|少しがっかりした', '3그룹 동사|納得[なっとく]する|납득하다|値段に納得する', '2그룹 동사|諦[あきら]める|포기하다|諦めないで', '3그룹 동사|我慢[がまん]する|참다/견디다|少し我慢する', '명사|平日[へいじつ]|평일|平日なのに混んでいる', '명사|祝日[しゅくじつ]|공휴일|日本の祝日', '명사|連休[れんきゅう]|연휴|ゴールデンウィーク連休', '명사|観光地[かんこうち]|관광지|有名観光地', '명사|物価[ぶっか]|물가|物価が高い', '명사|値段[ねだん]|가격/값|値段のわりに安い', '명사|予想[よそう]|예상|予想より混んでいる'],
+        ['아쉬움·불만 역접 (~のに) vs 격식 역접 (~にもかかわらず)', '~のに: [보통체(な+な/명사+な) + のに]  |  ~にもかかわらず: [보통체(명사/な 그대로) + にもかかわらず]', '「~인데도 불구하고(아쉽다/의외다)」를 말할 때는 **~のに**를 씁니다. (평일인데도 엄청 붐비네요 = 平日なのにすごく混んでいますね). **~にもかかわらず**는 안내문·뉴스·격식 있는 말하기에서 쓰입니다.', '명사·な형용사 뒤에는 반드시 **な**를 붙입니다! (× 平日のに → ⭕ 平日なのに)', 'せっかく早[はや]く来[き]たのに、もう売[う]り切[き]れでした。', '아쉬움·예상 밖 결과 (~のに)', '雨[あめ]にもかかわらず、たくさんの人[ひと]が並[なら]んでいます。', '격식 역접 (~にもかかわらず)'],
+        [
+          ['平日[へいじつ]なのに、この観光地[かんこうち]は予想[よそう]より混[こ]んでいますね。', '平日[へいじつ]なのにすごく混[こ]んでるね！', '평일인데도 이 관광지는 예상보다 붐비네요.', '명사 + なのに'],
+          ['1時間[じかん]も待[ま]ったのに、味[あじ]は普通[ふつう]で少[すこ]しがっかりしました。', '1時間[じかん]も待[ま]ったのにちょっとがっかりしたよ。', '1시간이나 기다렸는데 맛은 평범해서 조금 실망했습니다.', '~たのに + がっかり'],
+          ['値段[ねだん]が高[たか]いにもかかわらず、毎日[まいにち]行列[ぎょうれつ]ができています。', '値段[ねだん]が高[たか]いのに毎日[まいにち]行列[ぎょうれつ]だね。', '가격이 비싼데도 불구하고 매일 긴 줄이 생깁니다.', '~にもかかわらず']
+        ],
+        ['연휴 관광지에서 예상 밖 인파와 품절 겪기', '평일인 줄 알았는데 공휴일이 겹쳐 붐비는 상황 대화', [
+          ['t', '여행자 A', '今日[きょう]は平日[へいじつ]だと思[おも]ったのに、すごい人[ひと]ですね！', '오늘은 평일이라고 생각했는데 사람이 엄청나네요!', '~たのに'],
+          ['l', '여행자 B', '調べたら、今日[きょう]は日本[にほん]の祝日[しゅくじつ]で3連休[れんきゅう]らしいですよ。', '찾아보니 오늘은 일본 공휴일이라 3일 연휴래요.', '祝日·連休'],
+          ['t', '여행자 A', 'ええっ！せっかく期待[きたい]して来[き]たのに、人気[にんき]のデザートが売[う]り切[き]れみたいです。', '어머! 모처럼 기대하고 왔는데 인기 디저트가 품절인 것 같아요.', '期待·~たのに'],
+          ['l', '여행자 B', 'それはがっかりですね。でも、まだ諦[あきら]めないで！隣の店[みせ]も評判[ひょうばん]がいいですよ。', '그거 실망스럽네요. 그래도 아직 포기하지 마세요! 옆 가게도 평이 좋아요.', 'がっかり·諦める'],
+          ['t', '여행자 A', '本当[ほんとう]だ！雨[あめ]にもかかわらず、ここも賑[にぎ]わっていますね。', '정말이네요! 비가 오는데도 여기도 북적이네요.', '~にもかかわらず'],
+          ['l', '여행자 B', '観光地[かんこうち]なのに値段[ねだん]も安[やす]くて納得[なっとく]ですね！', '관광지인데도 가격도 싸서 납득이 되네요!', '観光地なのに·納得']
+        ]],
+        [
+          ['「평일인데도 붐빕니다」 빈칸에 올바른 형태는? 平日( )混んでいます。', 'のに|なのに|だのに|でのに', 1, '명사·な형용사 + なのに로 연결합니다.'],
+          ['「비가 오는데도 불구하고 행사가 열렸다」 격식 역접은?', '雨にもかかわらず|雨のおかげで|雨のせいで|雨のついでに', 0, '~にもかかわらず가 "~에도 불구하고"입니다.'],
+          ['「실망하다」를 뜻하는 3그룹 동사는?', '期待する|がっかりする|納得する|我慢する', 1, 'がっかりする가 실망하다입니다.'],
+          ['「포기하다」를 뜻하는 2그룹 동사는?', '諦める|確かめる|眺める|冷める', 0, '諦める(あきらめる)가 포기하다입니다.'],
+          ['「공휴일」과 「연휴」의 올바른 한자 짝은?', '祝日 / 連休|平日 / 祝日|物価 / 値段|予想 / 期待', 0, '祝日(しゅくじつ), 連休(れんきゅう)입니다.'],
+          ['「値段」의 읽기와 뜻은?', 'ぶっか(물가)|ねだん(가격/값)|よそう(예상)|きたい(기대)', 1, '値段는 ねだん(가격)입니다.'],
+          ['「참다 / 견디다」를 뜻하는 동사는?', '我慢する|納得する|誤解する|延長する', 0, '我慢する(がまんする)입니다.'],
+          ['「기대했던 것에 비해 예상 밖이라 아쉽다」 뉘앙스를 가장 잘 살리는 접속은?', '~のに|~から|~たら|~なら', 0, '의외·아쉬움의 역접은 ~のに입니다.']
+        ]
+      ),
+
+      L4(36, '비교·기준과 관점', '~に対して / ~にとって / ~によって', '한일 문화 차이·매너 이야기',
+        ['1그룹 동사|異[こと]なる|다르다(격식)|地域によって異なる', '3그룹 동사|共通[きょうつう]する|공통되다|共通する点', '3그룹 동사|尊重[そんちょう]する|존중하다|文化を尊重する', '2그룹 동사|慣[な]れる|익숙해지다|日本のマナーに慣れる', '명사|文化[ぶんか]|문화|食文化(식문화)', '명사|マナー|매너/예절|温泉のマナー', '명사|礼儀[れいぎ]|예의|礼儀正しい', '명사|地域[ちいき]|지역|地域によって違う', '명사|世代[せだい]|세대|若い世代', '명사|観光客[かんこうきゃく]|관광객|外国人観光客', '명사|魅力[みりょく]|매력|京都の魅力', '명사|特徴[とくちょう]|특징|料理の特徴'],
+        ['N3 필수 조사 구문 (~にとって / ~によって / ~に対して)', '관점: [명사 + にとって (~에게 있어서)]  |  차이·의존: [명사 + によって (~에 따라)]  |  대상·대조: [명사 + に対して (~에 대해 / ~에 비해)]', '① 「외국인 관광객에게 있어서」 = 外国人観光客にとって, ② 「지역에 따라 맛이 달라요」 = 地域によって味が異なります, ③ 「손님에 대해 정중하다」 = お客さんに対して丁寧だ.', 'N3 시험에서 세 표현을 섞어 출제하는 빈도가 매우 높으니 [관점=にとって / 다양성=によって / 대상=に対して]로 구분하세요!', '地域[ちいき]によってラーメンの味[あじ]や特徴[とくちょう]が異[こと]なります。', '차이·다양성 (~によって)', '私[わたし]にとって、日本[にほん]旅行[りょこう]は一番[いちばん]の楽[たの]しみです。', '입장·관점 (~にとって)'],
+        [
+          ['外国人[がいこくじん]観光客[かんこうきゃく]にとって、わかりやすい案内[あんない]はとても大切[たいせつ]です。', '観光客[かんこうきゃく]にとってわかりやすい案内[あんない]は大事[だいじ]だよね。', '외국인 관광객에게 있어서 알기 쉬운 안내는 매우 중요합니다.', '관점 ~にとって'],
+          ['季節[きせつ]によって景色[けしき]の魅力[みりょく]が変[か]わります。', '季節[きせつ]によって景色[けしき]の魅力[みりょく]が変[か]わるよ。', '계절에 따라 경치의 매력이 달라집니다.', '의존·차이 ~によって'],
+          ['日本の店員[てんいん]は誰[だれ]に対[たい]しても礼儀[れいぎ]正[ただ]しいです。', '誰[だれ]に対[たい]しても丁寧[ていねい]だよね。', '일본 점원은 누구에게나 예의 바릅니다.', '대상 ~に対して']
+        ],
+        ['일본인 친구와 한일 식문화·지역 특징 이야기하기', '에스컬레이터 서는 방향과 지역별 라멘 차이를 나누는 대화', [
+          ['t', '여행자', '東京[とうきょう]と大阪[おおさか]では、エスカレーターのマナーが違[ちが]うんですね！', '도쿄와 오사카는 에스컬레이터 매너가 다르네요!', 'マナー'],
+          ['l', '현지인', 'そうなんです。地域[ちいき]によって文化[ぶんか]や習慣[しゅうかん]が異[こと]なるんですよ。', '맞아요. 지역에 따라 문화와 습관이 달라요.', '~によって異なる'],
+          ['t', '여행자', '私[わたし]にとって、そういう違[ちが]いを発見[はっけん]するのが旅行[りょこう]の一番[いちばん]の魅力[みりょく]です。', '저에게 있어서 그런 차이를 발견하는 게 여행의 가장 큰 매력이에요.', '~にとって·魅力'],
+          ['l', '현지인', '観光客[かんこうきゃく]が地元[じもと]のルールを尊重[そんちょう]してくれると、私[わたし]たちもうれしいです。', '관광객이 현지 규칙을 존중해 주면 저희도 기뻐요.', '観光客·尊重する'],
+          ['t', '여행자', 'もう日本の温泉[おんせん]マナーにもだいぶ慣[な]れましたよ。', '이제 일본 온천 매너에도 꽤 익숙해졌어요.', '慣れる'],
+          ['l', '현지인', 'すごいですね！世代[せだい]に対[たい]して優[やさ]しい町[まち]づくりも特徴[とくちょう]なんです。', '대단하네요! 모든 세대에 친절한 거리 조성도 특징이에요.', '世代·特徴']
+        ]],
+        [
+          ['「지역에 따라 맛이 다릅니다」 빈칸에 알맞은 것은? 地域( )味が異なります。', 'にとって|によって|に対して|について', 1, '「~에 따라(차이)」는 ~によって입니다.'],
+          ['「저에게 있어서 일본 여행은 큰 즐거움입니다」 빈칸은? 私( )大きな楽しみです。', 'にとって|によって|に対して|に比べて', 0, '입장·관점(~에게 있어서)은 ~にとって입니다.'],
+          ['「손님에 대해 친절하다」 대상을 나타내는 빈칸은? お客さん( )親切だ。', 'にとって|によって|に対して|のおかげで', 2, '행동·태도의 대상은 ~に対して입니다.'],
+          ['「익숙해지다」를 뜻하는 2그룹 동사는?', '慣れる|異なる|尊重する|共通する', 0, '慣れる(なれる)가 익숙해지다입니다.'],
+          ['「魅力」의 읽기와 뜻은?', 'とくちょう(특징)|みりょく(매력)|れいぎ(예의)|ぶんか(문화)', 1, '魅力는 みりょく(매력)입니다.'],
+          ['「観光客」의 읽기와 뜻은?', 'かんこうきゃく(관광객)|じょうれん(단골)|たんとうしゃ(담당자)|てんいん(점원)', 0, '観光客은 かんこうきゃく입니다.'],
+          ['「존중하다」를 뜻하는 3그룹 동사는?', '尊重する|共通する|納得する|期待する', 0, '尊重する(そんちょうする)입니다.'],
+          ['「다르다(격식 동사)」는?', '異なる|慣れる|寄る|届く', 0, '異なる(ことなる)입니다.']
+        ]
+      ),
+
+      L4(37, '변화와 진행 추세', '~ていく / ~てくる / ~一方だ', '계절·날씨·관광 추세 변화',
+        ['2그룹 동사|増[ふ]える|늘어나다/증가하다|観光客が増えている', '1그룹 동사|減[へ]る|줄어들다/감소하다|人が減ってきた', '1그룹 동사|広[ひろ]がる|넓어지다/퍼지다|景色が広がる', '1그룹 동사|進[すす]む|진행되다/나아가다|準備が進む', '1그룹 동사|馴染[なじ]む|친숙해지다/녹아들다|町に馴染む', '1그룹 동사|気[き]づく|깨닫다/알아차리다|魅力に気づく', '명사|外国人[がいこくじん]|외국인|外国人観光客', '명사|人気[にんき]|인기|人気がある', '명사|傾向[けいこう]|경향/추세|最近の傾向', '명사|最近[さいきん]|최근|最近増えている', '부사|だんだん|점점/차차|だんだん暖かくなる', '부사|ますます|더욱더|ますます人気が出る'],
+        ['시간 변화 (~てくる / ~ていく) & 한 방향 심화 (~一方だ)', '과거→현재: [て형 + くる]  |  현재→미래: [て형 + いく]  |  계속 심화: [사전형 + 一方だ]', '① 지금까지 서서히 변해 왔을 때는 **~てくる** (따뜻해져 왔어요 = 暖かくなってきました), ② 앞으로 계속 변해 갈 때는 **~ていく**, ③ 한쪽 방향으로만 계속 증가·악화할 때는 **~一方だ**를 씁니다.', '「최근 외국인 관광객이 늘어날 뿐이에요(계속 늘고 있어요)」 = 増える一方です.', '最近[さいきん]、このエリアは観光客[かんこうきゃく]が増[ふ]える一方[いっぽう]です。', '한 방향으로 계속 심화 (~一方だ)', 'だんだん寒[さむ]くなってきましたね。', '과거에서 현재로의 변화 (~てきた)'],
+        [
+          ['夕方[ゆうがた]になって、だんだん涼[すず]しくなってきました。', '夕方[ゆうがた]になってだんだん涼[すず]しくなってきたね。', '저녁 무렵이 되면서 점점 선선해져 왔습니다.', '변화 ~てくる'],
+          ['これからも日本[にほん]の文化[ぶんか]をもっと知[し]っていきたいです。', 'これからも日本[にほん]の文化[ぶんか]をもっと知[し]っていきたいな。', '앞으로도 일본 문화를 더 알아 가고 싶습니다.', '미래 진행 ~ていく'],
+          ['SNSのおかげで、このカフェの人気[にんき]はますます広[ひろ]がる一方[いっぽう]です。', 'このカフェの人気[にんき]、ますます広[ひろ]がる一方[いっぽう]だよ。', 'SNS 덕분에 이 카페의 인기는 더욱더 퍼지기만 하고 있습니다.', 'ますます + ~一方だ']
+        ],
+        ['최근 일본 여행 트렌드와 날씨 변화 이야기하기', '현지 카페 사장님과 최근 관광객 변화에 대해 대화하는 상황', [
+          ['t', '여행자', '最近[さいきん]、この町[まち]は外国人[がいこくじん]観光客[かんこうきゃく]が増[ふ]えてきましたね。', '최근 이 거리는 외국인 관광객이 늘어나고 있네요.', '最近·増えてきた'],
+          ['l', '사장님', 'そうですね。特[とく]に春[はる]と秋[あき]は増[ふ]える一方[いっぽう]ですよ。', '그렇네요. 특히 봄과 가을에는 계속 늘어나기만 해요.', '~一方だ'],
+          ['t', '여행자', 'それなのに、町[まち]の静[しず]かな雰囲気[ふんいき]は変[か]わらず素敵[すてき]ですね。', '그런데도 거리의 조용한 분위기는 변함없이 멋지네요.', '역접'],
+          ['l', '사장님', 'ありがとうございます。だんだん夜[よる]は冷[ひ]えてきますから、温[あたた]かいお茶[ちゃ]をどうぞ。', '감사합니다. 점점 밤에는 쌀쌀해지니까 따뜻한 차 드세요.', 'だんだん·~てくる'],
+          ['t', '여행자', 'わあ、ありがとうございます！日本[にほん]に来[く]るたびに新[あたら]しい魅力[みりょく]に気[き]づきます。', '와, 감사합니다! 일본에 올 때마다 새로운 매력을 깨닫게 돼요.', '気づく'],
+          ['l', '사장님', 'これからもますます楽[たの]しい旅[たび]を続[つづ]けていってくださいね！', '앞으로도 더욱더 즐거운 여행 계속해 나가세요!', 'ますます·~ていく']
+        ]],
+        [
+          ['과거에서 현재까지 「점점 추워져 왔습니다」에 가장 알맞은 것은?', '寒くなってきました|寒くなっていきました|寒くなるはずです|寒くなるせいです', 0, '과거→현재의 변화는 ~てきました입니다.'],
+          ['앞으로 미래를 향해 「계속 배워 나가고 싶다」에 알맞은 것은?', '学んでいきたい|学んできたい|学ぶ一方だ|学ぶわけだ', 0, '현재→미래의 진행은 ~ていく입니다.'],
+          ['「관광객이 계속 늘어나기만 한다」 한 방향 심화 표현은?', '増える一方だ|増えるわけだ|増えるついでだ|増えるおかげだ', 0, '[사전형 + 一方だ]가 계속 심화됨을 나타냅니다.'],
+          ['「増える(늘어나다)」의 반대말(줄어들다)은?', '減る|広がる|進む|気づく', 0, '減る(へる)가 줄어들다입니다.'],
+          ['「だんだん」과 「ますます」의 뜻은?', '점점 / 더욱더|가급적 / 반드시|물론 / 전혀|깜빡 / 모처럼', 0, 'だんだん(점점), ますます(더욱더)입니다.'],
+          ['「깨닫다 / 알아차리다」를 뜻하는 동사는?', '気づく|馴染む|広がる|減る', 0, '気づく(きづく)입니다.'],
+          ['「傾向」의 읽기와 뜻은?', 'けいこう(경향)|にんき(인기)|さいきん(최근)|みりょく(매력)', 0, '傾向는 けいこう(경향/추세)입니다.'],
+          ['「最近」의 읽기와 뜻은?', 'さいきん(최근)|まいにち(매일)|へいじつ(평일)|しゅくじつ(공휴일)', 0, '最近은 さいきん입니다.']
+        ]
+      ),
+
+      L4(38, '강조와 한정 표현', '~ばかり / ~だけ / ~しか~ない', '쇼핑·한정판·잔돈 확인',
+        ['1그룹 동사|悩[なや]む|고민하다|どれにするか悩む', '2그룹 동사|集[あつ]める|모으다/수집하다|スタンプを集める', '1그룹 동사|残[のこ]る|남다|あと3個しか残っていない', '2그룹 동사|足[た]りる|충분하다/모자라지 않다|現金が足りない', '명사|限定[げんてい]|한정(리미티드)|期間限定(기간 한정)', '명사|期間[きかん]|기간|期間限定', '명사|数量[すうりょう]|수량|数量限定', '명사|在庫[ざいこ]|재고|在庫がありますか', '표현|現金[げんきん]のみ|현금만 가능|현금 전용 안내', '부사|わずか|겨우/불과|わずか3つ', '연체사|ほんの|겨우/아주 약간의|ほんの気持ち', '부사|たった|단/겨우|たった500円'],
+        ['한정 3총사 (~だけ vs ~しか~ない vs ~ばかり)', '중립 한정: [~だけ (~만)]  |  부족·강조 한정: [~しか + 부정 (~밖에 없다)]  |  치우침: [~ばかり (~만 잔뜩)]', '① 「현금만 쓸 수 있어요(중립)」 = 現金だけ使えます, ② 「500엔밖에 없어요(부족함 강조)」 = 500円しかありません, ③ 「디저트만 잔뜩 샀어요」 = デザートばかり買いました.', '「~しか」 뒤에는 반드시 **부정(~ない/ません)**이 와야 합니다! (× 500円しかあります → ⭕ 500円しかありません)', 'このお土産[みやげ]、あと2つしか残[のこ]っていません。', '부족·희소성 강조 (~しか + 부정)', 'かわいい雑貨[ざっか]ばかり買[か]ってしまいました。', '한쪽으로 치우침 (~ばかり)'],
+        [
+          ['この店舗[てんぽ]は現金[げんきん]だけ使[つか]えます。カードは使[つか]えません。', 'ここは現金[げんきん]だけなんだって。', '이 매장은 현금만 사용할 수 있습니다. 카드는 못 씁니다.', '중립 한정 ~だけ'],
+          ['財布[さいふ]にたった1000円[えん]しか残[のこ]っていません。', '財布[さいふ]に1000円[えん]しか残[のこ]ってないよ！', '지갑에 단 1000엔밖에 남아 있지 않습니다.', 'たった + ~しか~ない'],
+          ['期間限定[げんてい]の抹茶[まっちゃ]スイーツばかり集[あつ]めてしまいました。', '限定[げんてい]スイーツばかり買[か]っちゃった！', '기간 한정 말차 디저트만 잔뜩 모아 버렸습니다.', '치우침 강조 ~ばかり']
+        ],
+        ['한정판 기념품 가게에서 재고와 결제 확인하기', '수량 한정 기념품 재고를 묻고 현금 잔액을 확인하는 상황', [
+          ['t', '여행자', 'すみません、この期間[きかん]限定[げんてい]の抹茶[まっちゃ]クッキー、在庫[ざいこ]はありますか。', '실례합니다, 이 기간 한정 말차 쿠키 재고 있나요?', '期間限定·在庫'],
+          ['l', '점원', '確認[かくにん]しますね。申し訳[わけ]ありません、数量[すうりょう]限定[げんてい]なのであと2つしか残[のこ]っていません。', '확인해 볼게요. 죄송하지만 수량 한정이라 앞으로 2개밖에 안 남았어요.', '数量·~しか~ない'],
+          ['t', '여행자', '本当[ほんとう]ですか！どれにするか悩[なや]みますね…じゃあ2つとも買[か]います！', '정말요! 뭘로 할지 고민되네요… 그럼 2개 다 살게요!', '悩む'],
+          ['l', '점원', 'ありがとうございます。恐れ入[い]りますが、こちらは現金[げんきん]のみとなっております。', '감사합니다. 죄송하지만 여기는 현금 결제만 가능합니다.', '現金のみ'],
+          ['t', '여행자', 'あっ、現金[げんきん]がわずか2000円[えん]しかありません。足[た]りますか？', '앗, 현금이 겨우 2000엔밖에 없어요. 충분할까요?', 'わずか·足りる'],
+          ['l', '점원', 'はい、合計[ごうけい]1800円[えん]ですので大丈夫[だいじょうぶ]ですよ！', '네, 합계 1800엔이라 괜찮습니다!', '안심']
+        ]],
+        [
+          ['「1000엔밖에 없습니다」 빈칸에 알맞은 조합은? 1000円( )ありません。', 'だけ|しか|ばかり|のみ', 1, '부정(~ありません)과 호응해 "~밖에 없다"는 ~しか입니다.'],
+          ['「디저트만 잔뜩 먹었습니다」 한쪽에 치우친 느낌을 주는 것은?', 'デザートばかり食べました|デザートしか食べました|デザートだけ食べません|デザートのみ食べます', 0, '한 가지로만 치우침은 ~ばかり입니다.'],
+          ['「期間限定」의 읽기와 뜻은?', 'きかんげんてい(기간 한정)|すうりょうげんてい(수량 한정)|ざいこ(재고)|げんきんのみ(현금 전용)', 0, '期間限定는 きかんげんていです.'],
+          ['「在庫」의 읽기와 뜻은?', 'ざいこ(재고)|よさん(예산)|ねだん(가격)|ぶっか(물가)', 0, '在庫(ざいこ)가 재고입니다.'],
+          ['「돈이 모자랍니다(충분하지 않습니다)」에 알맞은 동사는?', '足りません|残りません|悩みません|集めません', 0, '足りる(충분하다)의 부정 足りません입니다.'],
+          ['「どれにするか( )います(뭘로 할지 고민하고 있어요)」 빈칸 동사는?', '悩んで|残って|集めて|足りて', 0, '悩む(なやむ)가 고민하다입니다.'],
+          ['매장 안내판 「現金のみ」의 뜻은?', '카드 전용|현금만 가능|면세 가능|무료 제공', 1, 'のみ는 だけ의 격식체로 "현금만 가능"입니다.'],
+          ['「たった500円」에서 「たった」의 뉘앙스는?', '단/겨우(적음 강조)|무려(많음 강조)|전혀|반드시', 0, 'たった는 수량이 아주 적음을 강조합니다.']
+        ]
+      ),
+
+      L4(39, '경어(존경어·겸양어) 실전', 'お~になる / お~する / 특수 경어', '고급 료칸·식당 안내 완벽 이해',
+        ['존경어|いらっしゃる|오시다/가시다/계시다|行く·来る·いる의 존경어', '존경어|おっしゃる|말씀하시다|言う의 존경어', '존경어|召[め]し上[あ]がる|드시다|食べる·飲む의 존경어', '존경어|ご覧[らん]になる|보시다|見る의 존경어', '겸양어|参[まい]る|가다/오다(낮춤)|行く·来る의 겸양어', '겸양어|申[もう]す|말씀드리다/이름이 ~이다|ミンと申します', '겸양어|伺[うかが]う|여쭙다/방문하다|聞く·行く의 겸양어', '겸양어|拝見[はいけん]する|뵈다/살펴보다|見る의 겸양어', '겸양어|いただく|받다/먹다(낮춤)|もらう·食べる의 겸양어', '명사|ご案内[あんない]|안내(정중)|ご案内いたします', '명사|ご利用[りよう]|이용(정중)|ご利用ありがとう', '표현|恐[おそ]れ入[い]りますが|죄송합니다만/송구하지만|호텔·백화점 필수 경어'],
+        ['여행에서 꼭 알아들어야 할 일본 경어 공식', '존경어(손님을 높임): [お + ます어간 + になる] / 특수형  |  겸양어(직원이 자신을 낮춤): [お + ます어간 + する/いたす] / 특수형', '일본 료칸·호텔·식당 직원은 손님에게 항상 경어를 씁니다. 내가 직접 어렵게 말하지 못하더라도, **직원이 하는 경어를 정확히 알아듣는 것**만으로도 여행 소통 수준이 확 올라갑니다!', '예: 「こちらでお待ちください(기다려 주세요)」, 「お召し上がりになりますか(드실 건가요?)」, 「ご案内いたします(안내해 드리겠습니다)」', '恐[おそ]れ入[い]りますが、少々[しょうしょう]お待[ま]ちいただけますか。', '고급 료칸·호텔 직원의 극존칭 안내', '私[わたし]、ミンと申[もう]します。予約[よやく]の件[けん]で伺[うかが]いました。', '여행자가 격식 있게 자기소개할 때 (겸양어)'],
+        [
+          ['お荷物[にもつ]をお預[あず]かりいたします。お部屋[へや]へご案内[あんない]いたします。', '荷物[にもつ]を預[あず]かるね。部屋[へや]に案内[あんない]するよ。', '짐을 맡아 드리겠습니다. 객실로 안내해 드리겠습니다.', '겸양어 お~いたします'],
+          ['こちらが本日[ほんじつ]のお料理[りょうり]でございます。どうぞお召[め]し上[あ]がりください。', 'これが今日[きょう]の料理[りょうり]だよ。どうぞ食[た]べて！', '이쪽이 오늘의 요리입니다. 맛있게 드세요.', '존경어 召し上がる'],
+          ['フロントでパスポートを拝見[はいけん]いたします。', 'パスポートを見[み]せてね。', '프런트에서 여권을 확인(배견)하겠습니다.', '겸양어 拝見する']
+        ],
+        ['고급 온천 료칸 체크인과 가이세키 식사 안내', '료칸 직원의 정중한 경어 안내를 자연스럽게 이해하고 응대하기', [
+          ['l', '료칸 직원', 'いらっしゃいませ。ご予約[よやく]のお名前[なまえ]を伺[うかが]ってもよろしいでしょうか。', '어서 오세요. 예약하신 성함을 여쭈어도 될까요?', '伺う(겸양어)'],
+          ['t', '여행자', 'ミンと申[もう]します。今日[きょう]から一泊[いっぱく]お世話[せわ]になります。', '민이라고 합니다. 오늘부터 1박 신세 지겠습니다.', '申す(겸양어)'],
+          ['l', '료칸 직원', 'ミン様[さま]ですね。恐[おそ]れ入[い]りますが、パスポートを拝見[はいけん]いたします。', '민 손님이시네요. 송구하지만 여권을 좀 확인하겠습니다.', '恐れ入りますが·拝見'],
+          ['t', '여행자', 'はい、どうぞ。温泉[おんせん]は何時[なんじ]まで利用[りよう]できますか。', '네, 여기요. 온천은 몇 시까지 이용할 수 있나요?', '利用'],
+          ['l', '료칸 직원', '夜[よる]11時[じ]までご利用[りよう]いただけます。夕食[ゆうしょく]は7時[じ]にお召[め]し上[あ]がりになりますか。', '밤 11시까지 이용하실 수 있습니다. 저녁은 7시에 드시겠습니까?', '召し上がる(존경어)'],
+          ['t', '여행자', 'はい、お願[ねが]いします。素敵[すてき]なお部屋[へや]ですね。ありがとうございます！', '네, 부탁합니다. 멋진 방이네요. 감사합니다!', '정중 응대']
+        ]],
+        [
+          ['「食べる(먹다)」의 특수 존경어(드시다)는?', 'いらっしゃる|召し上がる|おっしゃる|拝見する', 1, '먹다·마시다의 존경어는 召し上がる(めしあがる)입니다.'],
+          ['「見る(보다)」의 특수 겸양어(직원이 여권 등을 확인할 때)는?', 'ご覧になる|拝見する|伺う|参る', 1, '보다의 겸양어는 拝見する(はいけんする)입니다.'],
+          ['「言う(말하다)」의 존경어(말씀하시다)는?', 'おっしゃる|申す|いらっしゃる|いただく', 0, '말씀하시다 = おっしゃる입니다.'],
+          ['격식 있게 「민이라고 합니다」라고 소개할 때 쓰는 겸양어는?', 'ミンと申します|ミンとおっしゃいます|ミンといらっしゃいます|ミンと召し上がります', 0, '申す(もうす)는 言う의 겸양어입니다.'],
+          ['「聞く(묻다)」의 겸양어(여쭙다)는?', '伺う|参る|ご覧になる|おっしゃる', 0, '伺う(うかがう)가 여쭙다/방문하다입니다.'],
+          ['호텔·백화점에서 직원이 정중히 말을 꺼낼 때 쓰는 「송구합니다만」은?', '恐れ入りますが|うっかり|せっかく|やっぱり', 0, '恐れ入りますが(おそれいりますが)입니다.'],
+          ['「いらっしゃる」는 어떤 동사들의 존경어인가요?', '行く·来る·いる|食べる·飲む|見る·聞く|書く·読む', 0, '가시다·오시다·계시다 모두 いらっしゃる입니다.'],
+          ['「ご覧になる」의 기본 동사는?', '見る|聞く|言う|食べる', 0, 'ご覧になる(ごらんになる)는 見る의 존경어입니다.']
+        ]
+      ),
+
+      L4(40, '자연스러운 현지인 프리토킹', '축약 회화체 (~てる / ~ちゃう / ~なきゃ / ~って)', '이자카야·게스트하우스 현지 교류',
+        ['1그룹 동사|盛[も]り上[あ]がる|분위기가 무르익다/신나다|会話が盛り上がる', '1그룹 동사|誘[さそ]う|권하다/초대하다|飲みに誘う', '3그룹 동사|乾杯[かんぱい]する|건배하다|みんなで乾杯！', '1그룹 동사|仲良[なかよ]くなる|친해지다|地元の人と仲良くなる', '명사|連絡先[れんらくさき]|연락처|連絡先を交換する', '3그룹 동사|交換[こうかん]する|교환하다|SNS交換', '명사|常連客[じょうれんきゃく]|단골손님|이자카야 단골', '명사|マスター|사장님(바/카페/이자카야)|マスター、もう一杯！', '명사|本音[ほんね]|속마음/진심|本音で話す', '명사|抜群[ばつぐん]|발군/최고|味が抜群だ', '부사|めっちゃ|엄청/진짜(관서·젊은층)|めっちゃおいしい！', '인사|またね|또 보자|친구 작별 인사'],
+        ['원어민 실전 축약 회화체 5대 공식', '~ている→~てる  |  ~てしまう→~ちゃう  |  ~ておく→~とく  |  ~なければ→~なきゃ  |  ~と言っていた→~って言ってた', '교과서 정중체만 알면 실제 이자카야나 젊은 현지인의 말이 너무 빠르게 들립니다. 이 5가지 축약 공식만 귀에 익히면 **현지인 프리토킹이 자연스럽게 들리고 말할 수 있게** 됩니다!', '처음 만난 낯선 어른이나 직원에게는 존댓말, 이자카야에서 친해진 또래 친구에게는 축약 반말로 유연하게 전환해 보세요!', '今日[きょう]は本当[ほんとう]に楽[たの]しかったです！またお会[あ]いしましょう。', '정중체 작별 인사', '今日[きょう]、めっちゃ楽[たの]しかった！また絶対[ぜったい]遊[あそ]ぼうね！またね！', '현지인 친구와 자연스러운 프리토킹'],
+        [
+          ['ここの焼[や]き鳥[とり]、めっちゃおいしいね！もう一皿[ひとさら]頼[たの]んじゃおうか。', 'これめっちゃうまい！もう一個[いっこ]頼[たの]んじゃおう！', '여기 야키토리 엄청 맛있네! 한 접시 더 시켜 버릴까?', 'めっちゃ + ~ちゃう'],
+          ['そろそろ終電[しゅうでん]だから、帰[かえ]らなきゃいけないんだ。', 'そろそろ帰[かえ]らなきゃ！また連絡[れんらく]するね。', '슬슬 막차라 돌아가야 해. 또 연락할게.', '~なきゃ(의무 축약)'],
+          ['連絡先[れんらくさき]を交換[こうかん]しておこう！次[つぎ]韓国[かんこく]に来[き]たら案内[あんない]するよ。', '連絡先[れんらくさき]交換[こうかん]しとこ！韓国[かんこく]来[き]たら案内[あんない]するね。', '연락처 교환해 두자! 다음에 한국 오면 안내해 줄게.', '~ておく → ~とく']
+        ],
+        ['이자카야에서 단골손님·마스터와 즐거운 프리토킹', '40과 완주! 현지 이자카야에서 자연스럽게 어울리고 연락처를 교환하는 피날레 대화', [
+          ['l', '마스터', 'いらっしゃい！旅行[りょこう]で来[き]てるの？まずは乾杯[かんぱい]しよう！', '어서 와! 여행으로 온 거야? 일단 건배하자!', '~てる·乾杯'],
+          ['t', '여행자', 'はい！韓国[かんこく]から来[き]ました。ここの味[あじ]が抜群[ばつぐん]だって聞[き]いて来[き]たんです！', '네! 한국에서 왔어요. 여기 맛이 끝내준다고 들어서 왔어요!', '抜群·~って聞く'],
+          ['l', '단골손님', 'おお、日本語[にほんご]めっちゃ上手[じょうず]じゃん！こっち座[すわ]りなよ。', '오, 일본어 엄청 잘하잖아! 이쪽 앉아.', 'めっちゃ·친근함'],
+          ['t', '여행자', 'ありがとう！すごく盛[も]り上[あ]がってますね。本当[ほんとう]に仲良[なかよ]くなれてうれしいです。', '고마워요! 분위기 엄청 신나네요. 정말 친해져서 기뻐요.', '盛り上がる·仲良くなる'],
+          ['l', '단골손님', 'せっかくだから連絡先[れんらくさき]交換[こうかん]しとこ！次[つぎ]は俺[おれ]が韓国[かんこく]行[い]くよ。', '모처럼이니 연락처 교환해 두자! 다음엔 내가 한국 갈게.', '~とく(ておく)'],
+          ['t', '여행자', 'うん、絶対[ぜったい]来[き]てね！明日[あした]早[はや]いからそろそろ帰[かえ]らなきゃ。またね！', '응, 꼭 와! 내일 일찍 일어나야 해서 슬슬 가야 해. 또 보자!', '~なきゃ·またね']
+        ]],
+        [
+          ['회화 축약형 「食べちゃった」의 원래 정식 형태는?', '食べてしまった|食べておいた|食べてみた|食べなければ', 0, '~ちゃう는 ~てしまう의 축약형입니다.'],
+          ['회화 축약형 「予約しとく」의 원래 정식 형태는?', '予約しておく|予約してしまう|予約してみる|予約しなければ', 0, '~とく는 ~ておく의 축약형입니다.'],
+          ['회화 축약형 「行かなきゃ」의 원래 정식 형태는?', '行かなければ|行かなくても|行ってはいけない|行ってしまう', 0, '~なきゃ는 ~なければ의 축약형입니다.'],
+          ['「분위기가 무르익다 / 신나다」를 뜻하는 동사는?', '盛り上がる|誘う|交換する|悩む', 0, '盛り上がる(もりあがる)입니다.'],
+          ['「連絡先を交換する」의 뜻은?', '연락처를 교환하다|기념품을 사다|예약을 변경하다|건배하다', 0, '連絡先(れんらくさき) = 연락처입니다.'],
+          ['젊은 층·관서 지방에서 「엄청 / 진짜」 뜻으로 자주 쓰는 부사는?', 'めっちゃ|わずか|たった|決して', 0, 'めっちゃ가 엄청/진짜입니다.'],
+          ['「친해지다」를 뜻하는 표현은?', '仲良くなる|暗くなる|涼しくなる|遅れる', 0, '仲良くなる(なかよくなる)입니다.'],
+          ['친구와 헤어질 때 쓰는 자연스러운 인사 「또 보자!」는?', 'またね|はじめまして|恐れ入ります|いらっしゃいませ', 0, 'またね가 "또 보자"입니다.']
+        ]
+      )
+    ]);
+
+    renderAll();
+  </script>
+</body>
+</html>
